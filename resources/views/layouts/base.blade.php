@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible" />
+        <meta
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+            name="viewport"
+        />
+        @hasSection('title')
+
+            <title>@yield('title') - {{ config('app.name') }}</title>
+        @else
+            <title>{{ config('app.name') }}</title>
+        @endif
+
+        <!-- Favicon -->
+		<link rel="shortcut icon" href="{{ url(asset('favicon.ico')) }}">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+        @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+        @livewireStyles
+        @livewireScripts
+
+        <!-- CSRF Token -->
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <meta property="og:title" content="Home | Elyssi Template" />
+
+        <meta property="og:locale" content="en_US" />
+
+        <meta name="theme-color" content="#f35627" />
+
+        <link
+            rel="canonical"
+            href="https://elyssi.redpixelthemes.com/"
+        />
+
+        <meta
+            property="og:url"
+            content="https://elyssi.redpixelthemes.com/"
+        />
+
+        <meta
+            name="description"
+            content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        />
+
+        <meta property="og:site_name" content="Elyssi Template" />
+
+        <meta property="og:image" content="https://elyssi.redpixelthemes.com/assets/img/social.jpg" />
+
+        <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="twitter:site" content="@tailwindmade" />
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css"
+            integrity="sha256-imWjOiEEAcjWdL1+inhBu1dWYFyXuiO9vpJVEQd3y/c="
+            crossorigin="anonymous"
+        />
+
+        <link
+            rel="stylesheet"
+            href="/assets/styles/fonts.css"
+            media="screen"
+            crossorigin="anonymous"
+        />
+
+        <link
+            rel="stylesheet"
+            href="/assets/styles/main.min.css"
+            media="screen"
+            crossorigin="anonymous"
+        />
+
+        <!-- Splide's Styles  -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.12/dist/css/splide.min.css"
+        />
+
+        <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    </head>
+
+    <body
+        x-data="{
+            modal: false,
+            mobileMenu: false,
+            mobileSearch: false,
+            mobileCart: false
+        }"
+        :class="{ 'overflow-hidden max-h-screen': modal || mobileMenu }"
+        @keydown.escape="modal = false"
+    >
+        @yield('body')
+    </body>
+</html>
