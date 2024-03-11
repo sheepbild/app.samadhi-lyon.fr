@@ -9,6 +9,9 @@ use App\Livewire\Auth\Passwords\Reset;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\Verify;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TherapiesController;
+use App\Http\Controllers\YogaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,8 +23,9 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/', function () { return redirect()->route('home'); });
+Route::get('/', [HomeController::class, 'index'],)->name('home');
 
-Route::view('/', 'index')->name('home');
 Route::view('/about', 'about')->name('about');
 
 Route::middleware('guest')->group(function () {
@@ -55,3 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', LogoutController::class)
         ->name('logout');
 });
+
+Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes');
+
+Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies');

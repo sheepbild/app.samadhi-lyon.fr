@@ -13,14 +13,17 @@ class Yoga extends Model
     use SoftDeletes;
 
     protected $guarded = [];
+    protected $with = ['professionnel'];
     protected $connection = 'objects';
 
     public function prof() {
         return $this->belongsTo(User::class, 'prof_id');
     }
-
+    public function professionnel() {
+        return $this->belongsTo(Professionnel::class, 'professionnel_id');
+    }
     public function avis() {
-        return $this->hasMany(Avis::class, 'discipline_id')->where('discipline', 'yoga');
+        return $this->hasMany(Avis::class, 'discipline_id')->where('discipline', 'yoga_classes');
     }
 
     public function getAvisActiveAttribute() {
@@ -41,7 +44,7 @@ class Yoga extends Model
             "entite_tags",
             'entite_id',
             'tag_id'
-        )->where('entite', 'yoga');
+        )->where('entite', 'yoga_classes');
     }
 
     public function icone() {
