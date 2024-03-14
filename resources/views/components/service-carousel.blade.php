@@ -1,25 +1,4 @@
 @props(['yoga_classes'])
-<div class="mb-12 flex flex-col items-center justify-between sm:mb-10 sm:flex-row sm:pb-4 lg:pb-0">
-    <div class="text-center sm:text-left">
-        <h2
-            class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl"
-        >
-            Yoga & Pilates
-        </h2>
-        <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
-            Be styling, no matter the season!
-        </p>
-    </div>
-    <a
-        href="/yoga_pilates"  {{-- TO DO: Create a page where you can the complete list of classes--}}
-    class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
-    >
-        Show all
-        <i
-            class="bx bx-chevron-right pl-3 pt-2 text-xl text-primary transition-colors group-hover:text-primary-light"
-        ></i>
-    </a>
-</div>
 <div
     class="product-slider relative"
     x-data
