@@ -2,128 +2,37 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-
         <div class="container" x-data x-init="collectionSliders">
             <div
                 class="hero-slider relative"
                 x-data
                 x-init="new Splide('.hero-slider', { type: 'loop', arrows: false, pagination: true, autoplay: true, interval: 3000, perMove: 1}).mount()"
             >
-
                 <div class="splide__track">
                     <ul class="splide__list">
-
-                        <li class="splide__slide">
-                            <div
-                                class="bg-cover bg-left bg-no-repeat sm:bg-center"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?de-01)"
-                            >
+                        @foreach(\App\Models\Banner::all() as $banner)
+                            <li class="splide__slide">
                                 <div
-                                    class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
+                                    class="bg-cover {{ $banner->position }} sm:bg-center"
+                                    style="background-image:url('{{ $banner->image }}');"
                                 >
-                                    <h3
-                                        class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
+                                    <div
+                                        class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
                                     >
-                                        Samadhi Lyon change d'adresse !
-                                    </h3>
-                                    <a
-                                        href="/collection-grid"
-                                        class="btn btn-primary btn-lg mt-8"
-                                    >En savoir plus</a
-                                    >
+                                        <h3
+                                            class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
+                                        >
+                                            {!! $banner->text !!}
+                                        </h3>
+                                        <a
+                                            href="{{ $banner->button_link }}"
+                                            class="btn btn-contessa-500 btn-lg mt-8"
+                                        >{{ $banner->button_text }}</a
+                                        >
+                                    </div>
                                 </div>
-                            </div>
-                        </li>
-
-                        <li class="splide__slide">
-                            <div
-                                class="bg-cover bg-left bg-no-repeat sm:bg-center"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?de-02)"
-                            >
-                                <div
-                                    class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
-                                >
-                                    <h3
-                                        class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
-                                    >
-                                        Blake by Elyssi <br/> 30% off
-                                    </h3>
-                                    <a
-                                        href="/collection-grid"
-                                        class="btn btn-primary btn-lg mt-8"
-                                    >Know more</a
-                                    >
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="splide__slide">
-                            <div
-                                class="bg-cover bg-left bg-no-repeat sm:bg-center"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?de-03)"
-                            >
-                                <div
-                                    class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
-                                >
-                                    <h3
-                                        class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
-                                    >
-                                        Découvrez nos cours <br> de yoga/pilates
-                                    </h3>
-                                    <a
-                                        href="/collection-grid"
-                                        class="btn btn-primary btn-lg mt-8"
-                                    >Know more</a
-                                    >
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="splide__slide">
-                            <div
-                                class="bg-cover bg-left bg-no-repeat sm:bg-center"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?de-04)"
-                            >
-                                <div
-                                    class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
-                                >
-                                    <h3
-                                        class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
-                                    >
-                                        Réservez une séance <br> de thérapie
-                                    </h3>
-                                    <a
-                                        href="/collection-grid"
-                                        class="btn btn-primary btn-lg mt-8"
-                                    >Know more</a
-                                    >
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="splide__slide">
-                            <div
-                                class="bg-cover bg-left bg-no-repeat sm:bg-center"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?de-05)"
-                            >
-                                <div
-                                    class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"
-                                >
-                                    <h3
-                                        class="font-butler text-3xl font-medium text-secondary sm:text-4xl md:text-5xl lg:text-6xl"
-                                    >
-
-                                        Apprenez à devenir <br> professeur de yoga/pilates
-                                    </h3>
-                                    <a
-                                        href="/collection-grid"
-                                        class="btn btn-primary btn-lg mt-8"
-                                    >Know more</a
-                                    >
-                                </div>
-                            </div>
-                        </li>
-
+                            </li>
+                    @endforeach
                     </ul>
                 </div>
             </div>
