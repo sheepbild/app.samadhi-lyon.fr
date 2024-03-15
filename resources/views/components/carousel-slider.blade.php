@@ -67,7 +67,7 @@
 
                     </div>
                     <span class="ml-2 font-hk text-sm text-secondary">
-                        avec: {{  $yoga_class->professionnel->nom }}
+                        avec: {{  $yoga_class->prof->nom }}
                     </span>
                 </div>
             </div>

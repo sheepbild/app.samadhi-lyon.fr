@@ -1,6 +1,6 @@
 @props(['therapie_category'])
 <div class="relative h-56 bg-cover bg-left bg-no-repeat sm:h-80 sm:bg-center lg:h-68"
-     style="background-image:url(https://source.unsplash.com/1000x640/?on-02)" >
+     style="background-image:url({{ $therapie_category->image }}); background-position:{{ $therapie_category->bg_position }};">
     <div class="absolute inset-0 px-6 py-14 md:w-2/3 md:px-10">
         <h3
             class="font-hk text-xl font-semibold text-secondary sm:text-2xl md:text-3xl"

@@ -23,7 +23,7 @@
         <div class="group relative hidden lg:block">
             <div
                 class="ml-auto mb-auto mt-8 h-56 bg-cover bg-center bg-no-repeat xl:mt-10 xl:h-68 2xl:mt-14 2xl:h-88"
-                style="background-image:url(https://source.unsplash.com/1000x640/?de-01)"
+                style="background-image:url({{ $category->image }}); background-position:right;"
             ></div>
             <div
                 class="pointer-events-none absolute inset-0 overflow-hidden bg-secondary opacity-0 transition-all"

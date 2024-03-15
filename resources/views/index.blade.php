@@ -13,8 +13,8 @@
                         @foreach(\App\Models\Banner::all() as $banner)
                             <li class="splide__slide">
                                 <div
-                                    class="bg-cover {{ $banner->position }} sm:bg-center"
-                                    style="background-image:url('{{ $banner->image }}');"
+                                    class="bg-cover sm:bg-center"
+                                    style="background-image:url('{{ $banner->image }}'); background-position:{{ $banner->bg_position }};"
                                 >
                                     <div
                                         class="py-48 px-5 text-center sm:w-5/6 sm:px-10 sm:text-left md:px-12 lg:w-3/4 xl:w-2/3 xl:px-24"

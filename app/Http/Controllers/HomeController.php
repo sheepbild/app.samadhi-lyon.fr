@@ -12,8 +12,8 @@ class HomeController extends Controller
     public function index()
     {
         return view('index', [
-            'yoga_classes' => Yoga::all()->shuffle(),
-            'therapies' => Therapies::all()->shuffle(),
+            'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
+            'therapies' => Therapies::whereNull('desactivated_at')->get()->shuffle(),
             'categories' => TherapieCategories::all()
         ]);
     }
