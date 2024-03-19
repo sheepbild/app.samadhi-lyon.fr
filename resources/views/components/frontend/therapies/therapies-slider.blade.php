@@ -1,8 +1,8 @@
 @props(['therapie'])
-<div class="splide__slide">
-    <div class="group mx-auto flex flex-col 2xl:w-88">
-        <div class="relative rounded">
-            <div class="aspect-w-1 aspect-h-1">
+<div class="splide__slide  group relative pt-16 md:pt-0">
+    <div class="sm:px-5 lg:px-4">
+        <div class="relative flex items-center justify-center">
+            <div class="aspect-w-1 aspect-h-1 w-full">
                 <img
                     @if($therapie->image)
                         src="https://manager.samadhi-lyon.fr/storage/{{$therapie->image}}"
@@ -48,7 +48,7 @@
                         <i class="bx bxs-star text-primary"></i>
                     </div>
                     <p class="ml-2 font-hk text-sm text-secondary">
-                        avec: {{ $therapie->professionnel->nom }}
+                        avec: {{ $therapie->prof->nom }}
                     </p>
                 </div>
             </div>

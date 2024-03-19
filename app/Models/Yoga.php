@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use DateTime;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -13,17 +14,26 @@ class Yoga extends Model
     use SoftDeletes;
 
     protected $guarded = [];
-    protected $with = ['professionnel'];
+    protected $with = ['reviews', 'prof'];
     protected $connection = 'objects';
 
     public function prof() {
         return $this->belongsTo(User::class, 'prof_id');
     }
+
     public function professionnel() {
         return $this->belongsTo(Professionnel::class, 'professionnel_id');
     }
     public function avis() {
-        return $this->hasMany(Avis::class, 'discipline_id')->where('discipline', 'yoga_classes');
+        return $this->hasMany(Avis::class, 'discipline_id')->where('discipline', 'yoga');
+    }
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'discipline_id')->where('discipline', 'yoga');
+    }
+
+    public function events() {
+        return $this->hasMany(Event::class, 'discipline_id')->where('discipline_type', 'yoga');
     }
 
     public function getAvisActiveAttribute() {
