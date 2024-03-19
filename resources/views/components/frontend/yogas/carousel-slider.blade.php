@@ -4,8 +4,12 @@
         <div class="relative flex items-center justify-center">
             <div class="aspect-w-1 aspect-h-1 w-full">
                 <img
-                    src="https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}}"
-                    alt="yoga service"
+                    @if($yoga_class->image)
+                        src="https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}}"
+                    @else
+                        src="/assets/img/banner-8.jpg"
+                    @endif
+                    alt=""
                     class="object-cover"
                 />
             </div>

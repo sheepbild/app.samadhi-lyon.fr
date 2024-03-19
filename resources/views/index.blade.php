@@ -141,7 +141,7 @@
                         ></i>
                     </a>
                 </div>
-                <x-service-carousel :yoga_classes="$yoga_classes"/>
+                <x-yoga-carousel :yoga_classes="$yoga_classes"/>
             </div>
         </div>
         <div class="relative w-full mb-10">

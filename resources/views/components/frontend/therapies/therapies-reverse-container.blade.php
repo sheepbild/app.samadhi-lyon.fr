@@ -5,7 +5,7 @@
             <div class="splide__track">
                 <div class="splide__list">
                     @foreach($therapies as $therapie)
-                        @if(!($category->id == $therapie->categorie_id && $therapie->professionnel))
+                        @if(!($category->id == $therapie->categorie_id && $therapie->prof))
                             @continue
                         @endif
                             <x-therapies-slider :therapie="$therapie"/>

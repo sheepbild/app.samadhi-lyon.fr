@@ -30,7 +30,7 @@
                             >Home</a
                             >
                             <span class="px-2 font-hk text-base text-white">.</span>
-                            <span class="font-hk text-base text-white">{{ $yoga_class->professionnel->nom }}</span>
+                            <span class="font-hk text-base text-white">{{ $yoga_class->prof->name }}</span>
                         </div>
                     </div>
                 </div>
@@ -107,8 +107,8 @@
 {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3">
-                              <span class="font-hk text-2xl text-secondary"
-                              >${{ $yoga_class->prix_seance_base }}</span
+                              <span class="font-hk text-secondary truncate"
+                              >{!! \Illuminate\Support\Str::limit($yoga_class->description, 200 , '...') !!}</span
                               >
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
@@ -130,7 +130,7 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Professionnel:</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $yoga_class->professionnel->nom }}
+                            {{ $yoga_class->prof->name }}
                         </p>
                     </div>
                     <div class="flex pb-5">
@@ -140,25 +140,23 @@
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">D'enfant?:</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            {{ $yoga_class->is_for_children ? "Oui" : "Non" }}
-                        </p>
-                    </div>
-                    <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
                         </p>
                     </div>
-                    <div class="group flex pb-8">
-                        <a href="#" class="btn btn-outline mr-4 md:mr-6">1 COURS</a>
-                        <a href="#" class="btn btn-outline mr-4 md:mr-6">10 COURS</a>
-                        <a href="#" class="btn btn-primary">Planning</a>
+                    <div class="flex pb-5">
+                        <p class="font-hk text-secondary">
+                            <span class="pr-2">Tags:</span>{{ $yoga_class->tags }}
+                        </p>
                     </div>
-
-                    <p class="font-hk text-secondary">
-                        <span class="pr-2">Tags:</span>{{ $yoga_class->tags }}
-                    </p>
+                    <div class="group flex pb-8">
+                        <button class="btn btn-outline mr-4 md:mr-6">1 COURS</button>
+                        <button class="btn btn-outline mr-4 md:mr-6">10 COURS</button>
+                        <button onclick="openCalendar()" class="btn btn-primary">Planning</button>
+                    </div>
+                    <div id="calendar">
+                        <x-calendar/>
+                    </div>
                 </div>
             </div>
 
@@ -166,12 +164,11 @@
                 <div class="tabs flex flex-col sm:flex-row" role="tablist">
 
                     <span
-          @click="activeTab = 'description'"
-          class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
-          :class="{ 'active': activeTab === 'description' }"
-      >
-        Description
-      </span>
+                      @click="activeTab = 'description'"
+                      class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
+                      :class="{ 'active': activeTab === 'description' }">
+                        Description
+                    </span>
 
                     <span
                         @click="activeTab = 'professionnel-information'"
@@ -186,8 +183,8 @@
                         class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
                         :class="{ 'active': activeTab === 'reviews' }"
                     >
-        Reviews
-      </span>
+                        Reviews
+                    </span>
 
                 </div>
                 <div class="tab-content relative">
@@ -214,71 +211,49 @@
                     <div
                         :class="{ 'active': activeTab === 'professionnel-information' }"
                         class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
-                        role="tabpanel"
-                    >
+                        role="tabpanel">
+
                         <div class="mx-auto w-5/6 text-center sm:text-left">
-                            <x-professionnel-information :prof="$yoga_class->professionnel"/>
+                            <x-professionnel-information :prof="$yoga_class->prof"/>
                         </div>
                     </div>
                     <div
                         :class="{ 'active': activeTab === 'reviews' }"
                         class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
-                        role="tabpanel"
-                    >
-
-                        <form class="mx-auto w-5/6">
+                        role="tabpanel">
+                        @foreach($yoga_class->reviews as $review)
+                            <x-discipline-review :review="$review"/>
+                        @endforeach
+                        <form method="POST" action="/yoga_classes/{{ $yoga_class->id }}/reviews" class="mx-auto w-5/6">
+                            @csrf
                             <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
                                 <div class="w-full">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="name"
-                                    >Name</label
-                                    >
+                                    <label class="mb-2 block font-hk text-sm text-secondary"
+                                        for="name">Name</label>
                                     <input
                                         type="text"
                                         placeholder="Enter your Name"
                                         class="form-input"
-                                        id="name"
+                                        name="name"
+                                    />
+                                    <input
+                                        type="hidden"
+                                        name="discipline"
+                                        value="yoga"
                                     />
                                 </div>
                                 <div class="w-full pt-10 sm:pt-0">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="email"
-                                    >Email address</label
-                                    >
-                                    <input
-                                        type="email"
-                                        placeholder="Enter your email"
-                                        class="form-input"
-                                        id="email"
-                                    />
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
-                                <div class="w-full">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="review_title"
-                                    >Review Title</label
-                                    >
-                                    <input
-                                        type="text"
-                                        placeholder="Enter your review title"
-                                        class="form-input"
-                                        id="review_title"
-                                    />
-                                </div>
-                                <div class="w-full pt-10 sm:pt-0">
-                                    <label class="mb-2 block font-hk text-sm text-secondary"
-                                    >Rating</label
-                                    >
-                                    <div class="flex pt-4">
-                                        <i class="bx bxs-star pr-1 text-xl text-grey-darker"></i>
-                                        <i class="bx bxs-star pr-1 text-xl text-grey-darker"></i>
-                                        <i class="bx bxs-star pr-1 text-xl text-grey-darker"></i>
-                                        <i class="bx bxs-star pr-1 text-xl text-grey-darker"></i>
-                                        <i class="bx bxs-star text-xl text-grey-darker"></i>
+                                    <label class="mb-2 block font-hk text-sm text-secondary">
+                                        Rating
+                                    </label>
+                                    <div class="form-group required">
+                                        <div class="col-sm-12">
+                                                <input type="radio" id="star5" name="rating" value="1" /><label for="star1"></label>
+                                                <input type="radio" id="star4" name="rating" value="2" /><label for="star2"></label>
+                                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
+                                                <input type="radio" id="star2" name="rating" value="4" /><label for="star4"></label>
+                                                <input type="radio" id="star1" name="rating" value="5" /><label for="star5"></label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -291,13 +266,12 @@
                                 <textarea
                                     placeholder="Write your review here"
                                     class="form-textarea h-28"
-                                    id="message"
+                                    name="message"
                                 ></textarea>
                             </div>
+                            <button type="submit" class="mt-10 btn btn-primary">Submit Review</button>
+
                         </form>
-                        <div class="mx-auto w-5/6 pt-8 pb-4 text-center sm:text-left md:pt-10">
-                            <a href="/" class="btn btn-primary">Submit Review</a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -313,7 +287,7 @@
                         Get the latest news & updates from Elyssi
                     </p>
                 </div>
-                <x-service-carousel :yoga_classes="$yoga_classes"/>
+                <x-yoga-carousel :yoga_classes="$yoga_classes"/>
             </div>
         </div>
 
@@ -358,9 +332,20 @@
     </div>
 
 <!-- Splide's CDN  -->
-<script
-    src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.12/dist/js/splide.min.js"
-    crossorigin="anonymous"
-></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.12/dist/js/splide.min.js"
+        crossorigin="anonymous">
+    </script>
+    <script>
+    function openCalendar() {
+        var calendar = document.getElementById("calendar");
+        if (calendar.style.display === "none") {
+            calendar.style.display = "block";
+        } else {
+            calendar.style.display = "none";
+        }
+    }
+    </script>
+
 
 @endsection

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TherapiesController;
 use App\Http\Controllers\YogaController;
+use App\Http\Controllers\ReviewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,6 +61,10 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 });
 
-Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes');
 
-Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies');
+Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
+Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'yogaStore']);
+
+
+Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+//Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'therapieStore']);
