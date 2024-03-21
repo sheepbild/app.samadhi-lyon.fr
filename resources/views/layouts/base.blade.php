@@ -21,7 +21,11 @@
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
         <link rel="stylesheet" href="{{ asset('assets/styles/libs/toastr.css') }}" media="all">
 
-        @vite(['resources/css/app.css', 'resources/sass/app.scss', 'resources/js/app.js'])
+        @vite([
+            'resources/css/app.css',
+            'resources/sass/app.scss',
+            'resources/js/app.js'
+        ])
         {{--@livewireStyles
         @livewireScripts--}}
 
