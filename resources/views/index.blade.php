@@ -126,7 +126,6 @@
                             class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl"
                         >
                             Yoga & Pilates
-                            <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">Badge</span>
                         </h2>
                         <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
                             Be styling, no matter the season!
