@@ -5,11 +5,13 @@
     <div
         class="flex items-center justify-center pt-3 sm:justify-start xl:pt-5"
     >
-        <i class="bx bxs-star text-primary"></i>
-        <i class="bx bxs-star text-primary"></i>
-        <i class="bx bxs-star text-primary"></i>
-        <i class="bx bxs-star text-primary"></i>
-        <i class="bx bxs-star text-primary"></i>
+        @for($i = 0; $i < 5; $i++)
+            @if($review->rating > $i)
+                <i class="bx bxs-star text-primary"></i>
+                @continue
+            @endif
+                <i class="bx bxs-star text-grey-darker"></i>
+        @endfor
     </div>
     <p class="font-hkbold pt-3 text-lg text-secondary">
         {{ $review->discipline }}

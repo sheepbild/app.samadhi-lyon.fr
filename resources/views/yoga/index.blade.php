@@ -92,7 +92,7 @@
             <div class="splide__track">
                 <div class="splide__list relative pt-12">
                     @foreach($yoga_classes as $yoga_class)
-                        @if (! $yoga_class->professionnel)
+                        @if (! $yoga_class->prof)
                             @continue
                         @endif
                         <x-carousel-slider :yoga_class="$yoga_class"/>

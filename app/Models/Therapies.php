@@ -14,7 +14,7 @@ class Therapies extends Model
 
     protected $guarded = [];
     protected $connection = 'objects';
-    protected $with = ['therapie_categories', 'reviews', 'prof'];
+    protected $with = ['therapie_categories', 'reviews', 'prof', 'events', 'tag'];
 
     public function professionnel()
     {
@@ -25,11 +25,30 @@ class Therapies extends Model
     {
         return $this->belongsTo(TherapieCategories::class, 'categorie_id');
     }
+
     public function prof() {
         return $this->belongsTo(User::class, 'prof_id');
     }
+
     public function reviews()
     {
         return $this->hasMany(Review::class, 'discipline_id')->where('discipline', 'therapie');
+    }
+
+    public function events() {
+        return $this->hasMany(Event::class, 'discipline_id')
+            ->where('discipline_type', 'therapie')
+            ->where('start', '>=', now())
+            ->orderBy('start_time');
+    }
+
+    public function tag() {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(
+            Tag::class,
+            "entite_tags",
+            'entite_id',
+            'tag_id'
+        )->where('entite', 'therapie');
     }
 }
