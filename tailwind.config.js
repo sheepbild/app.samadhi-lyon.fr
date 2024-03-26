@@ -1,12 +1,14 @@
-const defaultTheme = require('tailwindcss/defaultTheme')
+import defaultTheme from 'tailwindcss/defaultTheme';
+import forms from '@tailwindcss/forms';
 
-module.exports = {
+export default {
     variants: {
         extend: {
             backgroundColor: ['active'],
         }
     },
     content: [
+        "./resources/**/*.blade.php",
         './app/**/*.php',
         './resources/**/*.html',
         './resources/**/*.js',
@@ -16,14 +18,13 @@ module.exports = {
         './resources/**/*.php',
         './resources/**/*.vue',
         './resources/**/*.twig',
-        "./resources/**/*.blade.php",
         "./resources/**/*.js",
         "./resources/**/*.vue",
     ],
     plugins: [
-        require('@tailwindcss/forms'),
-        require('@tailwindcss/typography'),
-        require("@tailwindcss/aspect-ratio"),
+        forms,
+        //typography,
+        //aspect-ratio
     ],
     safelist: ["xl:w-auto", "active"],
     theme: {
@@ -42,7 +43,7 @@ module.exports = {
             "primary-lightest": "#fff8f0",
             "primary-lighter": "#ffe8d9",
             "primary-light": "#fb6d11",
-            primary: "#f35627 ",
+            primary: "#f35627",
             "secondary-lighter": "#7e736f",
             "secondary-light": "#37241f",
             secondary: "#2d1b15",
