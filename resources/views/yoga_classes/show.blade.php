@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Yogas •')
+@section('title', $yoga_class->title)
 
 @section('content')
 
@@ -10,8 +10,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-
-                    style="background-image:url(https://source.unsplash.com/1000x640/?ge-04)"
+                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }})"
 
                 ></div>
                 <div
@@ -27,7 +26,9 @@
                             <a
                                 href="/"
                                 class="font-hk text-base text-white transition-colors hover:text-primary"
-                            >Home</a
+                            >
+                                {{ __('Home') }}
+                            </a
                             >
                             <span class="px-2 font-hk text-base text-white">.</span>
                             <span class="font-hk text-base text-white">{{ $yoga_class->title }}</span>
@@ -39,7 +40,7 @@
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                    x-data="{ selectedImage: 'https://source.unsplash.com/1000x640/?ack-2' }"
+                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}' }"
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
@@ -53,43 +54,16 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="product image"
-                                    src="https://source.unsplash.com/1000x640/?ack-2"
+                                    src="https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}"
                                 />
                             </div>
                         </div>
-
-{{--                        <div class="relative mr-3 w-28 pb-5 sm:w-32 sm:pr-0 lg:w-24 xl:w-28">--}}
-{{--                            <div--}}
-{{--                                class="relative flex w-full items-center justify-center rounded border border-grey bg-v-pink"--}}
-{{--                            >--}}
-{{--                                <img--}}
-{{--                                    class="cursor-pointer object-cover"--}}
-{{--                                    @click="selectedImage = $event.target.src"--}}
-{{--                                    alt="product image"--}}
-{{--                                    src="https://source.unsplash.com/1000x640/?-03-1"--}}
-{{--                                />--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-
-{{--                        <div class="relative mr-3 w-28 pb-5 sm:w-32 sm:pr-0 lg:w-24 xl:w-28">--}}
-{{--                            <div--}}
-{{--                                class="relative flex w-full items-center justify-center rounded border border-grey bg-v-pink"--}}
-{{--                            >--}}
-{{--                                <img--}}
-{{--                                    class="cursor-pointer object-cover"--}}
-{{--                                    @click="selectedImage = $event.target.src"--}}
-{{--                                    alt="product image"--}}
-{{--                                    src="https://source.unsplash.com/1000x640/?-03-2"--}}
-{{--                                />--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-
                     </div>
                     <div class="relative w-full pb-5 sm:pb-0">
                         <div
                             class="aspect-w-1 aspect-h-1 relative flex items-center justify-center rounded border border-grey bg-v-pink"
                         >
-                            <img class="object-cover" alt="product image" :src="selectedImage" />
+                            <img class="object-cover" alt="{{ $yoga_class->title }}" :src="selectedImage" />
                         </div>
                     </div>
                 </div>
@@ -107,8 +81,8 @@
 {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3">
-                              <span class="font-hk text-secondary truncate">
-                                  {!! \Illuminate\Support\Str::limit($yoga_class->description, 200 , '...') !!}
+                              <span class="font-hk text-secondary">
+                                  {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
                               </span>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
@@ -116,7 +90,7 @@
                         </div>
                         <div class="flex items-center pt-3 pb-8">
                             @if(count($yoga_class->reviews) == 0)
-                                <span>No reviews, yet</span>
+                                <span>{{ __('No reviews, yet') }}</span>
                             @else
                                 <div class="flex items-center">
                                     @for($i = 0; $i < round($yoga_class->reviews->avg('rating')); $i++)
@@ -147,7 +121,7 @@
                             @if($event)
                                 {{ $event->start }}
                             @else
-                                No next course
+                                {{ __('No next course') }}
                             @endif
                         </p>
                     </div>
@@ -155,7 +129,9 @@
                         <p class="font-hk text-secondary">
                             <span class="pr-2">Tags:</span>
                             @if(!$yoga_class->tag()->first())
-                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">No Tags</span>
+                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                    {{ __('No tags') }}
+                                </span>
                             @else
                                 @foreach($yoga_class->tag as $tag)
                                     <x-tags :tag="$tag"/>
@@ -189,7 +165,7 @@
                         class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
                         :class="{ 'active': activeTab === 'professionnel-information' }"
                     >
-                        Professionnel Information
+                        {{ __('Teacher Informations') }}
                     </span>
 
                     <span
@@ -197,7 +173,7 @@
                         class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
                         :class="{ 'active': activeTab === 'reviews' }"
                     >
-                        Reviews
+                        {{ __('Reviews')  }}
                     </span>
 
                 </div>
@@ -246,10 +222,10 @@
                             <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
                                 <div class="w-full">
                                     <label class="mb-2 block font-hk text-sm text-secondary"
-                                        for="name">Name</label>
+                                        for="name">{{ __('Name') }}</label>
                                     <input
                                         type="text"
-                                        placeholder="Enter your Name"
+                                        placeholder="{{ __('Enter your name') }}"
                                         class="form-input"
                                         name="name"
                                     />
@@ -261,7 +237,7 @@
                                 </div>
                                 <div class="w-full pt-10 sm:pt-0">
                                     <label class="mb-2 block font-hk text-sm text-secondary">
-                                        Rating
+                                        {{ __('Rating') }}
                                     </label>
                                     <div class="form-group required">
                                         <div class="col-sm-12">
@@ -278,15 +254,15 @@
                                 <label
                                     for="message"
                                     class="mb-2 block font-hk text-sm text-secondary"
-                                >Review Message</label
+                                >{{ __('Review Message') }}</label
                                 >
                                 <textarea
-                                    placeholder="Write your review here"
+                                    placeholder="{{ __('Write your review here') }}"
                                     class="form-textarea h-28"
                                     name="message"
                                 ></textarea>
                             </div>
-                            <button type="submit" class="mt-10 btn btn-primary">Submit Review</button>
+                            <button type="submit" class="mt-10 btn btn-primary">{{ __('Submit Review') }}</button>
 
                         </form>
                     </div>
@@ -296,12 +272,12 @@
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
                     <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl">
-                        Related Products
+                        {{ __('Related Disciplines') }}
                     </h2>
                     <p
                         class="pt-2 pb-6 font-hk text-lg text-secondary-lighter sm:pb-8 md:text-xl lg:pb-0"
                     >
-                        Get the latest news & updates from Elyssi
+                        {{ __('Discover other disciplines that may interest you') }}
                     </p>
                 </div>
                 <x-yoga-carousel :yoga_classes="$yoga_classes"/>
