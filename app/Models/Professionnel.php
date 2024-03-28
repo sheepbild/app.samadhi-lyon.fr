@@ -14,10 +14,4 @@ class Professionnel extends Model
     protected $guarded = [];
     protected $connection = 'objects';
 
-    public function yoga() {
-        return $this->hasMany(Yoga::class, 'professionnel_id');
-    }
-    public function therapie() {
-        return $this->hasMany(Therapies::class, 'professionnel_id');
-    }
 }

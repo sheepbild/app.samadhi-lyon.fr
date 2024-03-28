@@ -30,7 +30,7 @@
                             >Home</a
                             >
                             <span class="px-2 font-hk text-base text-white">.</span>
-                            <span class="font-hk text-base text-white">{{ $yoga_class->prof->name }}</span>
+                            <span class="font-hk text-base text-white">{{ $yoga_class->title }}</span>
                         </div>
                     </div>
                 </div>
@@ -107,24 +107,26 @@
 {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3">
-                              <span class="font-hk text-secondary truncate"
-                              >{!! \Illuminate\Support\Str::limit($yoga_class->description, 200 , '...') !!}</span
-                              >
+                              <span class="font-hk text-secondary truncate">
+                                  {!! \Illuminate\Support\Str::limit($yoga_class->description, 200 , '...') !!}
+                              </span>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
 {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
-                            <div class="flex items-center">
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                            </div>
-                            <span class="ml-2 font-hk text-sm text-secondary"
-                            >(45)</span
-                            >
+                            @if(count($yoga_class->reviews) == 0)
+                                <span>No reviews, yet</span>
+                            @else
+                                <div class="flex items-center">
+                                    @for($i = 0; $i < round($yoga_class->reviews->avg('rating')); $i++)
+                                        <i class="bx bxs-star text-primary"></i>
+                                    @endfor
+                                </div>
+                                <span class="ml-2 font-hk text-sm text-secondary">
+                                ({{count($yoga_class->reviews)}})
+                                </span>
+                            @endif
                         </div>
                     </div>
                     <div class="flex pb-5">
@@ -142,11 +144,23 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
+                            @if($event)
+                                {{ $event->start }}
+                            @else
+                                No next course
+                            @endif
                         </p>
                     </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">
-                            <span class="pr-2">Tags:</span>{{ $yoga_class->tags }}
+                            <span class="pr-2">Tags:</span>
+                            @if(!$yoga_class->tag()->first())
+                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">No Tags</span>
+                            @else
+                                @foreach($yoga_class->tag as $tag)
+                                    <x-tags :tag="$tag"/>
+                                @endforeach
+                            @endif
                         </p>
                     </div>
                     <div class="group flex pb-8">
@@ -222,6 +236,9 @@
                         class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
                         role="tabpanel">
                         @foreach($yoga_class->reviews as $review)
+                            @if(!($review->is_active == 1))
+                                @continue
+                            @endif
                             <x-discipline-review :review="$review"/>
                         @endforeach
                         <form method="POST" action="/yoga_classes/{{ $yoga_class->id }}/reviews" class="mx-auto w-5/6">

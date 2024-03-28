@@ -14,7 +14,7 @@ class Yoga extends Model
     use SoftDeletes;
 
     protected $guarded = [];
-    protected $with = ['reviews', 'prof'];
+    protected $with = ['reviews', 'prof', 'tag', 'events'];
     protected $connection = 'objects';
 
     public function prof() {
@@ -32,9 +32,17 @@ class Yoga extends Model
         return $this->hasMany(Review::class, 'discipline_id')->where('discipline', 'yoga');
     }
 
+    //Events
     public function events() {
-        return $this->hasMany(Event::class, 'discipline_id')->where('discipline_type', 'yoga');
+        return $this->hasMany(Event::class, 'discipline_id')
+            ->where('discipline_type', 'yoga')
+            ->where('start', '>=', now())
+            ->orderBy('start_time');
     }
+
+//    public function getNextEvent(){
+//        return $this->events()->getQuery()->where('start', '>=', now())->orderBy('start_time');
+//    }
 
     public function getAvisActiveAttribute() {
         return $this->avis->where('is_active', 1);
@@ -47,17 +55,18 @@ class Yoga extends Model
         return $interval->format('%a') .' jours';
     }
 
-    public function tags() {
+    public function tag() {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(
             Tag::class,
             "entite_tags",
             'entite_id',
             'tag_id'
-        )->where('entite', 'yoga_classes');
+        )->where('entite', 'yoga');
     }
 
     public function icone() {
         return $this->belongsTo(Icone::class, 'icon_id');
     }
+
 }

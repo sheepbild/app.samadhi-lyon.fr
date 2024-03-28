@@ -67,4 +67,4 @@ Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, '
 
 
 Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
-//Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'therapieStore']);
+Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'therapieStore']);

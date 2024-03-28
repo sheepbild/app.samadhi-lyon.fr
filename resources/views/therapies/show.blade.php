@@ -30,7 +30,7 @@
                             >Home</a
                             >
                             <span class="px-2 font-hk text-base text-white">.</span>
-                            <span class="font-hk text-base text-white">{{ $therapie->prof->name }}</span>
+                            <span class="font-hk text-base text-white">{{ $therapie->title }}</span>
                         </div>
                     </div>
                 </div>
@@ -116,16 +116,18 @@
                             {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
+                            @if(count($therapie->reviews) == 0)
+                                <span>No reviews, yet</span>
+                            @else
                             <div class="flex items-center">
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
-                                <i class="bx bxs-star text-primary"></i>
+                                @for($i = 0; $i < round($therapie->reviews->avg('rating')); $i++)
+                                    <i class="bx bxs-star text-primary"></i>
+                                @endfor
                             </div>
-                            <span class="ml-2 font-hk text-sm text-secondary"
-                            >(45)</span
-                            >
+                            <span class="ml-2 font-hk text-sm text-secondary">
+                                ({{count($therapie->reviews)}})
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div class="flex pb-5">
@@ -143,11 +145,23 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
+                            @if($event)
+                                {{ $event->start }}
+                            @else
+                                No next course
+                            @endif
                         </p>
                     </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">
-                            <span class="pr-2">Tags:</span>{{ $therapie->tags }}
+                            <span class="pr-2">Tags:</span>
+                            @if(!$therapie->tag()->first())
+                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">No Tags</span>
+                            @else
+                                @foreach($therapie->tag as $tag)
+                                    <x-tags :tag="$tag"/>
+                                @endforeach
+                            @endif
                         </p>
                     </div>
                     <div class="group flex pb-8">
@@ -224,74 +238,54 @@
                         @foreach($therapie->reviews as $review)
                             <x-discipline-review :review="$review"/>
                         @endforeach
-                        <form class="mx-auto w-5/6">
-                            <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
-                                <div class="w-full">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="name"
-                                    >Name</label
-                                    >
-                                    <input
-                                        type="text"
-                                        placeholder="Enter your Name"
-                                        class="form-input"
-                                        id="name"
-                                    />
-                                </div>
-                                <div class="w-full pt-10 sm:pt-0">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="email"
-                                    >Email address</label
-                                    >
-                                    <input
-                                        type="email"
-                                        placeholder="Enter your email"
-                                        class="form-input"
-                                        id="email"
-                                    />
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
-                                <div class="w-full">
-                                    <label
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                        for="review_title"
-                                    >Review Title</label
-                                    >
-                                    <input
-                                        type="text"
-                                        placeholder="Enter your review title"
-                                        class="form-input"
-                                        id="review_title"
-                                    />
-                                </div>
-                                <div class="w-full pt-10 sm:pt-0">
-                                    <label class="mb-2 block font-hk text-sm text-secondary"
-                                    >Rating</label
-                                    >
-                                    <div class="flex pt-4">
-
+                        <form method="POST" action="/therapies/{{ $therapie->id }}/reviews" class="mx-auto w-5/6">
+                                @csrf
+                                <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
+                                    <div class="w-full">
+                                        <label class="mb-2 block font-hk text-sm text-secondary"
+                                               for="name">Name</label>
+                                        <input
+                                            type="text"
+                                            placeholder="Enter your Name"
+                                            class="form-input"
+                                            name="name"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="discipline"
+                                            value="therapie"
+                                        />
+                                    </div>
+                                    <div class="w-full pt-10 sm:pt-0">
+                                        <label class="mb-2 block font-hk text-sm text-secondary">
+                                            Rating
+                                        </label>
+                                        <div class="form-group required">
+                                            <div class="col-sm-12">
+                                                <input type="radio" id="star5" name="rating" value="1" /><label for="star1"></label>
+                                                <input type="radio" id="star4" name="rating" value="2" /><label for="star2"></label>
+                                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
+                                                <input type="radio" id="star2" name="rating" value="4" /><label for="star4"></label>
+                                                <input type="radio" id="star1" name="rating" value="5" /><label for="star5"></label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="sm:w-12/25 pt-10">
-                                <label
-                                    for="message"
-                                    class="mb-2 block font-hk text-sm text-secondary"
-                                >Review Message</label
-                                >
-                                <textarea
-                                    placeholder="Write your review here"
-                                    class="form-textarea h-28"
-                                    id="message"
-                                ></textarea>
-                            </div>
-                        </form>
-                        <div class="mx-auto w-5/6 pt-8 pb-4 text-center sm:text-left md:pt-10">
-                            <a href="/" class="btn btn-primary">Submit Review</a>
-                        </div>
+                                <div class="sm:w-12/25 pt-10">
+                                    <label
+                                        for="message"
+                                        class="mb-2 block font-hk text-sm text-secondary"
+                                    >Review Message</label
+                                    >
+                                    <textarea
+                                        placeholder="Write your review here"
+                                        class="form-textarea h-28"
+                                        name="message"
+                                    ></textarea>
+                                </div>
+                                <button type="submit" class="mt-10 btn btn-primary">Submit Review</button>
+
+                            </form>
                     </div>
                 </div>
             </div>
@@ -350,7 +344,7 @@
             </div>
         </div>
     </div>
-
+    
     <!-- Splide's CDN  -->
     <script
         src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.12/dist/js/splide.min.js"
