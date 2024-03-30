@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\DashboardController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
@@ -24,8 +25,8 @@ use App\Http\Controllers\ReviewsController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/', function () { return redirect()->route('home'); });
 Route::get('/', [HomeController::class, 'index'],)->name('home');
+Route::get('/', function () { return redirect()->route('home'); });
 
 Route::view('/about', 'about')->name('about');
 
@@ -61,10 +62,19 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 });
 
-
 Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'yogaStore']);
 
-
 Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'therapieStore']);
+
+Route::group(['middleware' => 'isActive'], function () {
+    Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
+});
+
+Route::get('/', function () {
+    if(Auth::guest())return view('auth.login');
+    else return redirect('home');
+});
+
+Route::get('/', [HomeController::class, 'index'],)->name('home');

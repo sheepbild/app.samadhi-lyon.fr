@@ -70,7 +70,7 @@
                     </a>
                     <div class="flex items-center">
                         <a
-                            href="/account/dashboard"
+                            href="{{ route('dashboard.account') }}"
                             class="group rounded-full border-2 border-transparent p-2 transition-all hover:border-primary sm:p-4"
                         >
                             <img
@@ -162,164 +162,19 @@
 
                                     <div class="relative z-20 flex-1">
                                         <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Man
+                                            Cours du moment
                                         </h4>
                                         <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Boots</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Blutcher Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Chelsea Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Chukka Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Dress Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Work Boot</a
-                                                >
-                                            </li>
-
-                                        </ul>
-                                    </div>
-
-                                    <div class="relative z-20 flex-1">
-                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Woman
-                                        </h4>
-                                        <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Accessories</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Belts</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Caps</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Laces</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Socks</a
-                                                >
-                                            </li>
-
-                                        </ul>
-                                    </div>
-
-                                    <div class="relative z-20 flex-1">
-                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Kids
-                                        </h4>
-                                        <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Shoes</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Derby Shoes</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Belts</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Caps</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Laces</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Socks</a
-                                                >
-                                            </li>
-
+                                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle() as $yoga)
+                                                <li>
+                                                    <a
+                                                        href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                    >
+                                                        {{ $yoga->title }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
                                         </ul>
                                     </div>
 
@@ -349,170 +204,26 @@
                                 <div
                                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
                                 >
-
-                                    <div class="relative z-20 flex-1">
-                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Man
-                                        </h4>
-                                        <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Boots</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Blutcher Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Chelsea Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Chukka Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Dress Boot</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Work Boot</a
-                                                >
-                                            </li>
-
-                                        </ul>
-                                    </div>
-
-                                    <div class="relative z-20 flex-1">
-                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Woman
-                                        </h4>
-                                        <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Accessories</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Belts</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Caps</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Laces</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Socks</a
-                                                >
-                                            </li>
-
-                                        </ul>
-                                    </div>
-
-                                    <div class="relative z-20 flex-1">
-                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                            Kids
-                                        </h4>
-                                        <ul>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Shoes</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Derby Shoes</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Belts</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Caps</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Laces</a
-                                                >
-                                            </li>
-
-                                            <li>
-                                                <a
-                                                    href="/collection-grid"
-                                                    class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                                >Socks</a
-                                                >
-                                            </li>
-
-                                        </ul>
-                                    </div>
-
+                                    @foreach(App\Models\TherapieCategories::all()->shuffle() as $cat)
+                                        <div class="relative z-20 flex-1">
+                                            <h4 class="font-hkbold mb-2 text-base text-secondary">
+                                                {{ $cat->title }}
+                                            </h4>
+                                            <ul>
+                                                @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('therapies.show', $therapy->id) }}"
+                                                            class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                        >
+                                                            {{ $therapy->title }}
+                                                        </a
+                                                        >
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endforeach
                                     <div class="flex-1">
                                         <div
                                             class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
@@ -841,7 +552,7 @@
     @endisset
     <div class="container py-8">
         <p class="text-center font-hk text-base text-secondary">
-            Tous droits réservés © 2024 <br>
+            Tous droits réservés © 2024 <br><br>
             <a href="#" target="_blank" class="text-primary"
             >
                 <img

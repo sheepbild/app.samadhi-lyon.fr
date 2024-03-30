@@ -15,20 +15,25 @@
                         >contact@samadhi-lyon.fr</a
                         >
                     </li>
-
                     <li class="block pb-2">
                         <a
-                            href="tel:0123234222"
+                            href="tel:+33{{ \App\Models\Setting::first()->tel_princ }}"
                             class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
-                        >0123 234 222</a
+                        >{{ \App\Models\Setting::first()->tel_princ }}</a
                         >
                     </li>
-
                     <li class="block pb-2">
                         <a
-                            href="https://elyssi.tailwindmade.com"
+                            href="tel:+33{{ \App\Models\Setting::first()->tel_sec }}"
                             class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
-                        >Samadhi-Lyon</a
+                        >{{ \App\Models\Setting::first()->tel_sec }}</a
+                        >
+                    </li>
+                    <li class="block pb-2">
+                        <a
+                            href="#"
+                            class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
+                        >Samadhi Lyon</a
                         >
                     </li>
 
@@ -38,11 +43,11 @@
                 <a
                     href="/"
                     class="font-butler text-4xl uppercase tracking-wider text-white"
-                >Elyssi.</a
+                >Samadhi</a
                 >
                 <div class="flex items-center justify-center pt-5">
 
-                    <a href="https://www.google.com" class="group">
+                    <a href="https://www.facebook.com/yogaenmoi" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >
@@ -52,7 +57,7 @@
                         </div>
                     </a>
 
-                    <a href="https://www.google.com" class="group">
+                    {{--<a href="https://www.google.com" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >
@@ -60,9 +65,9 @@
                                 class="bx bxl-twitter text-secondary transition-colors group-hover:text-white"
                             ></i>
                         </div>
-                    </a>
+                    </a>--}}
 
-                    <a href="https://www.google.com" class="group">
+                    <a href="https://www.instagram.com/samadhi_yoga_lyon_/" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >
@@ -72,7 +77,7 @@
                         </div>
                     </a>
 
-                    <a href="https://www.google.com" class="group">
+                    {{--<a href="https://www.google.com" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >
@@ -80,12 +85,14 @@
                                 class="bx bxl-pinterest text-secondary transition-colors group-hover:text-white"
                             ></i>
                         </div>
-                    </a>
+                    </a>--}}
 
                 </div>
             </div>
             <div class="text-center lg:text-left">
-                <h4 class="pb-8 font-hk text-xl font-bold text-white">Link</h4>
+                <h4 class="pb-8 font-hk text-xl font-bold text-white">
+                    {{ __('Quick Links') }}
+                </h4>
                 <ul class="list-reset">
 
                     <li class="block pb-2">

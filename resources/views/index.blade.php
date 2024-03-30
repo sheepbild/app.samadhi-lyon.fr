@@ -26,7 +26,7 @@
                                         </h3>
                                         <a
                                             href="{{ $banner->button_link }}"
-                                            class="btn btn-contessa-500 btn-lg mt-8"
+                                            class="btn btn-primary btn-lg mt-8"
                                         >
                                             {{ $banner->button_text }}
                                         </a>
