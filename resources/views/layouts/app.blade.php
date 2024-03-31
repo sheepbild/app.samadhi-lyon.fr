@@ -567,4 +567,20 @@
 
 
     <script src="/assets/js/main.js"></script>
+    <!-- toastr js -->
+    <script>
+        toastr.options = {
+            "progressBar" : true,
+            "positionClass" : "toast-top-right"
+        }
+    </script>
+    @if(\Illuminate\Support\Facades\Session::has('message'))
+        <script>
+            toastr.success("{{ \Illuminate\Support\Facades\Session::get('message') }}")
+        </script>
+    @elseif(\Illuminate\Support\Facades\Session::has('error'))
+        <script>
+            toastr.errors("{{ \Illuminate\Support\Facades\Session::get('error') }}")
+        </script>
+    @endif
 @endsection
