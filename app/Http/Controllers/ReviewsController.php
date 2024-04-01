@@ -2,46 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Database\QueryException;
-use App\Http\Controllers\Controller;
 use App\Models\Therapies;
 use App\Models\Yoga;
 
 class ReviewsController extends Controller
 {
-    public function yogaStore(Yoga $yoga_class){
+    public function store(Yoga $yoga_class, Therapies $therapie)
+    {
         request()->validate([
             'name' => 'required',
             'message' => 'required',
             'rating' => 'required'
         ]);
 
-        $yoga_class->reviews()->create([
-            'nom' => request('name'),
-            'discipline' => request('discipline'),
-            'message' => request('message'),
-            'is_active' => 1,
-            'rating' => request('rating')
-        ]);
+        try{
+            if (request('discipline') == 'yoga') {
+                $yoga_class->reviews()->create([
+                    'nom' => request('name'),
+                    'discipline' => request('discipline'),
+                    'message' => request('message'),
+                    'is_active' => 1,
+                    'rating' => request('rating')
+                ]);
 
-        return back();
-    }
-
-    public function therapieStore(Therapies $therapie){
-        request()->validate([
-            'name' => 'required',
-            'message' => 'required',
-            'rating' => 'required'
-        ]);
-
-        $therapie->reviews()->create([
-            'nom' => request('name'),
-            'discipline' => request('discipline'),
-            'message' => request('message'),
-            'is_active' => 1,
-            'rating' => request('rating')
-        ]);
-
-        return back();
+            } else {
+                $therapie->reviews()->create([
+                    'nom' => request('name'),
+                    'discipline' => request('discipline'),
+                    'message' => request('message'),
+                    'is_active' => 1,
+                    'rating' => request('rating')
+                ]);
+            }
+        } catch(\Exception $e) {
+            return back()->with('error', 'unable to add review');
+        }
+        return back()->with('message', 'Review has been added successfully!');
     }
 }

@@ -30,6 +30,9 @@ Route::get('/', function () { return redirect()->route('home'); });
 
 Route::view('/about', 'about')->name('about');
 
+//Calendar
+Route::view('/calendar', 'calendar')->name('calendar');
+
 Route::middleware('guest')->group(function () {
     Route::get('login', Login::class)
         ->name('login');
@@ -62,19 +65,17 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 });
 
-Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
-Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'yogaStore']);
-
-Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
-Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'therapieStore']);
-
 Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
 });
-
 Route::get('/', function () {
     if(Auth::guest())return view('auth.login');
     else return redirect('home');
 });
 
-Route::get('/', [HomeController::class, 'index'],)->name('home');
+Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
+Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+
+Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
+Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
