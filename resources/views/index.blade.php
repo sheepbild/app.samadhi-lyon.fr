@@ -44,7 +44,7 @@
                 >
                     <div>
                         <img
-                            src="/assets/img/icons/icon-shipping.svg"
+                            src="/assets/img/icons/mentoring-and-training/svg/010-training.svg"
                             class="h-12 w-12 object-contain object-center"
                             alt="icon"
                         />
@@ -64,7 +64,7 @@
                 >
                     <div>
                         <img
-                            src="/assets/img/icons/icon-support.svg"
+                            src="/assets/img/icons/mentoring-and-training/svg/023-key person.svg"
                             class="h-12 w-12 object-contain object-center"
                             alt="icon"
                         />
@@ -84,14 +84,14 @@
                 >
                     <div>
                         <img
-                            src="/assets/img/icons/icon-return.svg"
+                            src="/assets/img/icons/mentoring-and-training/svg/004-coaching.svg"
                             class="h-12 w-12 object-contain object-center"
                             alt="icon"
                         />
                     </div>
                     <div class="ml-6 md:mt-3 lg:mt-0">
                         <h3 class="font-hk text-xl font-semibold tracking-wide text-primary">
-                            Training
+                            {{ __('Trainings') }}
                         </h3>
                         <p class="font-hk text-base tracking-wide text-secondary-lighter">
                             Vérifiez les cours !

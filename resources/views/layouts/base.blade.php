@@ -52,7 +52,7 @@
 
         <meta property="og:image" content="https://elyssi.redpixelthemes.com/assets/img/social.jpg" />
 
-        <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+        <link rel="icon" type="image/png" href="{{ asset("assets/img/logos/logo.png") }}" />
 
         <meta name="twitter:card" content="summary_large_image" />
 
