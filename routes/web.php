@@ -25,7 +25,6 @@ use App\Http\Controllers\ReviewsController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/', [HomeController::class, 'index'],)->name('home');
 Route::get('/', function () { return redirect()->route('home'); });
 
 Route::view('/about', 'about')->name('about');
@@ -70,8 +69,10 @@ Route::group(['middleware' => 'isActive'], function () {
 });
 Route::get('/', function () {
     if(Auth::guest())return view('auth.login');
-    else return redirect('home');
+    else return redirect(route('home'));
 });
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
 Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');

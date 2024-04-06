@@ -131,7 +131,9 @@
                             <a
                                 href="/"
                                 class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
-                            >Home</a
+                            >
+                                {{ __('Home') }}
+                            </a
                             >
                         </li>
 
@@ -139,7 +141,9 @@
                             <a
                                 href="/about"
                                 class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
-                            >About</a
+                            >
+                                {{ __('Discover the place') }}
+                            </a
                             >
                         </li>
 
@@ -165,7 +169,24 @@
                                             Cours du moment
                                         </h4>
                                         <ul>
-                                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle() as $yoga)
+                                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
+                                                <li>
+                                                    <a
+                                                        href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                    >
+                                                        {{ $yoga->title }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                    <div class="relative z-20 flex-1" style="margin-right:150px;">
+                                        <h4 class="font-hkbold mb-2 text-base text-secondary">
+                                            Les plus populaires
+                                        </h4>
+                                        <ul>
+                                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
                                                 <li>
                                                     <a
                                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
@@ -181,7 +202,7 @@
                                     <div class="flex-1">
                                         <div
                                             class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
-                                            style="background-image: url(https://source.unsplash.com/1000x640/?-menu)"
+                                            style="background-image: url({{ asset('assets/img/banner-11-min.jpg') }})"
                                         ></div>
                                     </div>
                                 </div>
