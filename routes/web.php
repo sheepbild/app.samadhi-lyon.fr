@@ -31,6 +31,7 @@ Route::view('/about', 'about')->name('about');
 
 //Calendar
 Route::view('/calendar', 'calendar')->name('calendar');
+Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', Login::class)

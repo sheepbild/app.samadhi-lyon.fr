@@ -1,0 +1,149 @@
+<div class="hidden justify-center lg:flex lg:pt-8">
+    <ul class="list-reset flex items-center">
+
+        <li class="mr-10">
+            <a
+                href="/"
+                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >
+                {{ __('Home') }}
+            </a
+            >
+        </li>
+
+        <li class="mr-10">
+            <a
+                href="/about"
+                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >
+                {{ __('Discover the place') }}
+            </a
+            >
+        </li>
+
+        <li class="group mr-10 hidden lg:block">
+            <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
+                                <span
+                                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
+                                    Yoga & Pilates
+                                </span>
+                <i
+                    class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
+                ></i>
+            </div>
+            <div
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-40 w-2/3 pt-10 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+            >
+                <div
+                    class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
+                >
+
+                    <div class="relative z-20 flex-1">
+                        <h4 class="font-hkbold mb-2 text-base text-secondary">
+                            Cours du moment
+                        </h4>
+                        <ul>
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
+                                <li>
+                                    <a
+                                        href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                    >
+                                        {{ $yoga->title }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <div class="relative z-20 flex-1" style="margin-right:150px;">
+                        <h4 class="font-hkbold mb-2 text-base text-secondary">
+                            Les plus populaires
+                        </h4>
+                        <ul>
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
+                                <li>
+                                    <a
+                                        href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                    >
+                                        {{ $yoga->title }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <div class="flex-1">
+                        <div
+                            class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
+                            style="background-image: url({{ asset('assets/img/banner-11-min.jpg') }})"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="group mr-10 hidden lg:block">
+            <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
+                                <span
+                                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
+                                    Therapies
+                                </span>
+                <i
+                    class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
+                ></i>
+            </div>
+            <div
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-40 w-2/3 pt-10 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+            >
+                <div
+                    class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
+                >
+                    @foreach(App\Models\TherapieCategories::all()->shuffle() as $cat)
+                        <div class="relative z-20 flex-1">
+                            <h4 class="font-hkbold mb-2 text-base text-secondary">
+                                {{ $cat->title }}
+                            </h4>
+                            <ul>
+                                @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                    <li>
+                                        <a
+                                            href="{{ route('therapies.show', $therapy->id) }}"
+                                            class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        >
+                                            {{ $therapy->title }}
+                                        </a
+                                        >
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+                    <div class="flex-1">
+                        <div
+                            class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
+                            style="background-image: url(https://source.unsplash.com/1000x640/?-menu)"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="mr-10">
+            <a
+                href="#"
+                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >Training</a
+            >
+        </li>
+
+        <li class="mr-10">
+            <a
+                href="#"
+                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >Contact</a
+            >
+        </li>
+
+    </ul>
+</div>

@@ -8,16 +8,19 @@
     </div>
 @endsection
 @push('scripts')
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script>
-        // document.addEventListener('DOMContentLoaded', function (){
-        //    const calendarEl = document.getElementById('calendar');
-        //
-        //    const calendar = new FullCalendar.Calendar(calendarEl, {
-        //        initialView: 'dayGridMonth'
-        //    });
-        //
-        //    calendar.render();
-        // });
+        document.addEventListener('DOMContentLoaded', function (){
+            const calendarEl = document.getElementById('calendar');
+
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth'
+            });
+
+            calendar.render();
+        });
+        /*
         import { Calendar } from '@fullcalendar/core';
         import dayGridPlugin from '@fullcalendar/daygrid';
         import timeGridPlugin from '@fullcalendar/timegrid';
@@ -33,7 +36,7 @@
                 right: 'dayGridMonth,timeGridWeek,listWeek'
             }
         });
-        calendar.render();
+        calendar.render();*/
     </script>
 
 @endpush
