@@ -104,25 +104,37 @@
                         </div>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Professionnel:</p>
+                        <p class="font-hk text-secondary">Instructor:</p>
                         <p class="font-hkbold pl-3 text-primary">
                             {{ $yoga_class->prof->name }}
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Durée:</p>
+                        <p class="font-hk text-secondary">Duration:</p>
                         <p class="font-hkbold pl-3 text-primary">
                             {{ $yoga_class->duree_seance }} hr
                         </p>
                     </div>
                     <div class="flex pb-5">
+                        <p class="font-hk text-secondary">Can children attend?:</p>
+                        <p class="font-hkbold pl-3 text-primary">
+                            @if($yoga_class->is_for_children == 1)
+                                Yes
+                            @else
+                                No
+                            @endif
+                        </p>
+                    </div>
+                    <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            @if($event)
-                                {{ $event->start }}
-                            @else
-                                {{ __('No next course') }}
-                            @endif
+{{--                                @if($event)--}}
+{{--                                    {{ $event->start }}--}}
+{{--                                @else--}}
+{{--                                    {{ __('No next course') }}--}}
+{{--                                @endif--}}
+                            {{ __('No next course') }}
+
                         </p>
                     </div>
                     <div class="flex pb-5">
@@ -144,8 +156,10 @@
                         <button class="btn btn-outline mr-4 md:mr-6">10 COURS</button>
                         <button onclick="openCalendar()" class="btn btn-primary">Planning</button>
                     </div>
-                    <div id="calendar">
-                        <x-calendar/>
+                    <div class="flex pb-5">
+                        <div id="calendar" style="max-width: 5000px;">
+                            <x-calendar/>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -166,8 +180,6 @@
                 <x-frontend.disciplines.discipline-carousel :disciplines="$yoga_classes"/>
             </div>
         </div>
-
-
         <x-login-module></x-login-module>
     </div>
 
@@ -186,6 +198,4 @@
         }
     }
     </script>
-
-
 @endsection
