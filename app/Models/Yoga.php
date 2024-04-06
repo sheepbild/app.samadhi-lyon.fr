@@ -14,7 +14,7 @@ class Yoga extends Model
     use SoftDeletes;
 
     protected $guarded = [];
-    protected $with = ['reviews', 'prof', 'tag', 'events'];
+    protected $with = ['prof'];
     protected $connection = 'objects';
 
     public function prof() {
@@ -36,8 +36,6 @@ class Yoga extends Model
     public function events() {
         return $this->hasMany(Event::class, 'discipline_id')
             ->where('discipline_type', 'yoga')
-            ->where('start', '>=', now())
-            ->orderBy('start_time');
     }
 
 //    public function getNextEvent(){
