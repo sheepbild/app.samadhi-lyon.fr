@@ -4,7 +4,7 @@
     </p>
     <div class="flex flex-col pl-3">
 
-        <a href="{{ route('dashboard.account') }}"
+        <a href="{{ route('dashboard.history') }}"
            class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary border-primary ">
             Mon historique
         </a>
@@ -15,7 +15,7 @@
         <a href="/account/wishlist"
            class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Wishlist</a>
 
-        <a href="/account/account-details"
+        <a href="{{ route('dashboard.account') }}"
            class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Account
             Details</a>
 

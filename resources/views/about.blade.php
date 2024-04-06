@@ -25,8 +25,7 @@
                                 <a
                                     href="/"
                                     class="font-hk text-base text-white transition-colors hover:text-primary"
-                                >{{ __('Home') }}</a
-                                >
+                                >{{ __('Home') }}</a>
                                 <span class="px-2 font-hk text-base text-white">.</span>
                                 <span class="font-hk text-base text-white">{{ __('About Us') }}</span>
                             </div>

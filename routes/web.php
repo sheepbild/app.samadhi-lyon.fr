@@ -67,6 +67,7 @@ Route::middleware('auth')->group(function () {
 
 Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
+    Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
 });
 Route::get('/', function () {
     if(Auth::guest())return view('auth.login');
