@@ -5,19 +5,23 @@
     <div class="flex flex-col pl-3">
 
         <a href="{{ route('dashboard.history') }}"
-           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary border-primary ">
+           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary">
             Mon historique
         </a>
 
         <a href="/account/orders"
-           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Orders</a>
+           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk">
+            Orders
+        </a>
 
         <a href="/account/wishlist"
-           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Wishlist</a>
+           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
+            Wishlist
+        </a>
 
         <a href="{{ route('dashboard.account') }}"
-           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Account
-            Details</a>
+           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
+            Account  Details</a>
 
     </div>
     <form method="POST" action="{{ route('logout') }}">

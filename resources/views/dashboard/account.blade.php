@@ -163,9 +163,12 @@
                                         </div>
                                         <div class="">
                                             <label for="zip" class="mb-2 block font-hk text-secondary"
-                                            >Zip Code</label
+                                            >Country</label
                                             >
-                                            <input type="email" class="form-input" id="zip" />
+                                            <select class="form-select" id="country">
+                                                <option></option>
+                                                <option value="us">United States</option>
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="mt-5">
@@ -180,12 +183,12 @@
                                 </div>
                                 <div class="mt-8">
                                     <h4 class="font-hkbold mb-2 text-xl text-secondary sm:text-left">
-                                        Billing Address
+                                        {{ __('Address') }}
                                     </h4>
                                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                         <div class="w-full">
                                             <label for="bstreet" class="mb-2 block font-hk text-secondary"
-                                            >Street</label
+                                            >{{ __('Street 1') }}</label
                                             >
                                             <input type="text" class="form-input" id="bstreet" />
                                         </div>
@@ -193,7 +196,7 @@
                                             <label
                                                 for="bstreet2"
                                                 class="mb-2 block font-hk text-secondary"
-                                            >Street 2</label
+                                            >{{ __('Street 2') }}</label
                                             >
                                             <input type="email" class="form-input" id="bstreet2" />
                                         </div>
@@ -201,21 +204,21 @@
                                     <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
                                         <div class="">
                                             <label for="bcity" class="mb-2 block font-hk text-secondary"
-                                            >City</label
+                                            >{{ __('City') }}</label
                                             >
                                             <input type="text" class="form-input" id="bcity" />
                                         </div>
                                         <div class="">
-                                            <label for="bstate" class="mb-2 block font-hk text-secondary"
-                                            >State</label
-                                            >
-                                            <input type="email" class="form-input" id="bstate" />
-                                        </div>
-                                        <div class="">
                                             <label for="bzip" class="mb-2 block font-hk text-secondary"
-                                            >Zip Code</label
+                                            >{{ __('Zip Code') }}</label
                                             >
                                             <input type="email" class="form-input" id="bzip" />
+                                        </div>
+                                        <div class="">
+                                            <label for="blang" class="mb-2 block font-hk text-secondary"
+                                            >{{ __('Lang') }}</label
+                                            >
+                                            <input type="email" class="form-input" id="blang" />
                                         </div>
                                     </div>
                                     <div class="mt-5">
