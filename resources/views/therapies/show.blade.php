@@ -174,121 +174,7 @@
                 </div>
             </div>
 
-            <div class="pb-16 sm:pb-20 md:pb-24" x-data="{ activeTab: 'description' }">
-                <div class="tabs flex flex-col sm:flex-row" role="tablist">
-
-                    <span
-                        @click="activeTab = 'description'"
-                        class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
-                        :class="{ 'active': activeTab === 'description' }">
-                        Description
-                    </span>
-
-                    <span
-                        @click="activeTab = 'professionnel-information'"
-                        class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
-                        :class="{ 'active': activeTab === 'professionnel-information' }"
-                    >
-                        Professionnel Information
-                    </span>
-
-                    <span
-                        @click="activeTab = 'reviews'"
-                        class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
-                        :class="{ 'active': activeTab === 'reviews' }"
-                    >
-                        Reviews
-                    </span>
-
-                </div>
-                <div class="tab-content relative">
-                    <div
-                        :class="{ 'active': activeTab === 'description' }"
-                        class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
-                        role="tabpanel"
-                    >
-                        <div class="mx-auto w-5/6 text-center sm:text-left">
-                            <div class="font-hk text-base text-secondary">
-                                @if($therapie->description)
-                                    {!! $therapie->description !!}
-                                @else
-                                    Le yoga est une pratique ancienne qui offre de nombreux bienfaits pour le corps et l'esprit. En plus d'améliorer la
-                                    flexibilité et la force musculaire, il favorise la relaxation et la réduction du stress. Le yoga comprend également
-                                    des techniques de respiration qui aident à améliorer la santé respiratoire et à augmenter la concentration. En outre,
-                                    cette discipline peut contribuer à améliorer la posture et à soulager les tensions musculaires, ce qui peut être
-                                    particulièrement bénéfique pour les personnes passant de longues heures assises. En résumé, le yoga est un moyen
-                                    efficace d'améliorer la santé physique et mentale, en apportant équilibre et bien-être dans la vie quotidienne.
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        :class="{ 'active': activeTab === 'professionnel-information' }"
-                        class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
-                        role="tabpanel">
-
-                        <div class="mx-auto w-5/6 text-center sm:text-left">
-                            <x-professionnel-information :prof="$therapie->prof"/>
-                        </div>
-                    </div>
-                    <div
-                        :class="{ 'active': activeTab === 'reviews' }"
-                        class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
-                        role="tabpanel">
-                        @foreach($therapie->reviews as $review)
-                            <x-discipline-review :review="$review"/>
-                        @endforeach
-                        <form method="POST" action="/therapies/{{ $therapie->id }}/reviews" class="mx-auto w-5/6">
-                                @csrf
-                                <div class="grid grid-cols-1 gap-x-10 gap-y-5 pt-10 sm:grid-cols-2">
-                                    <div class="w-full">
-                                        <label class="mb-2 block font-hk text-sm text-secondary"
-                                               for="name">Name</label>
-                                        <input
-                                            type="text"
-                                            placeholder="Enter your Name"
-                                            class="form-input"
-                                            name="name"
-                                        />
-                                        <input
-                                            type="hidden"
-                                            name="discipline"
-                                            value="therapie"
-                                        />
-                                    </div>
-                                    <div class="w-full pt-10 sm:pt-0">
-                                        <label class="mb-2 block font-hk text-sm text-secondary">
-                                            Rating
-                                        </label>
-                                        <div class="form-group required">
-                                            <div class="col-sm-12">
-                                                <input type="radio" id="star5" name="rating" value="1" /><label for="star1"></label>
-                                                <input type="radio" id="star4" name="rating" value="2" /><label for="star2"></label>
-                                                <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
-                                                <input type="radio" id="star2" name="rating" value="4" /><label for="star4"></label>
-                                                <input type="radio" id="star1" name="rating" value="5" /><label for="star5"></label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="sm:w-12/25 pt-10">
-                                    <label
-                                        for="message"
-                                        class="mb-2 block font-hk text-sm text-secondary"
-                                    >Review Message</label
-                                    >
-                                    <textarea
-                                        placeholder="Write your review here"
-                                        class="form-textarea h-28"
-                                        name="message"
-                                    ></textarea>
-                                </div>
-                                <button type="submit" class="mt-10 btn btn-primary">Submit Review</button>
-
-                            </form>
-                    </div>
-                </div>
-            </div>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
@@ -301,7 +187,7 @@
                         Get the latest news & updates from Elyssi
                     </p>
                 </div>
-                <x-therapies-carousel :therapies="$therapies"/>
+                <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>
             </div>
         </div>
 

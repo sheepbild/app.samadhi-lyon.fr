@@ -33,16 +33,14 @@
     <div
         class="relative mt-8 ml-6 w-full bg-white px-4 pt-8 pb-6 sm:ml-10 lg:mt-0 lg:ml-auto lg:w-3/5 2xl:w-3/4"
     >
-        <div class="collection-slider">
-            <div class="splide__track">
-                <div class="splide__list">
-                    @foreach($therapies as $therapie)
-                        @if(!($category->id == $therapie->categorie_id && $therapie->prof))
-                            @continue
-                        @endif
-                        <x-therapies-slider :therapie="$therapie"/>
-                    @endforeach
-                </div>
+        <div class="splide__track">
+            <div class="splide__list">
+                @foreach($therapies as $therapie)
+                    @if(!($category->id == $therapie->categorie_id && $therapie->prof))
+                        @continue
+                    @endif
+                    <x-frontend.disciplines.carousel-slider :discipline="$therapie"/>
+                @endforeach
             </div>
         </div>
     </div>

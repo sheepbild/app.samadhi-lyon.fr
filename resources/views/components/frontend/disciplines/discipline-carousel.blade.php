@@ -1,4 +1,4 @@
-@props(['yoga_classes'])
+@props(['disciplines'])
 <div
     class="product-slider relative"
     x-data
@@ -67,11 +67,11 @@
     <!--Splide JS-->
     <div class="splide__track">
         <div class="splide__list relative pt-12">
-            @foreach($yoga_classes as $yoga_class)
-                @if (! $yoga_class->prof )
+            @foreach($disciplines as $discipline)
+                @if (!$discipline->prof)
                     @continue
                 @endif
-                <x-carousel-slider :yoga_class="$yoga_class"/>
+                <x-frontend.disciplines.carousel-slider :discipline="$discipline"/>
             @endforeach
         </div>
     </div>
