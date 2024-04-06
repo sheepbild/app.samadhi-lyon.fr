@@ -11,21 +11,31 @@
                 <div class="mt-12 lg:mt-0 lg:w-3/4">
                     <div class="bg-grey-light py-10 px-6 sm:px-10">
                         <h1 class="font-hkbold mb-12 text-2xl text-secondary sm:text-left">
-                            Account Details
+                            {{ __('General')  }}
                         </h1>
-                        <div class="mb-12">
-                            <img
-                                src="https://source.unsplash.com/1000x640/?uthor"
-                                alt="user image"
-                                class="h-40 w-40 overflow-hidden rounded-full object-cover"
-                            />
-                        </div>
-
                         <form>
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div class="">
+                                    <img
+                                        src="https://source.unsplash.com/1000x640/author"
+                                        alt="user image"
+                                        class="h-40 w-40 overflow-hidden rounded-full object-cover"
+                                    />
+                                </div>
+                                <div class="">
+                                    <label for="description" class="mb-2 block font-hk text-secondary"
+                                    >{{ __('A propos de vous') }}</label
+                                    >
+                                    <div class="mt-2">
+                                        <textarea id="about" name="about" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+                                    </div>
+                                    <p class="mt-1 mb-2 text-sm leading-6 text-gray-600">Write a few sentences about yourself.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                <div class="">
                                     <label for="first_name" class="mb-2 block font-hk text-secondary"
-                                    >First Name</label
+                                    >{{ __('First Name') }}</label
                                     >
                                     <input
                                         type="text"
@@ -36,7 +46,7 @@
                                 </div>
                                 <div class="">
                                     <label for="last_name" class="mb-2 block font-hk text-secondary"
-                                    >Last Name</label
+                                    >{{ __('Last Name') }}</label
                                     >
                                     <input
                                         type="text"
@@ -49,21 +59,21 @@
                             <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
                                 <div class="">
                                     <label
-                                        for="name_displayed"
+                                        for="phone"
                                         class="mb-2 block font-hk text-secondary"
-                                    >Name Displayed</label
+                                    >{{ __('Phone') }}</label
                                     >
                                     <input
-                                        type="text"
+                                        type="tel"
                                         class="form-input"
                                         value=""
-                                        id="name_displayed"
+                                        id="phone"
                                     />
                                 </div>
                                 <div class="">
-                                    <label for="email" class="mb-2 block font-hk text-secondary"
-                                    >Email Address</label
-                                    >
+                                    <label for="email" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Email Address') }}
+                                    </label>
                                     <input
                                         type="email"
                                         class="form-input"
@@ -73,33 +83,67 @@
                                 </div>
                             </div>
 
-                            <div class="mt-5 w-full sm:w-1/2 md:pr-5">
-                                <label for="password" class="mb-2 block font-hk text-secondary"
-                                >Password</label
-                                >
-                                <input
-                                    type="password"
-                                    class="form-input"
-                                    value="password"
-                                    id="password"
-                                />
+                            <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
+                                <div class="">
+                                    <label for="website" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Website') }}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-input"
+                                        value=""
+                                        id="website"
+                                    />
+                                </div>
+                                <div class="">
+                                    <label for="birth_date" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Birth Date') }}
+                                    </label>
+                                    <input
+                                        type="date"
+                                        class="form-input"
+                                        value="birth_date"
+                                        id="birth_date"
+                                    />
+                                </div>
                             </div>
+                            <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
 
+                                <div class="">
+                                    <label for="birth_date" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Sexe') }}
+                                    </label>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center gap-x-3">
+                                            <input id="push-everything" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">Homme</label>
+                                        </div>
+                                        <div class="flex items-center gap-x-3">
+                                            <input id="push-email" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">Femme</label>
+                                        </div>
+                                        <div class="flex items-center gap-x-3">
+                                            <input id="push-nothing" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-nothing" class="block text-sm font-medium leading-6 text-gray-900">Non spécifié</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="my-8">
                                 <div>
                                     <h4 class="font-hkbold mb-2 text-xl text-secondary sm:text-left">
-                                        Shipping Address
+                                        {{ __('Address') }}
                                     </h4>
                                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                         <div class="w-full">
                                             <label for="street" class="mb-2 block font-hk text-secondary"
-                                            >Street</label
+                                            >{{ __('Street') }}</label
                                             >
                                             <input type="text" class="form-input" id="street" />
                                         </div>
                                         <div class="w-full">
                                             <label for="street2" class="mb-2 block font-hk text-secondary"
-                                            >Street 2</label
+                                            >{{ __('Street 2') }}</label
                                             >
                                             <input type="email" class="form-input" id="street2" />
                                         </div>
@@ -107,7 +151,7 @@
                                     <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
                                         <div class="">
                                             <label for="city" class="mb-2 block font-hk text-secondary"
-                                            >City</label
+                                            >{{ __('City') }}</label
                                             >
                                             <input type="text" class="form-input" id="city" />
                                         </div>
