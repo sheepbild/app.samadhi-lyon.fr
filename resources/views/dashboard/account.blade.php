@@ -7,35 +7,7 @@
             <div
                 class="flex flex-col justify-between pt-10 pb-16 sm:pt-12 sm:pb-20 lg:flex-row lg:pb-24"
             >
-                <div class="lg:w-1/4">
-                    <p class="pb-6 font-butler text-2xl text-secondary sm:text-3xl lg:text-4xl">
-                        {{ __('My Account') }}
-                    </p>
-                    <div class="flex flex-col pl-3">
-
-                        <a href="{{ route('dashboard.account') }}"
-                           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary border-primary ">
-                            Mon historique
-                        </a>
-
-                        <a href="/account/orders"
-                           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Orders</a>
-
-                        <a href="/account/wishlist"
-                           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Wishlist</a>
-
-                        <a href="/account/account-details"
-                           class="transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk text-grey-darkest ">Account
-                            Details</a>
-
-                    </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button
-                            class="mt-8 inline-block rounded border border-primary px-8 py-3 font-hk font-bold text-primary transition-all hover:bg-primary hover:text-white"
-                        >{{ __('Log Out') }}</button>
-                    </form>
-                </div>
+                <x-dashboard.menu></x-dashboard.menu>
 
                 <div class="mt-12 lg:mt-0 lg:w-3/4">
                     <div class="bg-grey-light py-8 px-5 md:px-8">
@@ -147,43 +119,6 @@
             </div>
         </div>
 
-        <div class="container mb-20">
-            <div
-                class="bg-cover bg-center bg-no-repeat"
-                style="background-image: url(/assets/img/bg-cta.png)"
-            >
-                <div class="py-16 text-center md:py-20">
-                    <h3 class="font-butler text-3xl tracking-wide text-white sm:text-4xl">
-                        Let's keep in touch
-                    </h3>
-                    <p class="px-6 pt-3 font-hk text-lg text-white sm:text-xl">
-                        Join our list and save 15% off your first order.
-                    </p>
-                    <form class="pt-10 sm:pt-12">
-                        <div
-                            class="mx-auto flex w-5/6 flex-col items-center justify-center sm:w-3/4 sm:flex-row lg:w-3/5 xl:w-1/2"
-                        >
-                            <label for="cta_email" class="relative block h-0 w-0 overflow-hidden"
-                            >Email</label
-                            >
-                            <input
-                                type="email"
-                                name="cta_email"
-                                id="cta_email"
-                                placeholder="ENTER YOUR EMAIL"
-                                class="form-input border-white bg-transparent text-sm uppercase text-white placeholder-grey-dark"
-                            />
-                            <button
-                                type="button"
-                                class="btn btn-primary mt-4 w-full sm:ml-5 sm:mt-0 sm:w-auto"
-                                aria-label="Subscribe button"
-                            >
-                                SUBSCRIBE
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+        <x-login-module></x-login-module>
     </div>
 @endsection
