@@ -19,16 +19,16 @@
                             <h1
                                 class="font-butler text-2xl text-white sm:text-3xl md:text-4.5xl lg:text-5xl"
                             >
-                                About Us
+                                {{ __('About Us') }}
                             </h1>
                             <div class="flex pt-2">
                                 <a
                                     href="/"
                                     class="font-hk text-base text-white transition-colors hover:text-primary"
-                                >Home</a
+                                >{{ __('Home') }}</a
                                 >
                                 <span class="px-2 font-hk text-base text-white">.</span>
-                                <span class="font-hk text-base text-white">About Us</span>
+                                <span class="font-hk text-base text-white">{{ __('About Us') }}</span>
                             </div>
                         </div>
                     </div>
@@ -110,8 +110,8 @@
                     <div class="mx-auto h-56 w-56 overflow-hidden rounded-full">
                         <div class="aspect-w-1 aspect-h-1">
                             <img
-                                src="https://source.unsplash.com/1000x640/?am-01"
-                                alt="profile image"
+                                src="{{ asset('assets/img/fenet.jpg') }}"
+                                alt="Valérie Fenet"
                                 class="object-cover"
                             />
                         </div>
@@ -119,13 +119,13 @@
                     <h3
                         class="mx-auto mt-12 px-6 text-center font-butler text-2xl leading-tight text-secondary sm:px-16 sm:text-3xl md:text-4xl xl:text-5xl"
                     >
-                        We aim for you to get the ultimate stylish look at an affordable price
+                        Nous voulons créer, à Samadhi, un espace de bien être ouvert.
                     </h3>
                     <p class="font-hkbold mt-8 text-lg text-secondary md:mt-12">
-                        Elmer Howard
+                        Valérie Fenet
                     </p>
                     <p class="mt-1 font-hk text-secondary md:text-lg">
-                        CEO & Co-Founder
+                        Fondatrice
                     </p>
                 </div>
 
@@ -194,187 +194,7 @@
                     </div>
                 </div>
 
-                <div class="mb-16 text-center sm:mb-20 lg:mb-24">
-                    <h3
-                        class="text-center font-butler text-2xl leading-tight text-secondary sm:text-3xl md:text-4.5xl lg:text-5xl"
-                    >
-                        Our Creative Team
-                    </h3>
-                    <p class="pt-3 pb-12 font-hk text-secondary sm:pt-5 sm:pb-16 md:text-lg">
-                        Meet Our Stylish Heros
-                    </p>
-                    <div class="flex flex-wrap justify-between sm:-mx-5 lg:-mx-3 xl:-mx-4">
-
-                        <div
-                            class="group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
-                        >
-                            <div
-                                class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?am-01)"
-                            >
-                                <div
-                                    class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
-                                >
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-twitter"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-linkedin"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-facebook-square"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="mt-6">
-                                <h4
-                                    class="font-hk text-xl font-medium text-secondary transition-colors group-hover:text-primary md:text-2xl"
-                                >
-                                    Elmer Howard
-                                </h4>
-                                <p class="mt-1 font-hk text-base text-secondary">
-                                    Chief Exectuve Officer, Co-Founder
-                                </p>
-                            </div>
-                        </div>
-
-                        <div
-                            class="group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
-                        >
-                            <div
-                                class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?am-02)"
-                            >
-                                <div
-                                    class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
-                                >
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-twitter"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-linkedin"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-facebook-square"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="mt-6">
-                                <h4
-                                    class="font-hk text-xl font-medium text-secondary transition-colors group-hover:text-primary md:text-2xl"
-                                >
-                                    Addie Mann
-                                </h4>
-                                <p class="mt-1 font-hk text-base text-secondary">
-                                    Co-Funder, Chief Idea Officer
-                                </p>
-                            </div>
-                        </div>
-
-                        <div
-                            class="group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
-                        >
-                            <div
-                                class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?am-03)"
-                            >
-                                <div
-                                    class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
-                                >
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-twitter"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-linkedin"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-facebook-square"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="mt-6">
-                                <h4
-                                    class="font-hk text-xl font-medium text-secondary transition-colors group-hover:text-primary md:text-2xl"
-                                >
-                                    Phillip Hawkins
-                                </h4>
-                                <p class="mt-1 font-hk text-base text-secondary">
-                                    Chief Product Officer
-                                </p>
-                            </div>
-                        </div>
-
-                        <div
-                            class="group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
-                        >
-                            <div
-                                class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                                style="background-image:url(https://source.unsplash.com/1000x640/?am-04)"
-                            >
-                                <div
-                                    class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
-                                >
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-twitter"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-linkedin"></i>
-                                    </a>
-                                    <a
-                                        href="https://www.google.com"
-                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                                    >
-                                        <i class="bx bxl-facebook-square"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="mt-6">
-                                <h4
-                                    class="font-hk text-xl font-medium text-secondary transition-colors group-hover:text-primary md:text-2xl"
-                                >
-                                    Sallie Chapman
-                                </h4>
-                                <p class="mt-1 font-hk text-base text-secondary">
-                                    Chief Design Officer
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+                <x-frontend.about.team></x-frontend.about.team>
             </div>
 
             <div class="container mb-20">

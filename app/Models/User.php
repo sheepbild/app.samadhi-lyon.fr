@@ -11,6 +11,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
+    protected $connection = 'objects';
 
     /**
      * The attributes that are mass assignable.
@@ -43,4 +44,11 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
+    public function yogas() {
+        return $this->hasMany(Yoga::class, 'prof_id');
+    }
+
+    public function therapies() {
+        return $this->hasMany(Therapie::class, 'prof_id');
+    }
 }

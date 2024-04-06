@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Therapies;
+use App\Models\Therapie;
 
 class TherapiesController extends Controller
 {
-    public function show(Therapies $therapie)
+    public function show(Therapie $therapie)
     {
         $event = $therapie->events->first();
 
         return view('therapies.show', [
             'therapie' => $therapie,
-            'therapies' => Therapies::whereNull('desactivated_at')->get()->shuffle(),
+            'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
             'event' => $event
         ]);
     }

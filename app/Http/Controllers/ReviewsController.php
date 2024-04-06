@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Therapies;
+use App\Models\Therapie;
 use App\Models\Yoga;
 
 class ReviewsController extends Controller
 {
-    public function store(Yoga $yoga_class, Therapies $therapie)
+    public function store(Yoga $yoga_class, Therapie $therapie)
     {
         request()->validate([
             'name' => 'required',

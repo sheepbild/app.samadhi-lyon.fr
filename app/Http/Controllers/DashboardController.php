@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Therapies;
+use App\Models\Therapie;
 
 class DashboardController extends Controller
 {
