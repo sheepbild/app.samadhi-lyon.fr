@@ -1,11 +1,15 @@
-@props(['yoga_class'])
+@props(['discipline'])
 <div class="splide__slide group relative pt-16 md:pt-0">
     <div class="sm:px-5 lg:px-4">
         <div class="relative flex items-center justify-center">
             <div class="aspect-w-1 aspect-h-1 w-full">
                 <img
-                    src="https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}}"
-                    alt="yoga service"
+                    @if($discipline->image)
+                        src="https://manager.samadhi-lyon.fr/storage/{{$discipline->image}}"
+                    @else
+                        src="/assets/img/banner-8.jpg"
+                    @endif
+                    alt=""
                     class="object-cover"
                 />
             </div>
@@ -23,7 +27,7 @@
             >
                 {{-- detail of the specific --}}
                 <a
-                    href="/yoga_classes/{{ $yoga_class->id }}"
+                    href="/yoga_classes/{{ $discipline->id }}"
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
@@ -59,7 +63,7 @@
         <a href="#" class="flex items-center justify-between pt-6">
             <div>
                 <h3 class="font-hk text-base text-secondary">
-                    {{ $yoga_class->title }}
+                    {{ $discipline->title }}
                 </h3>
                 <div class="flex items-center">
                     <div class="flex items-center">
@@ -67,13 +71,13 @@
 
                     </div>
                     <span class="ml-2 font-hk text-sm text-secondary">
-                        avec: {{  $yoga_class->prof->nom }}
+                        avec: {{  $discipline->prof->nom }}
                     </span>
                 </div>
             </div>
             <span class="font-hkbold text-xl text-primary">
                 $100.00
-{{--                ${{ $yoga_class->prix_seance_base }}--}}
+{{--                ${{ $discipline->prix_seance_base }}--}}
             </span>
         </a>
     </div>
