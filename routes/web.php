@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LangController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
@@ -82,3 +83,4 @@ Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->nam
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
 
+Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch');

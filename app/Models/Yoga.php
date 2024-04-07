@@ -35,7 +35,7 @@ class Yoga extends Model
     //Events
     public function events() {
         return $this->hasMany(Event::class, 'discipline_id')
-            ->where('discipline_type', 'yoga')
+            ->where('discipline_type', 'yoga');
     }
 
 //    public function getNextEvent(){
