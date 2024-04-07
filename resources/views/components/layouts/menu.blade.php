@@ -57,7 +57,7 @@
                     </div>
                     <div class="relative z-20 flex-1" style="margin-right:150px;">
                         <h4 class="font-hkbold mb-2 text-base text-secondary">
-                            Les plus populaires
+                            {{ __('Most Popular') }}
                         </h4>
                         <ul>
                             @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
@@ -87,7 +87,7 @@
             <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
                                 <span
                                     class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
-                                    Therapies
+                                    {{ __('Therapies') }}
                                 </span>
                 <i
                     class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
@@ -133,7 +133,7 @@
             <a
                 href="#"
                 class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
-            >Training</a
+            >{{ __('Trainings') }}</a
             >
         </li>
 
@@ -141,7 +141,9 @@
             <a
                 href="#"
                 class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
-            >Contact</a
+            >
+                {{ __('Workshops') }}
+            </a
             >
         </li>
 

@@ -18,7 +18,7 @@
             <p
                 class="-mt-1 pl-3 font-hk font-semibold leading-none text-primary transition-colors group-hover:text-v-red sm:pl-5 sm:text-lg"
             >
-                Learn More!
+                {{ __('Learn More!') }}
             </p>
         </a>
     </div>

@@ -15,7 +15,7 @@
             href="/yoga_pilates"  {{-- TO DO: Create a page where you can the complete list of classes--}}
             class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
         >
-            Show all
+            {{ __('Show all') }}
             <i
                 class="bx bx-chevron-right pl-3 pt-2 text-xl text-primary transition-colors group-hover:text-primary-light"
             ></i>

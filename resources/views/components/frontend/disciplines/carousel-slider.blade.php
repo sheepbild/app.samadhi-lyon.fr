@@ -71,14 +71,15 @@
 
                     </div>
                     <span class="ml-2 font-hk text-sm text-secondary">
-                        avec: {{  $discipline->prof->nom }}
+                        avec: {{ $discipline->prof->nom }}
                     </span>
                 </div>
             </div>
+            {{--
             <span class="font-hkbold text-xl text-primary">
-                $100.00
-{{--                ${{ $discipline->prix_seance_base }}--}}
+                {{ rand(5, 15) }} à venir
             </span>
+            --}}
         </a>
     </div>
 </div>
