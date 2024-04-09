@@ -14,22 +14,21 @@ class Yoga extends Model
     use SoftDeletes;
 
     protected $guarded = [];
-    protected $with = ['prof'];
+    protected $with = ['prof', 'events'];
     protected $connection = 'objects';
 
     public function prof() {
         return $this->belongsTo(User::class, 'prof_id');
     }
-
-    public function professionnel() {
-        return $this->belongsTo(Professionnel::class, 'professionnel_id');
-    }
-    public function avis() {
-        return $this->hasMany(Avis::class, 'discipline_id')->where('discipline', 'yoga');
-    }
+//    public function avis() {
+//        return $this->hasMany(Avis::class, 'discipline_id')
+//            ->where('discipline', 'yoga');
+//    }
     public function reviews()
     {
-        return $this->hasMany(Review::class, 'discipline_id')->where('discipline', 'yoga');
+        return $this->hasMany(Review::class, 'discipline_id')
+            ->where('discipline', 'yoga')
+            ->where('is_active', '=', 1);
     }
 
     //Events
@@ -37,10 +36,6 @@ class Yoga extends Model
         return $this->hasMany(Event::class, 'discipline_id')
             ->where('discipline_type', 'yoga');
     }
-
-//    public function getNextEvent(){
-//        return $this->events()->getQuery()->where('start', '>=', now())->orderBy('start_time');
-//    }
 
     public function getAvisActiveAttribute() {
         return $this->avis->where('is_active', 1);
@@ -51,6 +46,12 @@ class Yoga extends Model
         $now = new DateTime();
         $interval = $now->diff($date);
         return $interval->format('%a') .' jours';
+    }
+
+    public function getNextEventAttribute(){
+        return $this->events->where('start', '>=', now())
+            ->orderBy('start_time')
+                ->limit(1);
     }
 
     public function tag() {

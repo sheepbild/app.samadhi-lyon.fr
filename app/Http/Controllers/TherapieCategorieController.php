@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Routing\Controller;
-use App\Models\TherapieCategories;
-class TherapieCategoriesController extends Controller
+use App\Models\TherapieCategorie;
+class TherapieCategorieController extends Controller
 {
     public function index()
     {
         return view('index', [
-            'therapie_categories' => TherapieCategories::all()
+            'therapie_categories' => TherapieCategorie::all()
         ]);
     }
 }
