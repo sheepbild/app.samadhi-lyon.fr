@@ -50,7 +50,7 @@ class Yoga extends Model
 
     public function getNextEventAttribute(){
         return $this->events->where('start', '>=', now())
-            ->sortBy('start_time')
+            ->sortBy('start')
                 ->take(1);
     }
 

@@ -156,7 +156,7 @@
                     </div>
                     <div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">
-                            <x-calendar/>
+                            <x-calendar :events="$yoga_class->events"/>
                         </div>
                     </div>
                 </div>
