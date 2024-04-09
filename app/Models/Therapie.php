@@ -23,7 +23,7 @@ class Therapie extends Model
 
     public function therapie_categories()
     {
-        return $this->belongsTo(TherapieCategories::class, 'categorie_id');
+        return $this->belongsTo(TherapieCategorie::class, 'categorie_id');
     }
 
     public function prof() {
@@ -36,10 +36,9 @@ class Therapie extends Model
     }
 
     public function events() {
+
         return $this->hasMany(Event::class, 'discipline_id')
-            ->where('discipline_type', 'therapie')
-            ->where('start', '>=', now())
-            ->orderBy('start_time');
+            ->where('discipline_type', 'therapie');
     }
 
     public function tag() {
@@ -50,5 +49,11 @@ class Therapie extends Model
             'entite_id',
             'tag_id'
         )->where('entite', 'therapie');
+    }
+
+    public function getNextEventAttribute(){
+        return $this->events->where('start', '>=', now())
+            ->sortBy('start_time')
+            ->take(1);
     }
 }

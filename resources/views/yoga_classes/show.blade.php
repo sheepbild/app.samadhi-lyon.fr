@@ -128,13 +128,11 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
-{{--                                @if($event)--}}
-{{--                                    {{ $event->start }}--}}
-{{--                                @else--}}
-{{--                                    {{ __('No next course') }}--}}
-{{--                                @endif--}}
-                            {{ __('No next course') }}
-
+                                @if($event)
+                                    {{ $event->start }}
+                                @else
+                                    {{ __('No next course') }}
+                                @endif
                         </p>
                     </div>
                     <div class="flex pb-5">
@@ -156,8 +154,8 @@
                         <button class="btn btn-outline mr-4 md:mr-6">10 COURS</button>
                         <button onclick="openCalendar()" class="btn btn-primary">Planning</button>
                     </div>
-                    <div class="flex pb-5">
-                        <div id="calendar" style="max-width: 5000px;">
+                    <div class="flex pb-8">
+                        <div id="calendar" style="max-width: 100%;">
                             <x-calendar/>
                         </div>
                     </div>

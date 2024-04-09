@@ -38,7 +38,7 @@ class Yoga extends Model
     }
 
     public function getAvisActiveAttribute() {
-        return $this->avis->where('is_active', 1);
+        return $this->reviews->where('is_active', 1);
     }
 
     public function getAgeAttribute() {
@@ -50,8 +50,8 @@ class Yoga extends Model
 
     public function getNextEventAttribute(){
         return $this->events->where('start', '>=', now())
-            ->orderBy('start_time')
-                ->limit(1);
+            ->sortBy('start_time')
+                ->take(1);
     }
 
     public function tag() {
