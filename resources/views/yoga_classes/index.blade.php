@@ -1,4 +1,4 @@
-@section('title', 'Yogas •')
+@section('title', 'Yoga •')
 @section('content')
     <div class="mb-12 flex flex-col items-center justify-between sm:mb-10 sm:flex-row sm:pb-4 lg:pb-0">
         <div class="text-center sm:text-left">
