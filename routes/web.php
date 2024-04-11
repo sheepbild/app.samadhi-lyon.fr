@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
 use App\Livewire\Auth\Login;
@@ -29,12 +30,27 @@ use App\Http\Controllers\EventController;
 */
 Route::get('/', function () { return redirect()->route('home'); });
 
-Route::view('/about', 'about')->name('about');
+// Cart
+Route::get('/cart', [CartController::class, 'cart'])->name('cart');
 
-//Calendar
-Route::get('/calendar', [EventController::class, 'index'])->name('calendar');
-Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');
+Route::group(['middleware' => 'isActive'], function () {
+    Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
+    Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
+});
+Route::get('/', function () {
+    if(Auth::guest())return view('auth.login');
+    else return redirect(route('home'));
+});
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
+Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+
+Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
+Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
+/******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {
     Route::get('login', Login::class)
         ->name('login');
@@ -67,21 +83,9 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 });
 
-Route::group(['middleware' => 'isActive'], function () {
-    Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
-    Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
-});
-Route::get('/', function () {
-    if(Auth::guest())return view('auth.login');
-    else return redirect(route('home'));
-});
-
-Route::get('/', [HomeController::class, 'index'])->name('home');
-
-Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
-Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
-
-Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
-Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
-
 Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch');
+
+/******* TEST ROUTES *******/
+// Calendar
+Route::get('/calendar', [EventController::class, 'index'])->name('calendar');
+Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');

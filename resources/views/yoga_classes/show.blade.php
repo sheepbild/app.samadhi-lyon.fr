@@ -3,9 +3,7 @@
 @section('title', $yoga_class->title)
 
 @section('content')
-
     <div><!-- unibeautify:enable -->
-
         <div class="container">
             <div class="relative flex">
                 <div
@@ -154,11 +152,11 @@
                         <button class="btn btn-outline mr-4 md:mr-6">10 COURS</button>
                         <button onclick="openCalendar()" class="btn btn-primary">Planning</button>
                     </div>
-                    <div class="flex pb-8">
+                    {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">
                             <x-calendar :events="$yoga_class->events"/>
                         </div>
-                    </div>
+                    </div>--}}
                 </div>
             </div>
 

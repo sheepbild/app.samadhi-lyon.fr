@@ -4,7 +4,7 @@
 
 @section('content')
     <div>
-        <div style="max-width: 1000px; margin: auto;" id="calendar"></div>
+        <div class="w-full" style="margin: auto;" id="calendar"></div>
     </div>
 @endsection
 @push('scripts')
@@ -16,7 +16,7 @@
                 initialView: 'dayGridMonth',
                 events: @json($events),
                 eventClick: function(info) {
-                    alert('Do you want a reservation?');
+                    alert('Do you want to make a reservation?');
                     // change the border color just for fun
                     info.el.style.borderColor = 'red';
                 }

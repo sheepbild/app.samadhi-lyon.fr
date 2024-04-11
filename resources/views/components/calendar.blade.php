@@ -10,7 +10,18 @@
                 initialView: 'dayGridMonth',
                 events: @json($events),
                 eventClick: function(info) {
-                    alert('Do you want a reservation?');
+                    Swal.fire({
+                        title: "{{ __('Do you want to make a reservation?') }}",
+                        text: "{{ __('You will be prompted to connect and confirm!') }}",
+                        showCancelButton: true,
+                        confirmButtonColor: "#3085d6",
+                        cancelButtonColor: "#d33",
+                        confirmButtonText: "{{ __('Yes, book and pay') }}"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location = newUrl;
+                        }
+                    });
                 }
             });
 
