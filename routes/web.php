@@ -15,6 +15,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TherapiesController;
 use App\Http\Controllers\YogaController;
 use App\Http\Controllers\ReviewsController;
+use App\Http\Controllers\EventController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,7 +32,7 @@ Route::get('/', function () { return redirect()->route('home'); });
 Route::view('/about', 'about')->name('about');
 
 //Calendar
-Route::view('/calendar', 'calendar')->name('calendar');
+Route::get('/calendar', [EventController::class, 'index'])->name('calendar');
 Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');
 
 Route::middleware('guest')->group(function () {

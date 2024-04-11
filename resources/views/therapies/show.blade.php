@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Therapies •')
+@section('title', $therapie->title)
 
 @section('content')
 
@@ -57,33 +57,6 @@
                                 />
                             </div>
                         </div>
-
-                        {{--                        <div class="relative mr-3 w-28 pb-5 sm:w-32 sm:pr-0 lg:w-24 xl:w-28">--}}
-                        {{--                            <div--}}
-                        {{--                                class="relative flex w-full items-center justify-center rounded border border-grey bg-v-pink"--}}
-                        {{--                            >--}}
-                        {{--                                <img--}}
-                        {{--                                    class="cursor-pointer object-cover"--}}
-                        {{--                                    @click="selectedImage = $event.target.src"--}}
-                        {{--                                    alt="product image"--}}
-                        {{--                                    src="https://source.unsplash.com/1000x640/?-03-1"--}}
-                        {{--                                />--}}
-                        {{--                            </div>--}}
-                        {{--                        </div>--}}
-
-                        {{--                        <div class="relative mr-3 w-28 pb-5 sm:w-32 sm:pr-0 lg:w-24 xl:w-28">--}}
-                        {{--                            <div--}}
-                        {{--                                class="relative flex w-full items-center justify-center rounded border border-grey bg-v-pink"--}}
-                        {{--                            >--}}
-                        {{--                                <img--}}
-                        {{--                                    class="cursor-pointer object-cover"--}}
-                        {{--                                    @click="selectedImage = $event.target.src"--}}
-                        {{--                                    alt="product image"--}}
-                        {{--                                    src="https://source.unsplash.com/1000x640/?-03-2"--}}
-                        {{--                                />--}}
-                        {{--                            </div>--}}
-                        {{--                        </div>--}}
-
                     </div>
                     <div class="relative w-full pb-5 sm:pb-0">
                         <div
@@ -167,9 +140,10 @@
                     <div class="group flex pb-8">
                         <a href="#" class="btn btn-primary">Planning</a>
                     </div>
-
-                    <div id="calendar" class="lg:flex lg:h-full lg:flex-col">
-                        <x-calendar/>
+                    <div class="flex pb-10">
+                        <div id="calendar" style="max-width: 100%;">
+                            <x-calendar/>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -190,8 +164,6 @@
                 <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>
             </div>
         </div>
-
-
         <x-login-module></x-login-module>
     </div>
 

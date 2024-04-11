@@ -9,7 +9,7 @@ class TherapiesController extends Controller
 {
     public function show(Therapie $therapie)
     {
-        $event = $therapie->events->first();
+        $event = $therapie->getNextEventAttribute()->first();
 
         return view('therapies.show', [
             'therapie' => $therapie,

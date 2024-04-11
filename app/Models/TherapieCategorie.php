@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TherapieCategories extends Model
+class TherapieCategorie extends Model
 {
     use HasFactory;
     protected $connection = 'objects';
