@@ -19,7 +19,12 @@
                         confirmButtonText: "{{ __('Yes, book and pay') }}"
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            window.location = newUrl;
+                            // Accessing the properties of the `info` variable
+                            console.log(info.event._def.publicId);
+                            // If you want to access the model : info.event.extendedProps;
+                            const modelId = info.event._def.publicId;
+                            // Redirecting to the cart page with modelId
+                            window.location = '/cart?modele=' + modelId;
                         }
                     });
                 }
