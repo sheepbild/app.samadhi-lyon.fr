@@ -66,9 +66,7 @@
             role="tabpanel">
 
             <div class="mx-auto w-5/6 text-center sm:text-left">
-                {{-- TODO Cristian : Both work ?? -> delete wrong file on server --}}
-                {{--<x-frontend.disciplines.professionnel-information :prof="$discipline->prof"/>--}}
-                <x-professionnel-information :prof="$discipline->prof"/>
+                <x-frontend.disciplines.professionnel-information :prof="$discipline->prof"/>
             </div>
         </div>
         <div
@@ -76,9 +74,9 @@
             class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
             role="tabpanel">
             @foreach($discipline->reviews as $review)
-                <x-discipline-review :review="$review"/>
+                <x-fronted.disciplines.discipline-review :review="$review"/>
             @endforeach
-            <x-review-form :discipline="$discipline"/>
+            <x-frontend.disciplines.review-form :discipline="$discipline"/>
         </div>
     </div>
 </div>

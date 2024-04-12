@@ -132,18 +132,13 @@
                                 <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">No Tags</span>
                             @else
                                 @foreach($therapie->tag as $tag)
-                                    <x-tags :tag="$tag"/>
+                                    <x-frontend.disciplines.tags :tag="$tag"/>
                                 @endforeach
                             @endif
                         </p>
                     </div>
                     <div class="group flex pb-8">
                         <a href="#" class="btn btn-primary">Planning</a>
-                    </div>
-                    <div class="flex pb-10">
-                        <div id="calendar" style="max-width: 100%;">
-                            <x-calendar/>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -164,7 +159,7 @@
                 <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>
             </div>
         </div>
-        <x-login-module></x-login-module>
+        <x-layouts.login-module></x-layouts.login-module>
     </div>
 
     <!-- Splide's CDN  -->

@@ -27,7 +27,7 @@
             >
                 {{-- detail of the specific --}}
                 <a
-                    href="/yoga_classes/{{ $discipline->id }}"
+                    href="{{ $discipline->categorie_id ? 'therapies' : 'yoga_classes' }}/{{ $discipline->id }}"
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
