@@ -4,7 +4,7 @@
 
 @section('content')
     <div>
-        <div style="max-width: 1000px; margin: auto;" id="calendar"></div>
+        <div id="calendar"></div>
     </div>
 @endsection
 @push('scripts')

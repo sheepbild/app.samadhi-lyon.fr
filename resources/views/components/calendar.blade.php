@@ -12,7 +12,9 @@
                 eventClick: function(info) {
                     Swal.fire({
                         title: "{{ __('Do you want to make a reservation?') }}",
-                        text: "{{ __('You will be prompted to connect and confirm!') }}",
+                        html:`{{ __('You will be prompted to connect and confirm!') }}
+                        <br> {{ __('attendees') }}:
+                        ${info.event.extendedProps.participants}/${info.event.extendedProps.participants_max}`,
                         showCancelButton: true,
                         confirmButtonColor: "#3085d6",
                         cancelButtonColor: "#d33",
@@ -20,7 +22,7 @@
                     }).then((result) => {
                         if (result.isConfirmed) {
                             // Accessing the properties of the `info` variable
-                            console.log(info.event._def.publicId);
+                            console.log(info.event._def);
                             // If you want to access the model : info.event.extendedProps;
                             const modelId = info.event._def.publicId;
                             // Redirecting to the cart page with modelId

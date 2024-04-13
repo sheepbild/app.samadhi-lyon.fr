@@ -85,10 +85,10 @@
 
         <li class="group mr-10 hidden lg:block">
             <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
-                                <span
-                                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
-                                    {{ __('Therapies') }}
-                                </span>
+                <span
+                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
+                    {{ __('Therapies') }}
+                </span>
                 <i
                     class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
                 ></i>
@@ -99,7 +99,7 @@
                 <div
                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
                 >
-                    @foreach(App\Models\TherapieCategories::all()->shuffle() as $cat)
+                    @foreach(App\Models\TherapieCategorie::all()->shuffle() as $cat)
                         <div class="relative z-20 flex-1">
                             <h4 class="font-hkbold mb-2 text-base text-secondary">
                                 {{ $cat->title }}

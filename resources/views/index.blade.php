@@ -114,7 +114,7 @@
 
             <div class="grid grid-cols-1 gap-10 pb-20 md:pb-24 lg:grid-cols-2 lg:pb-32">
                 @foreach($categories as $category)
-                    <x-therapies-categories-card :therapie_category="$category"/>
+                    <x-frontend.disciplines.therapies.therapies-categories-card :therapie_category="$category"/>
                 @endforeach
 
             </div>
@@ -153,9 +153,9 @@
             <div class="2xl:max-w-screen-xxl relative z-10 mx-auto w-5/6 md:max-w-screen-sm lg:ml-auto lg:mr-10 lg:max-w-full xl:mr-16 xl:w-5/6 2xl:mx-auto">
                 @foreach($categories as $category)
                     @if($loop->even)
-                        <x-therapies-container :therapies="$therapies" :category="$category"/>
+                        <x-frontend.disciplines.therapies.therapies-container :therapies="$therapies" :category="$category"/>
                     @else
-                        <x-therapies-reverse-container :therapies="$therapies" :category="$category"/>
+                        <x-frontend.disciplines.therapies.therapies-reverse-container :therapies="$therapies" :category="$category"/>
                     @endif
                 @endforeach
             </div>
