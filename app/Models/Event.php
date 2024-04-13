@@ -17,6 +17,7 @@ class Event extends Model
     public function discipline(){
         return $this->belongsTo(Yoga::class, 'discipline_id');
 //            ->where('discipline_type', 'yoga');
+        // TODO : why this is not working ?
     }
 
 }

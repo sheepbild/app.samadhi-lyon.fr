@@ -76,7 +76,7 @@
             class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
             role="tabpanel">
             @foreach($discipline->reviews as $review)
-                <x-discipline-review :review="$review"/>
+                <x-frontend.disciplines.discipline-review :review="$review"/>
             @endforeach
             <x-review-form :discipline="$discipline"/>
         </div>
