@@ -6,31 +6,31 @@
         <div class="container border-t border-grey-dark pt-10 sm:pt-12">
             <div class="flex flex-wrap items-center">
 
-                <a href="/cart/index"
+                <a href="{{ route('cart') }}"
                    class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
              font-bold ">
-                    Cart
+                    {{ __('Cart') }}
                 </a>
                 <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
 
                 <a href="/cart/customer-info"
                    class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
             ">
-                    Customer information
+                    {{ __('Customer information') }}
                 </a>
                 <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
 
                 <a href="/cart/shipping-method"
                    class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
             ">
-                    Shipping method
+                    {{ __('Shipping method') }}
                 </a>
                 <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
 
                 <a href="/cart/payment-method"
                    class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
             ">
-                    Payment method
+                    {{ __('Payment method') }}
                 </a>
                 <i class="bx bx-chevron-right text-sm text-transparent px-2"></i>
 
@@ -44,999 +44,106 @@
                         <h1
                             class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left"
                         >
-                            Cart Items
+                            {{ __('Events added to cart') }}
                         </h1>
                         <div class="pt-8">
                             <div class="hidden sm:block">
                                 <div class="flex justify-between border-b border-grey-darker">
                                     <div class="w-1/2 pl-8 pb-2 sm:pl-12 lg:w-3/5 xl:w-1/2">
                     <span class="font-hkbold text-sm uppercase text-secondary"
-                    >Product Name</span
+                    >{{ __('Product Name') }}</span
                     >
                                     </div>
-                                    <div
+                                    {{--<div
                                         class="w-1/4 pb-2 text-right sm:mr-2 sm:w-1/6 md:mr-18 lg:mr-12 lg:w-1/5 xl:mr-18 xl:w-1/4"
                                     >
                     <span class="font-hkbold text-sm uppercase text-secondary"
-                    >Quantity</span
+                    >{{ __('Quantity') }}</span
                     >
-                                    </div>
+                                    </div>--}}
                                     <div class="w-1/4 pb-2 text-right md:pr-10 lg:w-1/5 xl:w-1/4">
-                    <span class="font-hkbold text-sm uppercase text-secondary"
-                    >Price</span
-                    >
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?oes-3"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Classic Beige</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Price') }}</span
                                         >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$1045</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?oes-3"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Classic Beige</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$1045</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
+                            @foreach(auth()->user()->pendingCarts as $cart)
                                 <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
+                                    class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
                                 >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?rse-1"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
+                                    <i
+                                        class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
+                                    ></i>
+                                    <div
+                                        class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
+                                    >
+                                        <div class="relative mx-0 w-20 pr-0">
+                                            <div class="flex h-20 items-center justify-center rounded">
+                                                <div class="aspect-w-1 aspect-h-1 w-full">
+                                                    <img
+                                                        src="https://manager.samadhi-lyon.fr/storage/{{ $cart->event->discipline->image }}"
+                                                        alt="product image"
+                                                        class="object-cover"
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Beautiful Brown</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
+                                        <span class="mt-2 ml-4 font-hk text-base text-secondary"
                                         >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$2348</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?rse-1"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Beautiful Brown</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$2348</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?tch-4"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Princess</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
+                                            {{ $cart->event->discipline->title }}
+                                            ({{ __('In') }} {{ \App\Repositories\Utils::delay($cart->event->start) }})
+                                        </span
                                         >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
                                     </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$3045</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?tch-4"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
+                                    {{--<div
+                                        class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
                                     >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Princess</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$3045</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
+                                        <div class="mx-auto mr-8 xl:mr-4">
+                                            <div
+                                                class="flex justify-center"
+                                                x-data="{ productQuantity: 1 }"
                                             >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?ass-1"
-                                                    alt="product image"
-                                                    class="object-cover"
+                                                <input
+                                                    type="number"
+                                                    id="quantity-form-desktop"
+                                                    class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
+                                                    x-model="productQuantity"
+                                                    min="1"
                                                 />
+                                                <div class="flex flex-col">
+                            <span
+                                class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
+                                @click="productQuantity++"
+                            ><i
+                                    class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
+                                ></i
+                                ></span>
+                                                    <span
+                                                        class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
+                                                        @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
+                                                    ><i
+                                                            class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
+                                                        ></i
+                                                        ></span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Cat Eye</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
-                                        >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
+                                    </div>--}}
+                                    <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
+                                        <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
                                     </div>
                                 </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$980</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?ass-1"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Cat Eye</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$980</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?ack-1"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Black Blake</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
-                                        >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$2348</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?ack-1"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Black Blake</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$2348</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?ack-3"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Party Blake</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
-                                        >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$3045</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?ack-3"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Party Blake</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$3045</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?ack-2"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Woodie Blake</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
-                                        >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$980</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?ack-2"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Woodie Blake</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$980</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
-                            >
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                ></i>
-                                <div
-                                    class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
-                                >
-                                    <div class="relative mx-0 w-20 pr-0">
-                                        <div class="flex h-20 items-center justify-center rounded">
-                                            <div class="aspect-w-1 aspect-h-1 w-full">
-                                                <img
-                                                    src="https://source.unsplash.com/1000x640/?oes-4"
-                                                    alt="product image"
-                                                    class="object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <span class="mt-2 ml-4 font-hk text-base text-secondary"
-                                    >Siberian Boots</span
-                                    >
-                                </div>
-                                <div
-                                    class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
-                                >
-                                    <div class="mx-auto mr-8 xl:mr-4">
-                                        <div
-                                            class="flex justify-center"
-                                            x-data="{ productQuantity: 1 }"
-                                        >
-                                            <input
-                                                type="number"
-                                                id="quantity-form-desktop"
-                                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                                x-model="productQuantity"
-                                                min="1"
-                                            />
-                                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                            @click="productQuantity++"
-                        ><i
-                                class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                            ></i
-                            ></span>
-                                                <span
-                                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
-                                                    @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                                                ><i
-                                                        class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                                                    ></i
-                                                    ></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                    <span class="font-hk text-secondary">$990</span>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mb-5 flex items-center justify-center border-b border-grey-dark pb-5 md:hidden"
-                            >
-                                <div class="relative w-1/3">
-                                    <div class="aspect-w-1 aspect-h-1 w-full">
-                                        <img
-                                            src="https://source.unsplash.com/1000x640/?oes-4"
-                                            alt="product image"
-                                            class="object-cover"
-                                        />
-                                    </div>
-                                    <div
-                                        class="absolute top-0 right-0 -mt-2 -mr-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-grey-dark bg-white shadow"
-                                    >
-                                        <i class="bx bx-x text-xl text-grey-darkest"></i>
-                                    </div>
-                                </div>
-                                <div class="pl-4">
-                  <span class="mt-2 font-hk text-base font-bold text-secondary"
-                  >Siberian Boots</span
-                  >
-                                    <span class="block font-hk text-secondary"
-                                    >$990</span
-                                    >
-
-                                    <div
-                                        class="mt-2 flex w-2/3 sm:w-5/6"
-                                        x-data="{ productQuantity: 1 }"
-                                    >
-                                        <input
-                                            type="number"
-                                            id="quantity-form-mobile"
-                                            class="form-quantity form-input w-12 rounded-r-none py-1 px-2 text-center"
-                                            x-model="productQuantity"
-                                            min="1"
-                                        />
-                                        <div class="flex flex-row">
-                      <span
-                          class="flex flex-1 cursor-pointer items-center justify-center border border-l-0 border-grey-darker bg-white px-2"
-                          @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
-                      ><i
-                              class="bx bxs-down-arrow pointer-events-none text-xs text-primary"
-                          ></i
-                          ></span>
-                                            <span
-                                                class="flex flex-1 cursor-pointer items-center justify-center rounded-r border border-l-0 border-grey-darker bg-white px-2"
-                                                @click="productQuantity++"
-                                            >
-                        <i
-                            class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                        ></i
-                        ></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                            @endforeach
                         </div>
                     </div>
 
                     <div
                         class="flex flex-col pt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
                     >
-                        <a href="/collection-list" class="btn btn-outline">Continue Shopping</a>
-                        <a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>
+                        <a href="/collection-list" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
+                        {{--<a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>--}}
                     </div>
                 </div>
                 <div class="mx-auto mt-16 sm:w-2/3 md:w-full lg:mx-0 lg:mt-0 lg:w-1/3">
@@ -1044,34 +151,34 @@
                         <h4
                             class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left"
                         >
-                            Cart Totals
+                            {{ __('Cart Total') }}
                         </h4>
                         <div>
-                            <p class="font-hkbold pt-1 pb-2 text-secondary">Cart Note</p>
+                            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Note') }}</p>
                             <p class="pb-4 font-hk text-sm text-secondary">
-                                Special instructions for us
+                                {{ __('Special instructions for us') }}
                             </p>
                             <label for="cart_note" class="relative block h-0 w-0 overflow-hidden"
-                            >Cart Note</label
+                            >{{ __('Cart Note') }}</label
                             >
                             <textarea
                                 rows="5"
-                                placeholder="Enter your text"
+                                placeholder="{{ __('Enter your text') }}"
                                 class="form-textarea"
                                 id="cart_note"
                             ></textarea>
                         </div>
                         <div class="pt-4">
-                            <p class="font-hkbold pt-1 pb-4 text-secondary">Add Coupon</p>
+                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>
                             <div class="flex justify-between">
                                 <label
                                     for="discount_code"
                                     class="relative block h-0 w-0 overflow-hidden"
-                                >Discount Code</label
+                                >{{ __('Discount Code') }}</label
                                 >
                                 <input
                                     type="text"
-                                    placeholder="Discount code"
+                                    placeholder="{{ __('Discount Code') }}"
                                     class="form-input w-3/5 xl:w-2/3"
                                     id="discount_code"
                                 />
@@ -1079,72 +186,43 @@
                                     class="btn btn-outline btn-sm ml-4 w-2/5 lg:ml-2 xl:ml-4 xl:w-1/3"
                                     aria-label="Apply button"
                                 >
-                                    Apply
+                                    {{ __('Apply') }}
                                 </button>
                             </div>
                         </div>
                         <div class="mb-12 pt-4">
-                            <p class="font-hkbold pt-1 pb-2 text-secondary">Cart Total</p>
+                            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
                             <div class="flex justify-between border-b border-grey-darker pb-1">
-                                <span class="font-hk text-secondary">Subtotal</span>
-                                <span class="font-hk text-secondary">$236</span>
+                                <span class="font-hk text-secondary">{{ __('Subtotal') }}</span>
+                                <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
                             </div>
+                            @if(isset($coupon))
+                                <div
+                                    class="flex justify-between border-b border-grey-darker pt-2 pb-1"
+                                >
+                                    <span class="font-hk text-secondary">{{ __('Coupon applied') }}</span>
+                                    <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                </div>
+                            @endif
                             <div
                                 class="flex justify-between border-b border-grey-darker pt-2 pb-1"
                             >
-                                <span class="font-hk text-secondary">Coupon applied</span>
-                                <span class="font-hk text-secondary">-$36</span>
+                                <span class="font-hk text-secondary">{{ __('Active booklets') }}</span>
+                                <span class="font-hk text-secondary">{{ \App\Models\Booklet::orderByDesc('title')->first()->title }}</span>
                             </div>
                             <div class="flex justify-between pt-3">
                                 <span class="font-hkbold text-secondary">Total</span>
-                                <span class="font-hkbold text-secondary">$200</span>
+                                <span class="font-hkbold text-secondary">1 {{ __('Yoga Booklet') }}</span>
                             </div>
                         </div>
                         <a href="/cart/customer-info" class="btn btn-primary w-full"
-                        >Proceed to checkout</a
+                        >{{ __('Proceed to checkout') }}</a
                         >
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="container mb-20">
-        <div
-            class="bg-cover bg-center bg-no-repeat"
-            style="background-image: url(/assets/img/bg-cta.png)"
-        >
-            <div class="py-16 text-center md:py-20">
-                <h3 class="font-butler text-3xl tracking-wide text-white sm:text-4xl">
-                    Let's keep in touch
-                </h3>
-                <p class="px-6 pt-3 font-hk text-lg text-white sm:text-xl">
-                    Join our list and save 15% off your first order.
-                </p>
-                <form class="pt-10 sm:pt-12">
-                    <div
-                        class="mx-auto flex w-5/6 flex-col items-center justify-center sm:w-3/4 sm:flex-row lg:w-3/5 xl:w-1/2"
-                    >
-                        <label for="cta_email" class="relative block h-0 w-0 overflow-hidden"
-                        >Email</label
-                        >
-                        <input
-                            type="email"
-                            name="cta_email"
-                            id="cta_email"
-                            placeholder="ENTER YOUR EMAIL"
-                            class="form-input border-white bg-transparent text-sm uppercase text-white placeholder-grey-dark"
-                        />
-                        <button
-                            type="button"
-                            class="btn btn-primary mt-4 w-full sm:ml-5 sm:mt-0 sm:w-auto"
-                            aria-label="Subscribe button"
-                        >
-                            SUBSCRIBE
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+        <x-login-module></x-login-module>
     </div>
 @endsection

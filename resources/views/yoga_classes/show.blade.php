@@ -51,7 +51,7 @@
                                 <img
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
-                                    alt="product image"
+                                    alt="{{ $yoga_class->title }}"
                                     src="https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}"
                                 />
                             </div>
@@ -102,35 +102,36 @@
                         </div>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Instructor:</p>
+                        <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             {{ $yoga_class->prof->name }}
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Duration:</p>
+                        <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $yoga_class->duree_seance }} hr
+                            {{ \App\Repositories\Utils::formatTime($yoga_class->duree_seance) }}
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Can children attend?:</p>
+                        <p class="font-hk text-secondary">{{ __('Is it for children?:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             @if($yoga_class->is_for_children == 1)
-                                Yes
+                                {{ __('Yes') }}
                             @else
-                                No
+                                {{ __('No') }}
                             @endif
                         </p>
                     </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Cours suivant:</p>
                         <p class="font-hkbold pl-3 text-primary">
-                                @if($event)
-                                    {{ $event->start }}
-                                @else
-                                    {{ __('No next course') }}
-                                @endif
+                            @if($event)
+                                {{ \App\Repositories\Utils::formatDateTime($event->start) }}
+                                ({{ \App\Repositories\Utils::delay($event->start) }})
+                            @else
+                                {{ __('No next course') }}
+                            @endif
                         </p>
                     </div>
                     <div class="flex pb-5">
@@ -142,7 +143,7 @@
                                 </span>
                             @else
                                 @foreach($yoga_class->tag as $tag)
-                                    <x-tags :tag="$tag"/>
+                                    <x-frontend.disciplines.tags :tag="$tag"/>
                                 @endforeach
                             @endif
                         </p>

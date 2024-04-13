@@ -10,11 +10,12 @@
                 initialView: 'dayGridMonth',
                 events: @json($events),
                 eventClick: function(info) {
+                    let places = info.event.extendedProps.participants_max-info.event.extendedProps.participants;
                     Swal.fire({
                         title: "{{ __('Do you want to make a reservation?') }}",
                         html:`{{ __('You will be prompted to connect and confirm!') }}
-                        <br> {{ __('attendees') }}:
-                        ${info.event.extendedProps.participants}/${info.event.extendedProps.participants_max}`,
+                        <br> {{ __('Free Places') }}:
+                        ${places}`,
                         showCancelButton: true,
                         confirmButtonColor: "#3085d6",
                         cancelButtonColor: "#d33",
@@ -26,7 +27,7 @@
                             // If you want to access the model : info.event.extendedProps;
                             const modelId = info.event._def.publicId;
                             // Redirecting to the cart page with modelId
-                            window.location = '/cart?modele=' + modelId;
+                            window.open('/cart?modele=' + modelId, "_blank")
                         }
                     });
                 }

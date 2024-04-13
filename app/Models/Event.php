@@ -19,5 +19,4 @@ class Event extends Model
 //            ->where('discipline_type', 'yoga');
         // TODO : why this is not working ?
     }
-
 }

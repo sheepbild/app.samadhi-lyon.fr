@@ -45,8 +45,8 @@
                     <form class="mt-2" method="POST" action="{{ route('lang.switch') }}">
                         @csrf
                         <select onchange="this.form.submit()" id="lang" name="lang" autocomplete="country-name" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6">
-                            <option @if(session('lang') == 'FR') selected @endif>FR</option>
-                            <option @if(session('lang') == 'EN') selected @endif>EN</option>
+                            <option @if(session('lang') == 'fr') selected @endif>FR</option>
+                            <option @if(session('lang') == 'en') selected @endif>EN</option>
                         </select>
                     </form>
                 </div>
@@ -91,7 +91,7 @@
                 </a>
 
                 <a
-                    href="/cart/index"
+                    href="{{ route('cart') }}"
                     class="group ml-2 hidden rounded-full border-2 border-transparent p-2 transition-all hover:border-primary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:block"
                 >
                     <img

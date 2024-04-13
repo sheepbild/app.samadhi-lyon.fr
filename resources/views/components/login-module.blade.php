@@ -5,10 +5,10 @@
     >
         <div class="py-16 text-center md:py-20">
             <h3 class="font-butler text-3xl tracking-wide text-white sm:text-4xl">
-                Pas encore de compte ?
+                Pas encore connecté ?
             </h3>
             <p class="px-6 pt-3 font-hk text-lg text-white sm:text-xl">
-                Join our list and save 15% off your first order.
+                Accédez à votre espace Samadhi dès maintenant !
             </p>
             <form class="pt-10 sm:pt-12">
                 <div
@@ -21,17 +21,24 @@
                         type="email"
                         name="cta_email"
                         id="cta_email"
-                        placeholder="ENTER YOUR EMAIL"
+                        placeholder="{{ __('Enter your mail') }}"
+                        class="mr-2 form-input border-white bg-transparent text-sm uppercase text-white placeholder-grey-dark"
+                    />
+                    <input
+                        type="email"
+                        name="cta_email"
+                        id="cta_email"
+                        placeholder="{{ __('Enter your password') }}"
                         class="form-input border-white bg-transparent text-sm uppercase text-white placeholder-grey-dark"
                     />
-                    <button
-                        type="button"
-                        class="btn btn-primary mt-4 w-full sm:ml-5 sm:mt-0 sm:w-auto"
-                        aria-label="Subscribe button"
-                    >
-                        SUBSCRIBE
-                    </button>
                 </div>
+                <button
+                    type="button"
+                    class="btn btn-primary mt-4 w-full sm:mt-3 sm:mt-0 sm:w-auto"
+                    aria-label="Subscribe button"
+                >
+                    {{ __('CONNECTION') }}
+                </button>
             </form>
         </div>
     </div>

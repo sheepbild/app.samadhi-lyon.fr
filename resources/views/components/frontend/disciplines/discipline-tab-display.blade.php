@@ -6,7 +6,7 @@
             @click="activeTab = 'schedule'"
             class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
             :class="{ 'active': activeTab === 'schedule' }">
-            {{ _('Schedule') }}
+            {{ __('Schedule') }}
         </span>
 
         <span
