@@ -11,7 +11,7 @@ class LangController extends Controller
     {
         $lang = request()->input('lang');
 
-        session(['lang' => $lang]);
+        session(['lang' => strtolower($lang)]);
 
         return redirect()->back()->with('success', __('Language switched with success'));
     }

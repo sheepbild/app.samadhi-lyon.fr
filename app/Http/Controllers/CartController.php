@@ -8,7 +8,7 @@ use App\Models\Cart;
 
 class CartController extends Controller
 {
-    public function cart()
+    public function cart() // ID of the yoga course
     {
 //        try {
 //            Cart::create([

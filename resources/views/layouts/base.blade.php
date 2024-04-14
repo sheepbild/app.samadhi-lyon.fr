@@ -27,7 +27,7 @@
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <meta property="og:title" content="Home | Elyssi Template" />
+        <meta property="og:title" content="@yield('title') - {{ config('app.name') }}" />
 
         <meta property="og:locale" content="en_US" />
 
@@ -48,9 +48,9 @@
             content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
         />
 
-        <meta property="og:site_name" content="Elyssi Template" />
+        <meta property="og:site_name" content="{{ config('app.name') }}" />
 
-        <meta property="og:image" content="https://elyssi.redpixelthemes.com/assets/img/social.jpg" />
+        <meta property="og:image" content="{{ asset('assets/img/banner-11-min.jpg') }}" />
 
         <link rel="icon" type="image/png" href="{{ asset("assets/img/logos/logo.png") }}" />
 

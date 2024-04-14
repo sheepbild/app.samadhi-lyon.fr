@@ -51,4 +51,8 @@ class User extends Authenticatable
     public function therapies() {
         return $this->hasMany(Therapie::class, 'prof_id');
     }
+
+    public function pendingCarts() {
+        return $this->hasMany(Cart::class, 'user_id');
+    }
 }

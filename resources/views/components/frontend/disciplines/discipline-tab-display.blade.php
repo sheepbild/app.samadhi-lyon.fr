@@ -6,7 +6,7 @@
             @click="activeTab = 'schedule'"
             class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
             :class="{ 'active': activeTab === 'schedule' }">
-            {{ _('Schedule') }}
+            {{ __('Schedule') }}
         </span>
 
         <span
@@ -74,7 +74,7 @@
             class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
             role="tabpanel">
             @foreach($discipline->reviews as $review)
-                <x-fronted.disciplines.discipline-review :review="$review"/>
+                <x-frontend.disciplines.discipline-review :review="$review"/>
             @endforeach
             <x-frontend.disciplines.review-form :discipline="$discipline"/>
         </div>

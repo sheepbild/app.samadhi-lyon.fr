@@ -27,7 +27,7 @@
                             <a
                                 href="/"
                                 class="font-hk text-base text-white transition-colors hover:text-primary"
-                            >Home</a
+                            >{{ __('Home') }}</a
                             >
                             <span class="px-2 font-hk text-base text-white">.</span>
                             <span class="font-hk text-base text-white">{{ $therapie->title }}</span>
@@ -52,7 +52,7 @@
                                 <img
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
-                                    alt="product image"
+                                    alt="{{ $therapie->title }}"
                                     src="https://source.unsplash.com/1000x640/?ack-2"
                                 />
                             </div>
@@ -62,7 +62,7 @@
                         <div
                             class="aspect-w-1 aspect-h-1 relative flex items-center justify-center rounded border border-grey bg-v-pink"
                         >
-                            <img class="object-cover" alt="product image" :src="selectedImage" />
+                            <img class="object-cover" alt="{{ $therapie->title }}" :src="selectedImage" />
                         </div>
                     </div>
                 </div>
