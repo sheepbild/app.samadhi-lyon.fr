@@ -11,7 +11,13 @@ class CartController extends Controller
     public function cart() // ID of the yoga course
     {
         if (request('modele')){
-            $this->store();
+            if(Cart::where('event_id', request('modele'))->where('user_id', auth()->user()->id)->first()) {
+                redirect(route('cart'))->with([
+                    'error', __('This event is already added to the cart')
+                ]);
+            } else {
+                $this->store();
+            }
         }
         return view('dashboard.cart', [
             'cart' => Cart::all()->where('user_id', auth()->id())->where('status', 'new')

@@ -124,7 +124,7 @@
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Cours suivant:</p>
+                        <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             @if($event)
                                 {{ \App\Repositories\Utils::formatDateTime($event->start) }}
