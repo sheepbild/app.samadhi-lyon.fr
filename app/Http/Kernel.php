@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\ClearFromParameters;
 use App\Http\Middleware\LangMiddleware;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
@@ -23,6 +24,7 @@ class Kernel extends HttpKernel
         \App\Http\Middleware\TrimStrings::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         LangMiddleware::class,
+        ClearFromParameters::class,
     ];
 
     /**
@@ -39,6 +41,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             LangMiddleware::class,
+            ClearFromParameters::class,
         ],
 
         'api' => [
@@ -68,6 +71,5 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'isActive' => \App\Http\Middleware\CheckIsActive::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'clear.parameters' => ClearFromParameters::class,
     ];
 }

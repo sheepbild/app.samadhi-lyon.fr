@@ -73,9 +73,19 @@
                                 <div
                                     class="mb-0 hidden flex-row items-center justify-between border-b border-grey-dark py-3 md:flex"
                                 >
-                                    <i
-                                        class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                                    ></i>
+                                    <form method="POST" action="/cart/{{$cart->id}}/delete">
+                                        @csrf
+                                        <input
+                                            type="hidden"
+                                            name="cart_id"
+                                            value="{{$cart->id}}"
+                                        />
+                                        <button type="submit">
+                                            <i
+                                                class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
+                                            ></i>
+                                        </button>
+                                    </form>
                                     <div
                                         class="flex w-1/2 flex-row items-center border-b-0 border-grey-dark pt-0 pb-0 text-left lg:w-3/5 xl:w-1/2"
                                     >
@@ -169,26 +179,26 @@
                             ></textarea>
                         </div>
                         <div class="pt-4">
-                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>
-                            <div class="flex justify-between">
-                                <label
-                                    for="discount_code"
-                                    class="relative block h-0 w-0 overflow-hidden"
-                                >{{ __('Discount Code') }}</label
-                                >
-                                <input
-                                    type="text"
-                                    placeholder="{{ __('Discount Code') }}"
-                                    class="form-input w-3/5 xl:w-2/3"
-                                    id="discount_code"
-                                />
-                                <button
-                                    class="btn btn-outline btn-sm ml-4 w-2/5 lg:ml-2 xl:ml-4 xl:w-1/3"
-                                    aria-label="Apply button"
-                                >
-                                    {{ __('Apply') }}
-                                </button>
-                            </div>
+{{--                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>--}}
+{{--                            <div class="flex justify-between">--}}
+{{--                                <label--}}
+{{--                                    for="discount_code"--}}
+{{--                                    class="relative block h-0 w-0 overflow-hidden"--}}
+{{--                                >{{ __('Discount Code') }}</label--}}
+{{--                                >--}}
+{{--                                <input--}}
+{{--                                    type="text"--}}
+{{--                                    placeholder="{{ __('Discount Code') }}"--}}
+{{--                                    class="form-input w-3/5 xl:w-2/3"--}}
+{{--                                    id="discount_code"--}}
+{{--                                />--}}
+{{--                                <button--}}
+{{--                                    class="btn btn-outline btn-sm ml-4 w-2/5 lg:ml-2 xl:ml-4 xl:w-1/3"--}}
+{{--                                    aria-label="Apply button"--}}
+{{--                                >--}}
+{{--                                    {{ __('Apply') }}--}}
+{{--                                </button>--}}
+{{--                            </div>--}}
                         </div>
                         <div class="mb-12 pt-4">
                             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>

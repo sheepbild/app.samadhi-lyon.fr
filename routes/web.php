@@ -16,9 +16,7 @@ use App\Livewire\Auth\Passwords\Email;
 use App\Livewire\Auth\Passwords\Reset;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\Verify;
-use App\Http\Middleware\ClearFromParameters;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Routing\RoutingServiceProvider;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,9 +48,13 @@ Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
 
 // Cart
-Route::get('/cart', [CartController::class, 'cart'])
-    ->middleware('clear.parameters')
-    ->name('cart');
+Route::get('/cart', [CartController::class, 'cart'])->name('cart');
+
+Route::post('/cart/{cart:id}/cancel', [CartController::class, 'cancel'])
+    ->name('cancel.order');
+
+Route::post('/cart/{cart:id}/delete', [CartController::class, 'destroy'])
+    ->name('delete.order');
 
 
 /******* SETTING ROUTES *******/

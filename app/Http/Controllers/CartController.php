@@ -10,26 +10,46 @@ class CartController extends Controller
 {
     public function cart() // ID of the yoga course
     {
-        if (request('modele')){
-            if(Cart::where('event_id', request('modele'))->where('user_id', auth()->user()->id)->first()) {
-                redirect(route('cart'))->with([
-                    'error', __('This event is already added to the cart')
-                ]);
-            } else {
-                $this->store();
-            }
+        if(request('modele')){
+            $id = request('modele');
+            $this->store($id);
         }
         return view('dashboard.cart', [
             'cart' => Cart::all()->where('user_id', auth()->id())->where('status', 'new')
         ]);
     }
 
-    public function store(){
-        Cart::create([
-            'event_id' => request('modele'),
-            'user_id' => auth()->id(),
-            'status' => 'new',
-        ]);
+    public function store(int $id){
+        $cart = Cart::where('event_id', $id)->first();
+        if (!$cart){
+            Cart::create([
+                'event_id' => request('modele'),
+                'user_id' => auth()->id(),
+                'status' => 'new',
+            ]);
+        } else{
+            return redirect()->route('cart')->with('message', 'This item has already been added');
+        }
+    }
+
+    public function destroy(Cart $cart){
+        try {
+            $cart->delete();
+        } catch(\Exception $e) {
+            return back()->with('error', $e);
+        }
+        return redirect()->route('cart')->with('message', 'Item has been removed from cart!');
+    }
+
+    public function cancel(Cart $cart){
+        try {
+            $cart->update([
+                'status' => 'cancel'
+            ]);
+        } catch(\Exception $e) {
+            return back()->with('error', $e);
+        }
+        return redirect()->route('cart')->with('message', 'Your order has been canceled!');
     }
 
 }
