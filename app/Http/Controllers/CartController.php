@@ -14,9 +14,14 @@ class CartController extends Controller
             $id = request('modele');
             $this->store($id);
         }
-        return view('dashboard.cart', [
+        return view('dashboard.cart.cart', [
             'cart' => Cart::all()->where('user_id', auth()->id())->where('status', 'new')
         ]);
+    }
+
+    public  function customer()
+    {
+        return view('dashboard.cart.customer-info' , []);
     }
 
     public function store(int $id){

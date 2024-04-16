@@ -50,12 +50,14 @@ Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, '
 // Cart
 Route::get('/cart', [CartController::class, 'cart'])->name('cart');
 
+Route::get('/cart/customer-info', [CartController::class, 'customer'])
+    ->name('cart.info');
+
 Route::post('/cart/{cart:id}/cancel', [CartController::class, 'cancel'])
     ->name('cancel.order');
 
 Route::post('/cart/{cart:id}/delete', [CartController::class, 'destroy'])
     ->name('delete.order');
-
 
 /******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {
