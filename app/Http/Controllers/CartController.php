@@ -10,18 +10,20 @@ class CartController extends Controller
 {
     public function cart() // ID of the yoga course
     {
-//        try {
-//            Cart::create([
-//                'event_id' => request('modele'),
-//                'user_id' => auth()->id(),
-//                'status' => 'new',
-//            ]);
-//        } catch (\Exception  $e){
-//            dd($e);
-//        }
-
+        if (request('modele')){
+            $this->store();
+        }
         return view('dashboard.cart', [
             'cart' => Cart::all()->where('user_id', auth()->id())->where('status', 'new')
         ]);
     }
+
+    public function store(){
+        Cart::create([
+            'event_id' => request('modele'),
+            'user_id' => auth()->id(),
+            'status' => 'new',
+        ]);
+    }
+
 }

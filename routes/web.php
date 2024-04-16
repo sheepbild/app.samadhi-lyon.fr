@@ -5,18 +5,20 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TherapiesController;
+use App\Http\Controllers\YogaController;
+use App\Http\Controllers\ReviewsController;
+use App\Http\Controllers\EventController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
 use App\Livewire\Auth\Passwords\Reset;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\Verify;
+use App\Http\Middleware\ClearFromParameters;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\TherapiesController;
-use App\Http\Controllers\YogaController;
-use App\Http\Controllers\ReviewsController;
-use App\Http\Controllers\EventController;
+use Illuminate\Routing\RoutingServiceProvider;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,9 +31,6 @@ use App\Http\Controllers\EventController;
 |
 */
 Route::get('/', function () { return redirect()->route('home'); });
-
-// Cart
-Route::get('/cart', [CartController::class, 'cart'])->name('cart');
 
 Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
@@ -49,6 +48,12 @@ Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->nam
 
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
+// Cart
+Route::get('/cart', [CartController::class, 'cart'])
+    ->middleware('clear.parameters')
+    ->name('cart');
+
 
 /******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {
