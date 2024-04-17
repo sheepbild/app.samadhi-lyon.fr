@@ -119,6 +119,6 @@
             </div>
         </div>
 
-        <x-layouts.login-module></x-layouts.login-module>
+        <x-login-module></x-login-module>
     </div>
 @endsection

@@ -28,7 +28,7 @@
                                 {{ __('Home') }}
                             </a
                             >
-                            <span class="px-2 font-hk text-base text-white">.</span>
+                            <span class="px-2 font-hk text-base text-white">•</span>
                             <span class="font-hk text-base text-white">{{ $yoga_class->title }}</span>
                         </div>
                     </div>

@@ -7,6 +7,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TherapiesController;
+use App\Http\Controllers\TrainingController;
+use App\Http\Controllers\WorkshopController;
 use App\Http\Controllers\YogaController;
 use App\Http\Controllers\ReviewsController;
 use App\Http\Controllers\EventController;
@@ -33,6 +35,18 @@ Route::get('/', function () { return redirect()->route('home'); });
 Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
+
+    // Cart
+    Route::get('/cart', [CartController::class, 'cart'])->name('cart');
+
+    Route::get('/cart/customer-info', [CartController::class, 'customer'])
+        ->name('cart.info');
+
+    Route::post('/cart/{cart:id}/cancel', [CartController::class, 'cancel'])
+        ->name('cancel.order');
+
+    Route::post('/cart/{cart:id}/delete', [CartController::class, 'destroy'])
+        ->name('delete.order');
 });
 Route::get('/', function () {
     if(Auth::guest())return view('auth.login');
@@ -41,23 +55,22 @@ Route::get('/', function () {
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('about', [HomeController::class, 'about'])->name('about');
+
+Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
 Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
+
+Route::get('therapies', [TherapiesController::class, 'index'])->name('therapies.index');
 Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+
+Route::get('trainings', [TrainingController::class, 'index'])->name('trainings.index');
+Route::get('trainings/{training:id}', [TrainingController::class, 'show'])->name('trainings.show');
+
+Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
+Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name('workshops.show');
 
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
-
-// Cart
-Route::get('/cart', [CartController::class, 'cart'])->name('cart');
-
-Route::get('/cart/customer-info', [CartController::class, 'customer'])
-    ->name('cart.info');
-
-Route::post('/cart/{cart:id}/cancel', [CartController::class, 'cancel'])
-    ->name('cancel.order');
-
-Route::post('/cart/{cart:id}/delete', [CartController::class, 'destroy'])
-    ->name('delete.order');
 
 /******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {

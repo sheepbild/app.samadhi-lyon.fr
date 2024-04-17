@@ -4,7 +4,7 @@
         <li class="mr-10">
             <a
                 href="/"
-                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+                class="block border-b-2 @if(session()->get('link') == 'home') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
             >
                 {{ __('Home') }}
             </a
@@ -13,8 +13,8 @@
 
         <li class="mr-10">
             <a
-                href="/about"
-                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+                href="{{ route('about') }}"
+                class="block border-b-2 @if(session()->get('link') == 'about') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
             >
                 {{ __('Discover the place') }}
             </a
@@ -22,17 +22,19 @@
         </li>
 
         <li class="group mr-10 hidden lg:block">
-            <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
-                                <span
-                                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
-                                    Yoga & Pilates
-                                </span>
+            <div class="flex items-center border-b-2 border-white transition-colors @if(session()->get('link') == 'yoga_classes') border-primary @endif group-hover:border-primary">
+                <a
+                    href="{{ route('yoga_classes.index') }}"
+                    class="@if(session()->get('link') == 'yoga_classes') font-bold text-primary @else border-white text-secondary @endif cursor-pointer px-2 font-hk text-lg transition-all group-hover:font-bold group-hover:text-primary"
+                >
+                    Yoga & Pilates
+                </a>
                 <i
                     class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
                 ></i>
             </div>
             <div
-                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-40 w-2/3 pt-10 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-2/3 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             >
                 <div
                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
@@ -84,41 +86,67 @@
         </li>
 
         <li class="group mr-10 hidden lg:block">
-            <div class="flex items-center border-b-2 border-white transition-colors group-hover:border-primary">
-                <span
-                    class="cursor-pointer px-2 font-hk text-lg text-secondary transition-all group-hover:font-bold group-hover:text-primary">
+            <div class="flex items-center border-b-2 border-white transition-colors  @if(session()->get('link') == 'therapies') border-primary @endif group-hover:border-primary">
+                <a
+                    href="{{ route('therapies.index') }}"
+                    class="@if(session()->get('link') == 'therapies') font-bold text-primary @else border-white text-secondary @endif cursor-pointer px-2 font-hk text-lg transition-all group-hover:font-bold group-hover:text-primary"
+                >
                     {{ __('Therapies') }}
-                </span>
+                </a>
                 <i
                     class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
                 ></i>
             </div>
             <div
-                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-40 w-2/3 pt-10 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-2/3 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             >
                 <div
                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
                 >
-                    @foreach(App\Models\TherapieCategorie::all()->shuffle() as $cat)
-                        <div class="relative z-20 flex-1">
-                            <h4 class="font-hkbold mb-2 text-base text-secondary">
-                                {{ $cat->title }}
-                            </h4>
-                            <ul>
-                                @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
-                                    <li>
-                                        <a
-                                            href="{{ route('therapies.show', $therapy->id) }}"
-                                            class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                        >
-                                            {{ $therapy->title }}
-                                        </a
-                                        >
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endforeach
+                    <div class="relative z-20 flex-1">
+                        @foreach(App\Models\TherapieCategorie::all()->sortBy('id')->take('2') as $cat)
+                            @if($cat->therapies)
+                                <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
+                                    {{ $cat->title }}
+                                </h4>
+                                <ul>
+                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                        <li>
+                                            <a
+                                                href="{{ route('therapies.show', $therapy->id) }}"
+                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                            >
+                                                {{ $therapy->title }}
+                                            </a
+                                            >
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        @endforeach
+                    </div>
+                    <div class="relative z-20 flex-1">
+                        @foreach(App\Models\TherapieCategorie::all()->sortByDesc('id')->take('2') as $cat)
+                            @if($cat->therapies)
+                                <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
+                                    {{ $cat->title }}
+                                </h4>
+                                <ul>
+                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                        <li>
+                                            <a
+                                                href="{{ route('therapies.show', $therapy->id) }}"
+                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                            >
+                                                {{ $therapy->title }}
+                                            </a
+                                            >
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        @endforeach
+                    </div>
                     <div class="flex-1">
                         <div
                             class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
@@ -131,21 +159,20 @@
 
         <li class="mr-10">
             <a
-                href="#"
-                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+                href="{{ route('trainings.index') }}"
+                class="block border-b-2 @if(session()->get('link') == 'trainings') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
             >{{ __('Trainings') }}</a
             >
         </li>
 
         <li class="mr-10">
             <a
-                href="#"
-                class="block border-b-2 border-white px-2 font-hk text-lg text-secondary transition-all hover:border-primary hover:font-bold hover:text-primary"
+                href="{{ route('workshops.index') }}"
+                class="block border-b-2 @if(session()->get('link') == 'workshops') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
             >
                 {{ __('Workshops') }}
             </a
             >
         </li>
-
     </ul>
 </div>

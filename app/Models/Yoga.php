@@ -54,6 +54,11 @@ class Yoga extends Model
                 ->take(1);
     }
 
+    public function getFollowingEventsAttribute(){
+        return $this->events->where('start', '>=', now())
+            ->sortBy('start');
+    }
+
     public function tag() {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(

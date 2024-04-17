@@ -26,7 +26,7 @@
                                     href="/"
                                     class="font-hk text-base text-white transition-colors hover:text-primary"
                                 >{{ __('Home') }}</a>
-                                <span class="px-2 font-hk text-base text-white">.</span>
+                                <span class="px-2 font-hk text-base text-white">•</span>
                                 <span class="font-hk text-base text-white">{{ __('About Us') }}</span>
                             </div>
                         </div>
@@ -196,7 +196,7 @@
                 <x-frontend.about.team></x-frontend.about.team>
             </div>
 
-            <x-layouts.login-module></x-layouts.login-module>
+            <x-login-module></x-login-module>
 
         </div>
 

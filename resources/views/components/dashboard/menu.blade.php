@@ -6,22 +6,23 @@
 
         <a href="{{ route('dashboard.history') }}"
            class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary">
-            Mon historique
+            {{ __('My History') }}
         </a>
 
         <a href="/account/orders"
            class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk">
-            Orders
+            {{ __('Orders') }}
         </a>
 
         <a href="/account/wishlist"
            class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
-            Wishlist
+            {{ __('Wishlist') }}
         </a>
 
         <a href="{{ route('dashboard.account') }}"
            class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
-            Account  Details</a>
+            {{ __('Account  Details') }}
+        </a>
 
     </div>
     <form method="POST" action="{{ route('logout') }}">

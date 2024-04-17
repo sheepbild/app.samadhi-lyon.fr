@@ -54,7 +54,7 @@
                             Yogas & Pilates
                         </h3>
                         <p class="font-hk text-base tracking-wide text-secondary-lighter">
-                            Faire une réservation !
+                            {{ __('Faire une réservation !') }}
                         </p>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
                         </p>
                     </div>
                     <a
-                        href="/yoga_pilates"  {{-- TO DO: Create a page where you can the complete list of classes--}}
+                        href="/yogas"
                     class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
                     >
                         {{ __('Show All') }}

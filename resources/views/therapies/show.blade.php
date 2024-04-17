@@ -10,9 +10,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-
                     style="background-image:url(https://source.unsplash.com/1000x640/?ge-04)"
-
                 ></div>
                 <div
                     class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
@@ -29,7 +27,7 @@
                                 class="font-hk text-base text-white transition-colors hover:text-primary"
                             >{{ __('Home') }}</a
                             >
-                            <span class="px-2 font-hk text-base text-white">.</span>
+                            <span class="px-2 font-hk text-base text-white">•</span>
                             <span class="font-hk text-base text-white">{{ $therapie->title }}</span>
                         </div>
                     </div>
@@ -159,7 +157,8 @@
                 <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>
             </div>
         </div>
-        <x-layouts.login-module></x-layouts.login-module>
+
+        <x-login-module></x-login-module>
     </div>
 
     <!-- Splide's CDN  -->
