@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Event;
+use App\Models\User;
 use App\Models\Cart;
 
 class CartController extends Controller
@@ -14,16 +14,23 @@ class CartController extends Controller
             $id = request('modele');
             $this->store($id);
         }
-        return view('dashboard.cart.cart', [
-            'cart' => Cart::all()->where('user_id', auth()->id())->where('status', 'new')
-        ]);
+        return view('dashboard.cart.cart');
     }
 
     public  function customer()
     {
-        return view('dashboard.cart.customer-info' , []);
+        return view('dashboard.cart.customer-info');
     }
 
+    public  function detail()
+    {
+        return view('dashboard.cart.events-detail');
+    }
+
+    public  function payment()
+    {
+        return view('dashboard.cart.payment-method');
+    }
     public function store(int $id){
         $cart = Cart::where('event_id', $id)->first();
         if (!$cart){

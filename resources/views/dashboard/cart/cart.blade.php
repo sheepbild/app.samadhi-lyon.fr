@@ -3,38 +3,7 @@
 @section('content')
     <div>
         <div class="container border-t border-grey-dark pt-10 sm:pt-12">
-            <div class="flex flex-wrap items-center">
-
-                <a href="{{ route('cart') }}"
-                   class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
-             font-bold ">
-                    {{ __('Cart') }}
-                </a>
-                <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
-
-                <a href="/cart/customer-info"
-                   class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
-            ">
-                    {{ __('Customer information') }}
-                </a>
-                <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
-
-                <a href="/cart/shipping-method"
-                   class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
-            ">
-                    {{ __('Shipping method') }}
-                </a>
-                <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
-
-                <a href="/cart/payment-method"
-                   class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk
-            ">
-                    {{ __('Payment method') }}
-                </a>
-                <i class="bx bx-chevron-right text-sm text-transparent px-2"></i>
-
-            </div>
-
+            <x-dashboard.cart-breadcrumb />
             <div
                 class="flex flex-col-reverse justify-between pb-16 sm:pb-20 lg:flex-row lg:pb-24"
             >
@@ -231,7 +200,6 @@
                 </div>
             </div>
         </div>
-
         <x-login-module></x-login-module>
     </div>
 @endsection
