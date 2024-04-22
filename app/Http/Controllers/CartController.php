@@ -40,8 +40,9 @@ class CartController extends Controller
                 'status' => 'new',
             ]);
         } else{
-            return redirect()->route('cart')->with('message', 'This item has already been added');
+            return redirect()->route('cart')->with('error', 'This item has already been added');
         }
+        return redirect()->route('cart')->with('message', 'Item has been added to cart successfully!');
     }
 
     public function destroy(Cart $cart){

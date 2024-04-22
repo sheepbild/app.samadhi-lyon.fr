@@ -24,7 +24,7 @@
         </script>
     @elseif(\Illuminate\Support\Facades\Session::has('error'))
         <script>
-            toastr.errors("{{ \Illuminate\Support\Facades\Session::get('error') }}")
+            toastr.error("{{ \Illuminate\Support\Facades\Session::get('error') }}")
         </script>
     @endif
 @endsection
