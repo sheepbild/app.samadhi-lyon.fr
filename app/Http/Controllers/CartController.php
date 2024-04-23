@@ -22,9 +22,9 @@ class CartController extends Controller
         return view('dashboard.cart.customer-info');
     }
 
-    public  function detail()
+    public  function booklet()
     {
-        return view('dashboard.cart.events-detail');
+        return view('dashboard.cart.chose-booklet');
     }
 
     public  function payment()

@@ -103,7 +103,7 @@
                             <i class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary"></i>
                             {{ __('Return to Cart') }}
                         </a>
-                        <a href="/cart/events-detail" class="btn btn-primary">
+                        <a href="/cart/chose-booklet" class="btn btn-primary">
                             {{ __('Continue to shipping method') }}
                         </a>
                     </div>

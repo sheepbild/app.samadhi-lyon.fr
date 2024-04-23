@@ -41,44 +41,43 @@
                         </div>
                     </div>
                     <div class="pt-8 md:pt-10">
-                        <h1
-                            class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
-                        >
-                            Shipping address
+                        <h1 class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl">
+                            {{ __('Chose a booklet') }}
                         </h1>
-
-                        <div
-                            class="mt-5 rounded border border-grey-darker px-4 sm:px-5 md:mt-6"
-                        >
-                            <div class="flex justify-between border-b border-grey-dark py-2">
-                                <div class="flex items-center">
-                                    <input
-                                        type="checkbox"
-                                        class="form-checkbox"
-                                        id="shipping_international"
-                                    />
-                                    <p class="ml-3 font-hk text-secondary">
-                                        International Shipping
-                                    </p>
+                        <form method="POST" action="">
+                            @csrf
+                            <div class="mt-5 rounded border border-grey-darker px-4 sm:px-5 md:mt-6">
+                                <div class="form-group">
+                                    <div class="flex justify-between border-b border-grey-dark py-2">
+                                        <div class="flex items-center">
+                                            <input
+                                                type="radio"
+                                                class="form-radio"
+                                                name="option"
+                                                id="consume_booklets"
+                                            />
+                                            <p class="ml-3 font-hk text-secondary">
+                                                {{ __('Consume one of your booklets') }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between py-2">
+                                        <div class="flex items-center">
+                                            <input
+                                                type="radio"
+                                                class="form-radio"
+                                                name="option"
+                                                id="buy_booklets"
+                                            />
+                                            <p class="ml-3 font-hk text-secondary">
+                                                {{ __('Purchase new booklets') }}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <p class="font-hk uppercase text-secondary">
-                                    $20
-                                </p>
                             </div>
-                            <div class="flex justify-between py-2">
-                                <div class="flex items-center">
-                                    <input
-                                        type="checkbox"
-                                        class="form-checkbox"
-                                        id="shipping_normal"
-                                    />
-                                    <p class="ml-3 font-hk text-secondary">
-                                        Normal 3 days delivery
-                                    </p>
-                                </div>
-                                <p class="font-hk uppercase text-secondary">FREE</p>
-                            </div>
-                        </div>
+                            <button type="submit"  class="mt-10 btn btn-primary">{{ __('Select') }}</button>
+                        </form>
                     </div>
                     <div
                         class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12"
