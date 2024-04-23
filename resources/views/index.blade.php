@@ -133,7 +133,7 @@
                         </p>
                     </div>
                     <a
-                        href="/yogas"
+                        href="/yoga_classes"
                     class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
                     >
                         {{ __('Show All') }}

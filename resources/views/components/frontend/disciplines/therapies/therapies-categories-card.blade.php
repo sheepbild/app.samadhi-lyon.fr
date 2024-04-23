@@ -7,7 +7,7 @@
         >
             {{ $therapie_category->title }}
         </h3>
-        <a href="/collection-list" class="group flex items-center pt-5">
+        <a href="/therapies" class="group flex items-center pt-5">
             <div
                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white p-2"
             >
