@@ -78,6 +78,12 @@ Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
 
+/******* CALENDAR ROUTES *******/
+Route::get('calendar/{yoga_class:id}', [EventController::class, 'index'])->name('calendar');
+Route::get('calendar/{workshop:id}', [EventController::class, 'index'])->name('calendar');
+Route::get('calendar/{training:id}', [EventController::class, 'index'])->name('calendar');
+
+
 /******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {
     Route::get('login', Login::class)
@@ -115,5 +121,4 @@ Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch
 
 /******* TEST ROUTES *******/
 // Calendar
-Route::get('/calendar', [EventController::class, 'index'])->name('calendar');
 Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');

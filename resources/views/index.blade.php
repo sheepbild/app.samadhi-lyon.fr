@@ -95,7 +95,7 @@
             </div>
 
             <div class="pr-5 pl-5">
-                <x-calendar-index :events="$events"/>
+                <x-calendar :events="$events"/>
             </div>
 
             <div class="text-center sm:text-left pb-5">

@@ -4,22 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Training;
+use App\Models\Workshop;
+use App\Models\Yoga;
 
 class EventController extends Controller
 {
-    public function index(){
-        $all_events = Event::all();
-        $events = [];
-
-        foreach ($all_events as $event){
-            if ($event->discipline){
-                $events[] = [
-                    'title' => $event->discipline->title,
-                    'start' => $event->start,
-                    'end' => $event->event
-                ];
-            }
+    public function index(Workshop $workshop, Yoga $yoga_class, Training $training){
+        if ($yoga_class){
+            $discipline = $yoga_class;
+        } else if ($workshop){
+            $discipline = $workshop;
+        } else if ($training){
+            $discipline = $training;
+        } else{
+            return back();
         }
-        return view('calendar', compact('events'));
+        return view('calendar', [
+           'discipline' => $discipline
+        ]);
     }
 }
