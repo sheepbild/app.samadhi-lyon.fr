@@ -120,7 +120,7 @@
                     <div
                         class="flex flex-col pt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
                     >
-                        <a href="/collection-list" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
+                        <a href="/" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
                         {{--<a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>--}}
                     </div>
                 </div>

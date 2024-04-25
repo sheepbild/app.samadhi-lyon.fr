@@ -41,7 +41,7 @@
                 {{-- book a class --}}
                 <a
                     @if(! $discipline->categorie_id)
-                        href="{{ route('calendar', ['yoga_class' => $discipline]) }}"
+                        href="calendar/{{ $discipline->id }}"
                     @else
                         href="#"
                     @endif

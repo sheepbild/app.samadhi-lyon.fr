@@ -50,6 +50,20 @@
                                 <div class="form-group">
                                     <div class="flex justify-between border-b border-grey-dark py-2">
                                         <div class="flex items-center">
+                                                <input
+                                                    type="radio"
+                                                    class="form-radio"
+                                                    name="option"
+                                                    id="buy_booklets"
+                                                />
+                                                <p class="ml-3 font-hk text-secondary">
+                                                    {{ __('Purchase new booklets') }}
+                                                </p>
+                                            </div>
+                                    </div>
+                                    @if(auth()->user()->booklets()->first())
+                                        <div class="flex justify-between py-2">
+                                            <div class="flex items-center">
                                             <input
                                                 type="radio"
                                                 class="form-radio"
@@ -60,39 +74,29 @@
                                                 {{ __('Consume one of your booklets') }}
                                             </p>
                                         </div>
-                                    </div>
-                                    <div class="flex justify-between py-2">
-                                        <div class="flex items-center">
-                                            <input
-                                                type="radio"
-                                                class="form-radio"
-                                                name="option"
-                                                id="buy_booklets"
-                                            />
-                                            <p class="ml-3 font-hk text-secondary">
-                                                {{ __('Purchase new booklets') }}
-                                            </p>
                                         </div>
-                                    </div>
+                                    @endif
                                 </div>
                             </div>
-                            <button type="submit"  class="mt-10 btn btn-primary">{{ __('Select') }}</button>
+                            <div class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12">
+                                <a
+                                    href="/cart"
+                                    class="group flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold"
+                                >
+                                    <i
+                                        class="bx bx-chevron-left pr-2 text-xl text-secondary transition-colors group-hover:text-primary"
+                                    ></i>
+                                    Return to Cart
+                                </a>
+                                <button type="submit"  class="btn btn-primary mb-3 sm:mb-0">{{ __('Select') }}</button>
+                            </div>
                         </form>
                     </div>
-                    <div
-                        class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12"
-                    >
-                        <a
-                            href="/cart"
-                            class="group flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold"
-                        >
-                            <i
-                                class="bx bx-chevron-left pr-2 text-xl text-secondary transition-colors group-hover:text-primary"
-                            ></i>
-                            Return to Cart
-                        </a>
+                    <div class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12">
+                        {{--     TO DO: Make a post method just differentiate if someone is either using their booklets or buying new booklets             --}}
+                        {{--     Placeholder button to navigate             --}}
                         <a href="/cart/payment-method" class="btn btn-primary mb-3 sm:mb-0"
-                        >Continue to payment method</a
+                        >{{ __('Next page') }}</a
                         >
                     </div>
                 </div>
