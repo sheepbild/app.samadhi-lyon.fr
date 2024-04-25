@@ -27,7 +27,11 @@
             >
                 {{-- detail of the specific --}}
                 <a
-                    href="{{ $discipline->categorie_id ? 'therapies' : 'yoga_classes' }}/{{ $discipline->id }}"
+                    @if(! $discipline->categorie_id)
+                        href="{{ route('yoga_classes.show', ['yoga_class' => $discipline]) }}"
+                    @else
+                        href="{{ route('therapies.show', ['therapie' => $discipline]) }}"
+                    @endif
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img

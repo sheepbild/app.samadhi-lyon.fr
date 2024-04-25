@@ -39,9 +39,7 @@
             </div>
 
             <div class="flex flex-col py-20 md:flex-row md:py-24">
-                <div
-                    class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left"
-                >
+                <div class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left" >
                     <div>
                         <img
                             src="/assets/img/icons/mentoring-and-training/svg/010-training.svg"
@@ -59,9 +57,7 @@
                     </div>
                 </div>
 
-                <div
-                    class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left"
-                >
+                <div class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left" >
                     <div>
                         <img
                             src="/assets/img/icons/mentoring-and-training/svg/023-key person.svg"
@@ -79,9 +75,7 @@
                     </div>
                 </div>
 
-                <div
-                    class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left"
-                >
+                <div class="mx-auto flex w-4/5 items-start justify-start pb-3 last:border-r-0 sm:w-1/2 md:w-2/5 md:flex-col md:items-center md:justify-center md:border-r-2 md:border-primary-lighter md:pb-0 md:text-center lg:mx-0 lg:w-1/3 lg:flex-row lg:text-left">
                     <div>
                         <img
                             src="/assets/img/icons/mentoring-and-training/svg/004-coaching.svg"
@@ -98,13 +92,14 @@
                         </p>
                     </div>
                 </div>
+            </div>
 
+            <div class="pr-5 pl-5">
+                <x-calendar-index :events="$events"/>
             </div>
 
             <div class="text-center sm:text-left pb-5">
-                <h2
-                    class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl"
-                >
+                <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
                     {{ __('Therapies') }}
                 </h2>
                 <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
@@ -116,9 +111,7 @@
                 @foreach($categories as $category)
                     <x-frontend.disciplines.therapies.therapies-categories-card :therapie_category="$category"/>
                 @endforeach
-
             </div>
-
 
             <div class="pb-20 md:pb-24 lg:pb-32">
                 <div class="mb-12 flex flex-col items-center justify-between sm:mb-10 sm:flex-row sm:pb-4 lg:pb-0">
@@ -133,8 +126,8 @@
                         </p>
                     </div>
                     <a
-                        href="/yogas"
-                    class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
+                        href="/yoga_classes"
+                        class="group flex items-center border-b border-primary pt-1 font-hk text-lg text-primary transition-colors hover:border-primary-light sm:pt-0"
                     >
                         {{ __('Show All') }}
                         <i
