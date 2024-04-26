@@ -42,7 +42,7 @@
 
                     <div class="relative z-20 flex-1">
                         <h4 class="font-hkbold mb-2 text-base text-secondary">
-                            Cours du moment
+                            {{ __('Current Classes') }}
                         </h4>
                         <ul>
                             @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
@@ -52,6 +52,11 @@
                                         class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }}
+                                        @if($yoga->following_events->count())
+                                            <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                                {{ $yoga->following_events->count() }}
+                                            </span>
+                                        @endif
                                     </a>
                                 </li>
                             @endforeach
@@ -69,6 +74,11 @@
                                         class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }}
+                                        @if($yoga->following_events->count())
+                                            <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                                {{ $yoga->following_events->count() }}
+                                            </span>
+                                        @endif
                                     </a>
                                 </li>
                             @endforeach

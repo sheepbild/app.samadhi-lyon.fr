@@ -70,30 +70,5 @@
                     <x-frontend.disciplines.collection-list.element :object="$object"></x-frontend.disciplines.collection-list.element>
                 @endforeach
             </div>
-            <div
-                class="mx-auto flex justify-center pt-6 pb-12 sm:pb-16 lg:pt-10 xl:pt-12"
-            >
-                <span
-                    class="cursor-pointer pr-5 font-hk font-semibold text-grey-darkest transition-colors hover:text-black"
-                >Previous</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >1</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >2</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >3</span
-                >
-                <span
-                    class="cursor-pointer pl-2 font-hk font-semibold text-grey-darkest transition-colors hover:text-black"
-                >Next</span
-                >
-
-            </div>
         </div>
 @endsection

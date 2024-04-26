@@ -36,7 +36,7 @@
                 >
                     <img
 
-                        src="/assets/img/icons/icon-search.svg"
+                        src="/assets/img/icons/hero-eye-o.svg"
                         class="h-6 w-6"
                         alt="icon cart"
                     />
@@ -47,7 +47,7 @@
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
-                        src="/assets/img/icons/icon-support.svg"
+                        src="/assets/img/icons/hero-calendar-days-o.svg"
                         class="h-6 w-6"
                         alt="icon search"
                     />
@@ -64,19 +64,25 @@
 {{--                </a>--}}
             </div>
         </div>
-        <a href="#" class="flex items-center justify-between pt-6">
-            <div>
-                <h3 class="font-hk text-base text-secondary">
+        <a href="#" class="pt-6">
+            <div class="w-full flex">
+                <h3 class="font-hk text-base text-secondary" style="margin-right:auto;">
                     {{ $discipline->title }}
                 </h3>
                 <div class="flex items-center">
-                    <div class="flex items-center">
-                        <i class="bx bxs-star text-primary"></i>
-
+                    <i class="bx bxs-star text-primary"></i>
+                </div>
+            </div>
+            <div>
+                <div class="flex w-full">
+                    <div class="font-hk text-sm text-secondary" style="margin-right:auto;">
+                        {{ __('With:') }} {{ $discipline->prof->nom }}
                     </div>
-                    <span class="ml-2 font-hk text-sm text-secondary">
-                        avec: {{ $discipline->prof->nom }}
-                    </span>
+                    @if($discipline->following_events)
+                        <div class="font-hk text-sm text-secondary">
+                            {{ $discipline->following_events->count() }} {{ __('next courses') }}
+                        </div>
+                    @endif
                 </div>
             </div>
             {{--

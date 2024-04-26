@@ -78,6 +78,7 @@
                                 type="text"
                                 placeholder="{{ __('Country/Region') }}"
                                 value="{{ auth()->user()->adresse_pays }}"
+                                class="form-input mb-4 sm:mb-5"
                                 id="country"
                             />
                             <input

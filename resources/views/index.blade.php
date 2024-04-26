@@ -122,7 +122,7 @@
                             Yoga & Pilates
                         </h2>
                         <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
-                            Découvez notre éventail de cours
+                            {{ __('Discover our range of courses') }}
                         </p>
                     </div>
                     <a

@@ -17,19 +17,20 @@
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div class="">
                                     <img
-                                        src="https://source.unsplash.com/1000x640/author"
+                                        src="https://manager.samadhi-lyon.fr/storage/{{auth()->user()->avatar_url}}"
                                         alt="user image"
                                         class="h-40 w-40 overflow-hidden rounded-full object-cover"
                                     />
                                 </div>
                                 <div class="">
                                     <label for="description" class="mb-2 block font-hk text-secondary"
-                                    >{{ __('A propos de vous') }}</label
+                                    >{{ __('About You') }}</label
                                     >
                                     <div class="mt-2">
-                                        <textarea id="about" name="about" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+                                        <textarea id="description" name="description" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        >{!! auth()->user()->description !!}</textarea>
                                     </div>
-                                    <p class="mt-1 mb-2 text-sm leading-6 text-gray-600">Write a few sentences about yourself.</p>
+                                    <p class="mt-1 mb-2 text-sm leading-6 text-gray-600">{{ __('Write a few sentences about yourself.') }}</p>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -40,7 +41,7 @@
                                     <input
                                         type="text"
                                         class="form-input"
-                                        value=""
+                                        value="{{ auth()->user()->nom }}"
                                         id="first_name"
                                     />
                                 </div>
@@ -51,7 +52,7 @@
                                     <input
                                         type="text"
                                         class="form-input"
-                                        value=""
+                                        value="{{ auth()->user()->prenom }}"
                                         id="last_name"
                                     />
                                 </div>
@@ -66,7 +67,7 @@
                                     <input
                                         type="tel"
                                         class="form-input"
-                                        value=""
+                                        value="{{ auth()->user()->phone }}"
                                         id="phone"
                                     />
                                 </div>
@@ -77,7 +78,7 @@
                                     <input
                                         type="email"
                                         class="form-input"
-                                        value=""
+                                        value="{{ auth()->user()->email }}"
                                         id="email"
                                     />
                                 </div>
@@ -91,7 +92,7 @@
                                     <input
                                         type="text"
                                         class="form-input"
-                                        value=""
+                                        value="{{ auth()->user()->website }}"
                                         id="website"
                                     />
                                 </div>
@@ -102,7 +103,7 @@
                                     <input
                                         type="date"
                                         class="form-input"
-                                        value="birth_date"
+                                        value="{{ auth()->user()->birth_date }}"
                                         id="birth_date"
                                     />
                                 </div>
@@ -110,7 +111,7 @@
                             <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
 
                                 <div class="">
-                                    <label for="birth_date" class="mb-2 block font-hk text-secondary">
+                                    <label for="sexe" class="mb-2 block font-hk text-secondary">
                                         {{ __('Sexe') }}
                                     </label>
                                     <div class="space-y-3">

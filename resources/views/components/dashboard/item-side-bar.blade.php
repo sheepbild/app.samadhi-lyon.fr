@@ -1,4 +1,4 @@
-@props(["items"]);
+@props(["items"])
 <div class="mt-8 bg-grey-light sm:w-2/3 md:w-1/2 lg:mt-0 lg:w-1/3">
     <div class="p-8">
         <h3 class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left">
