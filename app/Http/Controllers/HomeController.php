@@ -15,7 +15,6 @@ class HomeController extends Controller
         session()->put('link', 'home');
 
         $events = $this->loadEvents();
-//        dd($events);
         return view('index', [
             'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
             'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
@@ -54,7 +53,11 @@ class HomeController extends Controller
                 'title' => $title,
                 'discipline_type' => $event->discipline_type,
                 'start' => $event->start,
-                'end' => $event->event,
+                'start_datetime' => $event->start,
+                'end' => $event->end,
+                'end_datetime' => $event->end,
+                'participants_max' => $event->participants_max,
+                'participants' => $event->participants,
                 'start_time' => $event->start_time,
                 'end_time' => $event->end_time
             ];

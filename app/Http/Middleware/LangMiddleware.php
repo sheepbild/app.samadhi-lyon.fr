@@ -21,9 +21,11 @@ class LangMiddleware
         if($lang) {
             app()->setLocale(strtolower($lang));
             session()->put('lang', strtolower($lang));
+            session()->put('calendar-locale', (session('lang') == 'fr' ? 'fr-FR' : 'en-US'));
         } else {
             session()->put('lang', 'fr');
             app()->setLocale('fr');
+            session()->put('calendar-locale', (session('lang') == 'fr' ? 'fr-FR' : 'en-US'));
         }
 
         return $next($request);

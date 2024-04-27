@@ -1457,7 +1457,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .btn-primary:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(251 109 17 / var(--tw-bg-opacity));
+  background-color: rgb(215 137 123 / var(--tw-bg-opacity));
 }
 
 .btn-outline {
@@ -2388,7 +2388,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .border-primary-light {
   --tw-border-opacity: 1;
-  border-color: rgb(251 109 17 / var(--tw-border-opacity));
+  border-color: rgb(215 137 123 / var(--tw-border-opacity));
 }
 
 .border-v-green {
@@ -3010,7 +3010,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .text-primary-light {
   --tw-text-opacity: 1;
-  color: rgb(251 109 17 / var(--tw-text-opacity));
+  color: rgb(215 137 123 / var(--tw-text-opacity));
 }
 
 .text-v-red {
@@ -3213,7 +3213,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .hover\:border-primary-light:hover {
   --tw-border-opacity: 1;
-  border-color: rgb(251 109 17 / var(--tw-border-opacity));
+  border-color: rgb(215 137 123 / var(--tw-border-opacity));
 }
 
 .hover\:border-black:hover {
@@ -3233,7 +3233,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .hover\:bg-primary-light:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(251 109 17 / var(--tw-bg-opacity));
+  background-color: rgb(215 137 123 / var(--tw-bg-opacity));
 }
 
 .hover\:bg-grey-light:hover {
@@ -3272,7 +3272,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .hover\:text-primary-light:hover {
   --tw-text-opacity: 1;
-  color: rgb(251 109 17 / var(--tw-text-opacity));
+  color: rgb(215 137 123 / var(--tw-text-opacity));
 }
 
 .hover\:shadow-lg:hover {
@@ -3392,7 +3392,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .group:hover .group-hover\:text-primary-light {
   --tw-text-opacity: 1;
-  color: rgb(251 109 17 / var(--tw-text-opacity));
+  color: rgb(215 137 123 / var(--tw-text-opacity));
 }
 
 .group:hover .group-hover\:opacity-100 {

@@ -6,8 +6,8 @@
         {{--  Adds the title of the current event to each event  --}}
         @foreach($discipline->events as $event)
             @php
-            $event['title'] = $discipline->title;
-            $events[] = $event;
+                $event['title'] = $discipline->title;
+                $events[] = $event;
             @endphp
         @endforeach
         <x-calendar :events="$events"/>

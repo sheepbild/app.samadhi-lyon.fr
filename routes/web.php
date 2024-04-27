@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\CarryAllController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
@@ -59,6 +60,7 @@ Route::get('/', function () {
     else return redirect(route('home'));
 });
 
+Route::get('test', [CarryAllController::class, 'test'])->name('test');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('about', [HomeController::class, 'about'])->name('about');
@@ -77,6 +79,12 @@ Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name
 
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
+/******* CALENDAR ROUTES *******/
+Route::get('calendar/{yoga_class:id}', [EventController::class, 'index'])->name('calendar');
+Route::get('calendar/{workshop:id}', [EventController::class, 'index'])->name('calendar');
+Route::get('calendar/{training:id}', [EventController::class, 'index'])->name('calendar');
+
 
 /******* SETTING ROUTES *******/
 Route::middleware('guest')->group(function () {
@@ -115,5 +123,4 @@ Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch
 
 /******* TEST ROUTES *******/
 // Calendar
-Route::get('/calendar', [EventController::class, 'index'])->name('calendar');
 Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');

@@ -37,6 +37,24 @@ class Yoga extends Model
             ->where('discipline_type', 'yoga');
     }
 
+    //Reservations
+    public function reservations() {
+        return $this->hasMany(Reservation::class, 'discipline_id')
+            ->where('discipline_type', 'yoga');
+    }
+
+    public function getIsNewAttribute() {
+        return $this->created_at->diffInDays(now()) < 120;
+    }
+
+    public function getIsHotAttribute() {
+        return $this->updated_at->diffInDays(now()) < 120;
+    }
+
+    public function getIsTrendAttribute() {
+        return $this->reservations->count() >= 3;
+    }
+
     public function getAvisActiveAttribute() {
         return $this->reviews->where('is_active', 1);
     }

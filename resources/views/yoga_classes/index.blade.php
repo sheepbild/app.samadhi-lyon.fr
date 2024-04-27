@@ -4,7 +4,7 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-        <div class="container">
+        <div class="container pb-12 sm:pb-16">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
@@ -58,7 +58,7 @@
     >
                     <select class="form-select w-2/3">
                         <option value="0">{{ __('Best Match') }}</option>
-                        <option value="1">{{ __('Price: Low - High') }}</option>
+                        <option value="1">{{ __('Senority : Old - New') }}</option>
                         <option value="2">{{ __('Price: High - Low') }}</option>
                     </select>
                 </div>

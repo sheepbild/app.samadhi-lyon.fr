@@ -55,4 +55,13 @@ class User extends Authenticatable
     public function pendingCarts() {
         return $this->hasMany(Cart::class, 'user_id');
     }
+
+    public function booklets() {
+        return $this->belongsToMany(
+            Booklet::class,
+            "user_booklets",
+            'user_id',
+            'booklet_id'
+        )->where('sessions_left','>' ,0);
+    }
 }

@@ -22,9 +22,7 @@
 {{--                    New--}}
 {{--                </p>--}}
 {{--            </div>--}}
-            <div
-                class="absolute inset-0 flex items-center justify-center bg-secondary bg-opacity-85 opacity-0 transition-opacity group-hover:opacity-100"
-            >
+            <div class="absolute inset-0 flex items-center justify-center bg-secondary bg-opacity-85 opacity-0 transition-opacity group-hover:opacity-100" >
                 {{-- detail of the specific --}}
                 <a
                     @if(! $discipline->categorie_id)
@@ -35,7 +33,6 @@
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
-
                         src="/assets/img/icons/hero-eye-o.svg"
                         class="h-6 w-6"
                         alt="icon cart"
@@ -43,7 +40,11 @@
                 </a>
                 {{-- book a class --}}
                 <a
-                    href="#"
+                    @if(! $discipline->categorie_id)
+                        href="calendar/{{ $discipline->id }}"
+                    @else
+                        href="#"
+                    @endif
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
@@ -70,6 +71,10 @@
                     {{ $discipline->title }}
                 </h3>
                 <div class="flex items-center">
+                    <i class="bx bxs-star text-primary"></i>
+                    <i class="bx bxs-star text-primary"></i>
+                    <i class="bx bxs-star text-primary"></i>
+                    <i class="bx bxs-star text-primary"></i>
                     <i class="bx bxs-star text-primary"></i>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 @props(['discipline'])
-<div class="pb-16 sm:pb-20 md:pb-24" x-data="{ activeTab: 'description' }">
+<div class="pb-16 sm:pb-20 md:pb-24" x-data="{ activeTab: 'schedule' }">
     <div class="tabs flex flex-col sm:flex-row" role="tablist">
 
         <span

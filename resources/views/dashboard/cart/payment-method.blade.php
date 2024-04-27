@@ -94,33 +94,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="pt-10">
-                        <h4
-                            class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
-                        >
-                            Billing address
-                        </h4>
-                        <div class="mt-6 rounded border border-grey-darker px-4 pt-3 sm:px-5">
-                            <div class="border-b border-grey-dark">
-                                <div class="mb-2 flex items-center">
-                                    <input type="checkbox" class="form-checkbox" id="shipping_same" />
-                                    <p class="pl-3 font-hk text-secondary">
-                                        Same as shipping address
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="pt-2">
-                                <div class="mb-2 flex items-center">
-                                    <input
-                                        type="checkbox"
-                                        class="form-checkbox"
-                                        id="add_billing_address"
-                                    />
-                                    <p class="pl-3 font-hk text-secondary">Add new billing address</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div
                         class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12"
                     >

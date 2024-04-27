@@ -14,7 +14,8 @@
                         >
                             {{ __('Events added to cart') }}
                         </h1>
-                        <div class="pt-8">
+                        @if(auth()->user()->pendingCarts->count())
+                            <div class="pt-8">
                             <div class="hidden sm:block">
                                 <div class="flex justify-between border-b border-grey-darker">
                                     <div class="w-1/2 pl-8 pb-2 sm:pl-12 lg:w-3/5 xl:w-1/2">
@@ -115,12 +116,17 @@
                                 </div>
                             @endforeach
                         </div>
+                        @else
+                            <div class="pt-8">
+                                <p>{{ __('No items in your cart.') }}</p>
+                            </div>
+                        @endif
                     </div>
 
                     <div
                         class="flex flex-col pt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
                     >
-                        <a href="/collection-list" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
+                        <a href="/" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
                         {{--<a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>--}}
                     </div>
                 </div>
@@ -132,19 +138,19 @@
                             {{ __('Cart Total') }}
                         </h4>
                         <div>
-                            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Note') }}</p>
+                            {{--<p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Note') }}</p>
                             <p class="pb-4 font-hk text-sm text-secondary">
-                                {{ __('Special instructions for us') }}
+                                {{ __('Special instructions for us') }}.
                             </p>
-                            <label for="cart_note" class="relative block h-0 w-0 overflow-hidden"
-                            >{{ __('Cart Note') }}</label
-                            >
+                            <label for="cart_note" class="relative block h-0 w-0 overflow-hidden">
+                                {{ __('Cart Note') }}
+                            </label>
                             <textarea
                                 rows="5"
                                 placeholder="{{ __('Enter your text') }}"
                                 class="form-textarea"
                                 id="cart_note"
-                            ></textarea>
+                            ></textarea>--}}
                         </div>
                         <div class="pt-4">
 {{--                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>--}}

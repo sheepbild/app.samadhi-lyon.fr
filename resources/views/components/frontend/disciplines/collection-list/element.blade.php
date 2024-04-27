@@ -8,10 +8,22 @@
                     class="h-68 w-full bg-cover bg-center bg-no-repeat"
                     style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$object->image}})"
                 ></div>
-                <span
-                    class="absolute top-0 right-0 bg-white px-5 py-1 mt-4 mr-4 rounded-full font-hk font-bold  text-v-green text-sm uppercase tracking-wide"
-                >{{ __('New') }}</span
-                >
+                @if($object->is_new)
+                    <span
+                        class="absolute top-0 right-0 bg-white px-5 py-1 mt-4 mr-4 rounded-full font-hk font-bold  text-v-green text-sm uppercase tracking-wide"
+                    >{{ __('New') }}</span
+                    >
+                @elseif($object->is_trend)
+                    <span
+                        class="text-v-blue absolute top-0 right-0 bg-white px-5 py-1 my-4 mx-4 rounded-full font-hk font-bold text-sm uppercase tracking-wide"
+                    >{{ __('Trend') }}</span
+                    >
+                @elseif($object->is_hot)
+                    <span
+                        class="text-v-red absolute top-0 right-0 bg-white px-5 py-1 my-4 mx-4 rounded-full font-hk font-bold text-sm uppercase tracking-wide"
+                    >{{ __('Hot') }}</span
+                    >
+                @endif
                 <div
                     class="group absolute inset-0 flex items-center justify-center bg-secondary bg-opacity-85 py-28 opacity-0 transition-all hover:shadow-lg group-hover:opacity-100"
                 >
@@ -20,7 +32,7 @@
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
                         <img
-                            src="/assets/img/icons/icon-cart.svg "
+                            src="/assets/img/icons/hero-eye-o.svg "
                             class="h-6 w-6"
                             alt="icon cart"
                         />
@@ -38,7 +50,7 @@
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
                         <img
-                            src="/assets/img/icons/icon-search.svg"
+                            src="/assets/img/icons/hero-calendar-days-o.svg"
                             class="h-6 w-6"
                             alt="icon search"
                         />
@@ -62,7 +74,7 @@
             </h3>
             <span class="block pt-1 font-hk text-xl font-bold text-secondary">$75.0</span>
             @if($object->following_events)
-                <span class="block pt-4 font-hk text-base font-bold text-v-green">
+                <span class="block pt-4 font-hk text-base font-bold @if($object->following_events->count()) text-v-green @endif">
                     {{ $object->following_events->count() .' '. __('courses coming') }}
                 </span>
             @endif

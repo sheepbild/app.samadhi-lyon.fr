@@ -78,10 +78,19 @@
 {{--                                20% off--}}
 {{--                            </p>--}}
                         </div>
-                        <div class="flex items-center pt-3">
-                              <span class="font-hk text-secondary">
-                                  {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
-                              </span>
+                        <div class="flex items-center pt-3 font-hk text-secondary">
+                            {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
+                            <div>
+                                <a
+                                    href="/collection-grid"
+                                    class="ml-2 group flex items-center border-b border-primary pt-1 font-hk text-sm text-primary transition-colors hover:border-primary-light sm:pt-0"
+                                >
+                                    {{ __('Show more') }}
+                                    <i
+                                        class="bx bx-chevron-right pl-3 pt-2 text-xl text-primary transition-colors group-hover:text-primary-light"
+                                    ></i>
+                                </a>
+                            </div>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
 {{--                            >--}}
@@ -149,9 +158,9 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-outline mr-4 md:mr-6">1 COURS</button>
-                        <button class="btn btn-outline mr-4 md:mr-6">10 COURS</button>
-                        <button onclick="openCalendar()" class="btn btn-primary">Planning</button>
+                        <button class="btn btn-outline mr-4 md:mr-6">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-primary mr-4 md:mr-6">{{ __('CALENDAR') }}</button>
+                        <button class="btn btn-outline">{{ __('REVIEWS') }}</button> {{-- TODO Cristian : put links with #ancre to the right tab -> target tab with ID --}}
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">

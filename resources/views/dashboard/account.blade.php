@@ -60,15 +60,15 @@
                             <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
                                 <div class="">
                                     <label
-                                        for="phone"
+                                        for="tel"
                                         class="mb-2 block font-hk text-secondary"
                                     >{{ __('Phone') }}</label
                                     >
                                     <input
                                         type="tel"
                                         class="form-input"
-                                        value="{{ auth()->user()->phone }}"
-                                        id="phone"
+                                        value="{{ auth()->user()->tel }}"
+                                        id="tel"
                                     />
                                 </div>
                                 <div class="">
@@ -116,16 +116,16 @@
                                     </label>
                                     <div class="space-y-3">
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-everything" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">Homme</label>
+                                            <input id="push-everything" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Homme' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Man') }}</label>
                                         </div>
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-email" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">Femme</label>
+                                            <input id="push-email" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Femme' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Woman') }}</label>
                                         </div>
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-nothing" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-nothing" class="block text-sm font-medium leading-6 text-gray-900">Non spécifié</label>
+                                            <input id="push-nothing" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Non spécifié' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-nothing" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Not Specified') }}</label>
                                         </div>
                                     </div>
                                 </div>
@@ -143,13 +143,13 @@
                                             <input type="text" class="form-input" id="street" />
                                         </div>
                                         <div class="w-full">
-                                            <label for="street2" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Street 2') }}</label
+                                            <label for="zip_code" class="mb-2 block font-hk text-secondary"
+                                            >{{ __('Zip Code') }}</label
                                             >
-                                            <input type="email" class="form-input" id="street2" />
+                                            <input type="text" class="form-input" id="zip_code" />
                                         </div>
                                     </div>
-                                    <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                         <div class="">
                                             <label for="city" class="mb-2 block font-hk text-secondary"
                                             >{{ __('City') }}</label
@@ -157,86 +157,34 @@
                                             <input type="text" class="form-input" id="city" />
                                         </div>
                                         <div class="">
-                                            <label for="state" class="mb-2 block font-hk text-secondary"
-                                            >State</label
+                                            <label for="country" class="mb-2 block font-hk text-secondary"
                                             >
-                                            <input type="email" class="form-input" id="state" />
-                                        </div>
-                                        <div class="">
-                                            <label for="zip" class="mb-2 block font-hk text-secondary"
-                                            >Country</label
-                                            >
+                                                {{ __('Country') }}
+                                            </label>
                                             <select class="form-select" id="country">
-                                                <option></option>
-                                                <option value="us">United States</option>
+                                                <option value="FR" selected>{{ __('France') }}</option>
                                             </select>
                                         </div>
-                                    </div>
-                                    <div class="mt-5">
-                                        <label for="country" class="mb-2 block font-hk text-secondary"
-                                        >Country</label
-                                        >
-                                        <select class="form-select" id="country">
-                                            <option></option>
-                                            <option value="us">United States</option>
-                                        </select>
                                     </div>
                                 </div>
                                 <div class="mt-8">
                                     <h4 class="font-hkbold mb-2 text-xl text-secondary sm:text-left">
-                                        {{ __('Address') }}
+                                        {{ __('Autre') }}
                                     </h4>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                        <div class="w-full">
-                                            <label for="bstreet" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Street 1') }}</label
-                                            >
-                                            <input type="text" class="form-input" id="bstreet" />
-                                        </div>
-                                        <div class="w-full">
-                                            <label
-                                                for="bstreet2"
-                                                class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Street 2') }}</label
-                                            >
-                                            <input type="email" class="form-input" id="bstreet2" />
-                                        </div>
-                                    </div>
                                     <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
                                         <div class="">
-                                            <label for="bcity" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('City') }}</label
+                                            <label for="bgroup" class="mb-2 block font-hk text-secondary"
+                                            >{{ __('Group') }}</label
                                             >
-                                            <input type="text" class="form-input" id="bcity" />
+                                            <input type="group" class="form-input" id="bgroup" />
                                         </div>
-                                        <div class="">
-                                            <label for="bzip" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Zip Code') }}</label
-                                            >
-                                            <input type="email" class="form-input" id="bzip" />
-                                        </div>
-                                        <div class="">
-                                            <label for="blang" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Lang') }}</label
-                                            >
-                                            <input type="email" class="form-input" id="blang" />
-                                        </div>
-                                    </div>
-                                    <div class="mt-5">
-                                        <label for="bcountry" class="mb-2 block font-hk text-secondary"
-                                        >Country</label
-                                        >
-                                        <select class="form-select" id="bcountry">
-                                            <option></option>
-                                            <option value="us">United States</option>
-                                        </select>
                                     </div>
                                 </div>
                             </div>
 
                             <div>
                                 <button class="btn btn-primary" aria-label="Save button">
-                                    Save
+                                    {{ __('Save') }}
                                 </button>
                             </div>
                         </form>
