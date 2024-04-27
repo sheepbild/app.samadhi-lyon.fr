@@ -87,18 +87,7 @@
                             {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
-                            @if(count($therapie->reviews) == 0)
-                                <span>No reviews, yet</span>
-                            @else
-                            <div class="flex items-center">
-                                @for($i = 0; $i < round($therapie->reviews->avg('rating')); $i++)
-                                    <i class="bx bxs-star text-primary"></i>
-                                @endfor
-                            </div>
-                            <span class="ml-2 font-hk text-sm text-secondary">
-                                ({{count($therapie->reviews)}})
-                            </span>
-                            @endif
+                            <x-frontend.disciplines.discipline-rating :discipline="$yoga_class"/>
                         </div>
                     </div>
                     <div class="flex pb-5">

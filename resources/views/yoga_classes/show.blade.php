@@ -82,7 +82,7 @@
                             {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
                             <div>
                                 <a
-                                    href="/collection-grid"
+                                    href="/yoga_classes"
                                     class="ml-2 group flex items-center border-b border-primary pt-1 font-hk text-sm text-primary transition-colors hover:border-primary-light sm:pt-0"
                                 >
                                     {{ __('Show more') }}
@@ -96,18 +96,7 @@
 {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
-                            @if(count($yoga_class->reviews) == 0)
-                                <span>{{ __('No reviews, yet') }}</span>
-                            @else
-                                <div class="flex items-center">
-                                    @for($i = 0; $i < round($yoga_class->reviews->avg('rating')); $i++)
-                                        <i class="bx bxs-star text-primary"></i>
-                                    @endfor
-                                </div>
-                                <span class="ml-2 font-hk text-sm text-secondary">
-                                ({{count($yoga_class->reviews)}})
-                                </span>
-                            @endif
+                            <x-frontend.disciplines.discipline-rating :discipline="$yoga_class"/>
                         </div>
                     </div>
                     <div class="flex pb-5">
