@@ -88,7 +88,7 @@
                     <div class="flex-1">
                         <div
                             class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
-                            style="background-image: url({{ asset('assets/img/banner-11-min.jpg') }})"
+                            style="background-image: url({{ optional(\App\Models\Banner::where('model', 'yoga')->first())->image_full }})"
                         ></div>
                     </div>
                 </div>
@@ -160,7 +160,7 @@
                     <div class="flex-1">
                         <div
                             class="absolute inset-0 z-0 bg-contain bg-right-bottom bg-no-repeat"
-                            style="background-image: url(https://source.unsplash.com/1000x640/?-menu)"
+                            style="background-image: url({{ optional(\App\Models\Banner::where('model', 'therapie')->first())->image_full }})"
                         ></div>
                     </div>
                 </div>

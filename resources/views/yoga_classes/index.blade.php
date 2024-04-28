@@ -7,11 +7,11 @@
         <div class="container pb-12 sm:pb-16">
             <div class="relative flex">
                 <div
-                    class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://source.unsplash.com/1000x640/?ge-04)"
+                    class="h-56 w-full bg-cover bg-center bg-no-repeat lg:h-68"
+                    style="background-image:url({{ optional(\App\Models\Banner::where('model', 'yoga')->first())->image }}); background-size:cover; background-position:87% 87%"
                 ></div>
                 <div
-                    class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
+                    class="absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
                 >
                     <div class="py-20 px-6 sm:px-12 lg:px-20">
                         <h1

@@ -70,13 +70,7 @@
                 <h3 class="font-hk text-base text-secondary" style="margin-right:auto;">
                     {{ $discipline->title }}
                 </h3>
-                <div class="flex items-center">
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                </div>
+                    <x-frontend.disciplines.discipline-rating :discipline="$discipline"/>
             </div>
             <div>
                 <div class="flex w-full">

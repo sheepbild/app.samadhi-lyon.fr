@@ -4,20 +4,20 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-        <div class="container">
+        <div class="container pb-12 sm:pb-16">
             <div class="relative flex">
                 <div
-                    class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://source.unsplash.com/1000x640/?ge-04)"
+                    class="h-56 w-full bg-cover bg-center bg-no-repeat lg:h-68"
+                    style="background-image:url({{ optional(\App\Models\Banner::where('model', 'training')->first())->image }}); background-size:cover; background-position:30% 30%"
                 ></div>
                 <div
-                    class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
+                    class="absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
                 >
                     <div class="py-20 px-6 sm:px-12 lg:px-20">
                         <h1
                             class="font-butler text-2xl text-white sm:text-3xl md:text-4.5xl lg:text-5xl"
                         >
-                            {{ __('All Workshops') }}
+                            {{ __('All Trainings') }}
                         </h1>
                         <div class="flex pt-2">
                             <a
@@ -70,31 +70,6 @@
                     <x-frontend.disciplines.collection-list.element
                         :object="$object"></x-frontend.disciplines.collection-list.element>
                 @endforeach
-            </div>
-            <div
-                class="mx-auto flex justify-center pt-6 pb-12 sm:pb-16 lg:pt-10 xl:pt-12"
-            >
-                <span
-                    class="cursor-pointer pr-5 font-hk font-semibold text-grey-darkest transition-colors hover:text-black"
-                >Previous</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >1</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >2</span
-                >
-                <span
-                    class="mr-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full font-hk text-sm font-semibold text-black transition-colors hover:bg-primary hover:text-white"
-                >3</span
-                >
-                <span
-                    class="cursor-pointer pl-2 font-hk font-semibold text-grey-darkest transition-colors hover:text-black"
-                >Next</span
-                >
-
             </div>
         </div>
     </div>

@@ -11,4 +11,9 @@ class DashboardController extends Controller
     {
         return view('dashboard.account');
     }
+
+    public function orders()
+    {
+        return view('dashboard.orders');
+    }
 }

@@ -9,7 +9,7 @@
             {{ __('My History') }}
         </a>
 
-        <a href="/account/orders"
+        <a href="{{ route('dashboard.orders') }}"
            class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk">
             {{ __('Orders') }}
         </a>

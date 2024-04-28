@@ -36,6 +36,7 @@ Route::get('/', function () { return redirect()->route('home'); });
 Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
+    Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
 
     // Cart
     Route::get('/cart', [CartController::class, 'cart'])->name('cart');

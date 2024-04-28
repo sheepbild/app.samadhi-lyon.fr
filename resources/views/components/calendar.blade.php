@@ -51,7 +51,7 @@
                             <div style="overflow: hidden; font-size: 12px; position: relative; cursor: pointer;
                             font-family: 'Inter', sans-serif;">
                             <div> <strong>${info.event.title}</strong> </div>
-                            <div>Date: ${info.event.start.toLocaleDateString(
+                            <div>${info.event.start.toLocaleDateString(
                                         "{{ session('calendar-locale') }}",
                                         {
                                             month: "long",

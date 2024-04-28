@@ -47,7 +47,7 @@
                 >
                 <div class="flex items-center justify-center pt-5">
 
-                    <a href="https://www.facebook.com/yogaenmoi" class="group">
+                    <a href="https://www.facebook.com/yogaenmoi" target="_blank" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >
@@ -67,7 +67,7 @@
                         </div>
                     </a>--}}
 
-                    <a href="https://www.instagram.com/samadhi_yoga_lyon_/" class="group">
+                    <a href="https://www.instagram.com/samadhi_yoga_lyon_/" target="_blank" class="group">
                         <div
                             class="mr-5 flex items-center rounded-full bg-white px-2 py-2 transition-colors group-hover:bg-primary"
                         >

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\PaymentMode;
 use App\Models\User;
 use App\Models\Cart;
+use Illuminate\Auth\Events\PasswordReset;
 
 class CartController extends Controller
 {
@@ -24,7 +26,9 @@ class CartController extends Controller
 
     public  function booklet()
     {
-        return view('dashboard.cart.chose-booklet');
+        return view('dashboard.cart.chose-booklet', [
+            'payment_mode' => PaymentMode::all(),
+        ]);
     }
 
     public  function payment()
@@ -52,6 +56,11 @@ class CartController extends Controller
             return back()->with('error', $e);
         }
         return redirect()->route('cart')->with('message', 'Item has been removed from cart!');
+    }
+
+    public function selectPaymentMode(PaymentMode $paymode){
+        dd(request('option'));
+        if (request('option') == 'use') {}
     }
 
     public function cancel(Cart $cart){

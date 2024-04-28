@@ -39,13 +39,13 @@
                     </a>
                     <a
                         @if(str_contains(url()->current(), 'yoga'))
-                            href="{{ route('yoga_classes.show', $object->id) }}"
+                            href="{{ route('calendar', $object->id) }}"
                         @elseif(str_contains(url()->current(), 'therapie'))
-                            href="{{ route('therapies.show', $object->id) }}"
+{{--                            href="{{ route('calendar', $object->id) }}"--}}
                         @elseif(str_contains(url()->current(), 'training'))
-                            href="{{ route('trainings.show', $object->id) }}"
+                            href="{{ route('calendar', $object->id) }}"
                         @elseif(str_contains(url()->current(), 'workshop'))
-                            href="{{ route('workshops.show', $object->id) }}"
+                            href="{{ route('calendar', $object->id) }}"
                         @endif
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
@@ -72,7 +72,7 @@
             <h3 class="font-hk text-xl text-grey-darkest xl:text-2xl">
                 {{ $object->title }}
             </h3>
-            <span class="block pt-1 font-hk text-xl font-bold text-secondary">$75.0</span>
+            <span class="block pt-1 font-hk text-xl font-bold text-secondary">{{ $object->grand_total_price }}€ <span class="text-sm">TTC</span></span>
             @if($object->following_events)
                 <span class="block pt-4 font-hk text-base font-bold @if($object->following_events->count()) text-v-green @endif">
                     {{ $object->following_events->count() .' '. __('courses coming') }}
@@ -82,16 +82,7 @@
                 {!! $object->short_description !!}
             </p>
             <div class="flex items-center pt-3 xl:pt-5">
-                <div class="flex items-center">
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                    <i class="bx bxs-star text-primary"></i>
-                </div>
-                <p class="ml-2 font-hk text-sm text-secondary">
-                    45
-                </p>
+                <x-frontend.disciplines.discipline-rating :discipline="$object"/>
             </div>
         </div>
     </div>

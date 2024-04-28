@@ -52,7 +52,7 @@ class Yoga extends Model
     }
 
     public function getIsTrendAttribute() {
-        return $this->reservations->count() >= 3;
+        return $this->following_events->count() >= 3;
     }
 
     public function getAvisActiveAttribute() {
