@@ -79,10 +79,10 @@
 {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
-                            {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
+                            {!! \Illuminate\Support\Str::limit($yoga_class->description) !!}
                             <div>
                                 <a
-                                    href="/collection-grid"
+                                    href="/collection-grid" {{-- Redirect to "description" tab with an ancre --}}
                                     class="ml-2 group flex items-center border-b border-primary pt-1 font-hk text-sm text-primary transition-colors hover:border-primary-light sm:pt-0"
                                 >
                                     {{ __('Show more') }}
@@ -186,7 +186,6 @@
                 <x-frontend.disciplines.discipline-carousel :disciplines="$yoga_classes"/>
             </div>
         </div>
-        <x-login-module></x-login-module>
     </div>
 
 <!-- Splide's CDN  -->

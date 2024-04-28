@@ -32,13 +32,26 @@
                         class="form-input border-white bg-transparent text-sm uppercase text-white placeholder-grey-dark"
                     />
                 </div>
-                <button
-                    type="button"
-                    class="btn btn-primary mt-4 w-full sm:mt-3 sm:mt-0 sm:w-auto"
-                    aria-label="Subscribe button"
-                >
-                    {{ __('CONNECTION') }}
-                </button>
+                <div class="flex">
+                    <button
+                        type="button"
+                        class="btn btn-primary mt-4 w-full sm:mt-3 sm:mt-0 sm:w-auto"
+                        aria-label="Subscribe button"
+                    >
+                        {{ __('CONNECTION') }}
+                    </button>
+                    <div>
+                        <a
+                            href="/collection-grid" {{-- Redirect to "description" tab with an ancre --}}
+                        class="ml-2 group flex items-center border-b border-primary pt-1 font-hk text-sm text-primary transition-colors hover:border-primary-light sm:pt-0"
+                        >
+                            {{ __('Show more') }}
+                            <i
+                                class="bx bx-chevron-right pl-3 pt-2 text-xl text-primary transition-colors group-hover:text-primary-light"
+                            ></i>
+                        </a>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
