@@ -44,36 +44,38 @@
                         <h1 class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl">
                             {{ __('Chose a booklet') }}
                         </h1>
-                        <form method="POST" action="">
+                        <form method="POST" action="/cart/payment-method">
                             @csrf
                             <div class="mt-5 rounded border border-grey-darker px-4 sm:px-5 md:mt-6">
                                 <div class="form-group">
                                     <div class="flex justify-between border-b border-grey-dark py-2">
                                         <div class="flex items-center">
-                                                <input
-                                                    type="radio"
-                                                    class="form-radio"
-                                                    name="option"
-                                                    id="buy_booklets"
-                                                />
-                                                <p class="ml-3 font-hk text-secondary">
-                                                    {{ __('Purchase new booklets') }}
-                                                </p>
-                                            </div>
-                                    </div>
-                                    @if(auth()->user()->booklets()->first())
-                                        <div class="flex justify-between py-2">
-                                            <div class="flex items-center">
                                             <input
                                                 type="radio"
                                                 class="form-radio"
                                                 name="option"
-                                                id="consume_booklets"
+                                                id="buy_booklets"
+                                                value="pay"
                                             />
                                             <p class="ml-3 font-hk text-secondary">
-                                                {{ __('Consume one of your booklets') }}
+                                                {{ __('Purchase new booklets') }}
                                             </p>
                                         </div>
+                                    </div>
+                                    @if(auth()->user()->booklets()->first())
+                                        <div class="flex justify-between py-2">
+                                            <div class="flex items-center">
+                                                <input
+                                                    type="radio"
+                                                    class="form-radio"
+                                                    name="option"
+                                                    id="consume_booklets"
+                                                    value="use"
+                                                />
+                                                <p class="ml-3 font-hk text-secondary">
+                                                    {{ __('Consume one of your booklets') }}
+                                                </p>
+                                            </div>
                                         </div>
                                     @endif
                                 </div>
