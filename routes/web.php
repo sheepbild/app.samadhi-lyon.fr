@@ -47,7 +47,7 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/chose-booklet', [CartController::class, 'booklet'])
         ->name('cart.info');
 
-    Route::get('/cart/payment-method', [CartController::class, 'payment'])
+    Route::post('/cart/payment-method', [CartController::class, 'payment'])
         ->name('cart.info');
 
     Route::post('/cart/{cart:id}/cancel', [CartController::class, 'cancel'])

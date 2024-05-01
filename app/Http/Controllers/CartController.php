@@ -26,14 +26,25 @@ class CartController extends Controller
 
     public  function booklet()
     {
-        return view('dashboard.cart.chose-booklet', [
-            'payment_mode' => PaymentMode::all(),
-        ]);
+        return view('dashboard.cart.chose-booklet');
     }
 
     public  function payment()
     {
-        return view('dashboard.cart.payment-method');
+//        dd(auth()->user()->booklets);
+        if (request('option') == 'use'){
+            return view('dashboard.cart.payment-method', [
+                'booklets' => auth()->user()->booklets,
+                'paymentMode' => null
+            ]);
+        } else if (request('option') == 'pay'){
+            return view('dashboard.cart.payment-method', [
+                'booklets' => null,
+                'paymentMode' => PaymentMode::all()
+            ]);
+        } else {
+            return back()->with('error', 'You didnt select a payment method');
+        }
     }
     public function store(int $id){
         $cart = Cart::where('event_id', $id)->first();
@@ -56,11 +67,6 @@ class CartController extends Controller
             return back()->with('error', $e);
         }
         return redirect()->route('cart')->with('message', 'Item has been removed from cart!');
-    }
-
-    public function selectPaymentMode(PaymentMode $paymode){
-        dd(request('option'));
-        if (request('option') == 'use') {}
     }
 
     public function cancel(Cart $cart){

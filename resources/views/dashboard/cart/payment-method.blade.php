@@ -55,43 +55,67 @@
                             {{ __('All transactions are secure and encrypted') }}
                         </p>
                         <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
-                            <p class="font-hkbold text-sm text-secondary">Credit card info</p>
-                            <div class="pt-4">
-                                <div class="grid grid-cols-2 gap-5">
-                                    <div class="w-full">
-                                        <input
-                                            type="number"
-                                            placeholder="Card Number"
-                                            class="form-input"
-                                            id="card"
-                                        />
+                            @if(!$booklets)
+                                <form action="">
+                                    <p class="font-hkbold text-sm text-secondary">{{ __('Credit card info') }}</p>
+                                    <div class="pt-4">
+                                        <div class="grid grid-cols-2 gap-5">
+                                            <div class="w-full">
+                                                <input
+                                                    type="number"
+                                                    placeholder="Card Number"
+                                                    class="form-input"
+                                                    id="card"
+                                                />
+                                            </div>
+                                            <div class="w-full">
+                                                <input
+                                                    type="text"
+                                                    placeholder="Name on Card"
+                                                    class="form-input"
+                                                    id="name"
+                                                />
+                                            </div>
+                                            <div class="w-full">
+                                                <input
+                                                    type="number"
+                                                    placeholder="Expiration date (MM/YY)"
+                                                    class="form-input"
+                                                    id="expiration_date"
+                                                />
+                                            </div>
+                                            <div class="w-full">
+                                                <input
+                                                    type="number"
+                                                    placeholder="Security code"
+                                                    class="form-input"
+                                                    id="code"
+                                                />
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="w-full">
-                                        <input
-                                            type="text"
-                                            placeholder="Name on Card"
-                                            class="form-input"
-                                            id="name"
-                                        />
+                                </form>
+                                @else
+                                <form action="">
+                                    <p class="font-hkbold text-sm text-secondary">{{ __('Booklets') }}</p>
+                                    <div class="pt-4">
+                                        @foreach($booklets as $booklet)
+                                            <div class="flex items-center ">
+                                                 <input
+                                                     type="radio"
+                                                     class="form-radio"
+                                                     id="{{$booklet->id}}"
+                                                     name="booklet"
+                                                 />
+                                                 <p class="ml-3 font-hk text-secondary">
+{{--                                                     TO DO: GET SESSIONS LEFT FROM RELATIONSHIP TABLE--}}
+                                                     {{ $booklet->title}} ({{__('Sessions left')}}: {{ $booklet->sessions_left }})
+                                                 </p>
+                                            </div>
+                                        @endforeach
                                     </div>
-                                    <div class="w-full">
-                                        <input
-                                            type="number"
-                                            placeholder="Expiration date (MM/YY)"
-                                            class="form-input"
-                                            id="expiration_date"
-                                        />
-                                    </div>
-                                    <div class="w-full">
-                                        <input
-                                            type="number"
-                                            placeholder="Security code"
-                                            class="form-input"
-                                            id="code"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
+                                </form>
+                            @endif
                         </div>
                     </div>
                     <div
