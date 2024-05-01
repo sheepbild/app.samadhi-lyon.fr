@@ -1,14 +1,12 @@
 @props(['discipline'])
-<div class="pb-16 sm:pb-20 md:pb-24" x-data="{ activeTab: 'schedule' }">
+<div class="pb-16 sm:pb-20 md:pb-24">
     <div class="tabs flex flex-col sm:flex-row" role="tablist">
-
         <span
             @click="activeTab = 'schedule'"
             class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
             :class="{ 'active': activeTab === 'schedule' }">
             {{ __('Schedule') }}
         </span>
-
         <span
             @click="activeTab = 'description'"
             class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
@@ -50,12 +48,6 @@
                 <div class="font-hk text-base text-secondary">
                     @if($discipline->description)
                         {!! $discipline->description !!}
-                    @else
-                        Notre mission est d'offrir à nos clients une expérience holistique de bien-être en les guidant vers un équilibre mental,
-                        physique et spirituel. Nous nous engageons à fournir des cours de yoga de haute qualité, adaptés à tous les niveaux,
-                        ainsi que des thérapies naturelles qui favorisent la santé et la guérison. Notre objectif est d'inspirer nos clients à
-                        adopter un mode de vie sain et équilibré, en leur offrant les outils et les ressources nécessaires pour cultiver leur
-                        bien-être intérieur et extérieur
                     @endif
                 </div>
             </div>

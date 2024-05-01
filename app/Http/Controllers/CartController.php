@@ -57,7 +57,7 @@ class CartController extends Controller
         } else{
             return redirect()->route('cart')->with('error', 'This item has already been added');
         }
-        return redirect()->route('cart')->with('message', 'Item has been added to cart successfully!');
+        return redirect()->route('cart')->with('message', __('Item has been added to cart successfully!'));
     }
 
     public function destroy(Cart $cart){
@@ -66,7 +66,7 @@ class CartController extends Controller
         } catch(\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', 'Item has been removed from cart!');
+        return redirect()->route('cart')->with('message', __('Item has been removed from cart!'));
     }
 
     public function cancel(Cart $cart){

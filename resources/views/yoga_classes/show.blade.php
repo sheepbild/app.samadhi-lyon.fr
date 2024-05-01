@@ -4,7 +4,7 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-        <div class="container">
+        <div class="container" x-data="{ activeTab: 'schedule' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
@@ -79,7 +79,9 @@
 {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
-                            {!! \Illuminate\Support\Str::limit($yoga_class->description) !!}
+                            <div class="w-4/5">
+                                {!! \Illuminate\Support\Str::limit($yoga_class->description) !!}
+                            </div>
                             <div>
                                 <a
                                     href="/yoga_classes"
@@ -147,9 +149,9 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-outline mr-4 md:mr-6">{{ __('TEACHER') }}</button>
-                        <button class="btn btn-primary mr-4 md:mr-6">{{ __('CALENDAR') }}</button>
-                        <button class="btn btn-outline">{{ __('REVIEWS') }}</button> {{-- TODO Cristian : put links with #ancre to the right tab -> target tab with ID --}}
+                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
+                        <button class="btn btn-outline" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button> {{-- TODO Cristian : put links with #ancre to the right tab -> target tab with ID --}}
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">
@@ -183,13 +185,14 @@
         crossorigin="anonymous">
     </script>
     <script>
-    function openCalendar() {
-        var calendar = document.getElementById("calendar");
-        if (calendar.style.display === "none") {
-            calendar.style.display = "block";
+    function openSchedule() {
+        var schedule = document.getElementById("schedule");
+        schedule.class === "active"
+        /*if (schedule.style.display === "none") {
+            schedule.style.display = "block";
         } else {
-            calendar.style.display = "none";
-        }
+            schedule.style.display = "none";
+        }*/
     }
     </script>
 @endsection
