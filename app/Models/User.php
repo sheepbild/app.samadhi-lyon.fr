@@ -64,4 +64,8 @@ class User extends Authenticatable
             'booklet_id'
         )->where('sessions_left','>' ,0);
     }
+
+    public function user_booklets() {
+        return $this->hasMany(UserBooklet::class, 'user_id');
+    }
 }

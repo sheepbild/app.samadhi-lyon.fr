@@ -40,8 +40,7 @@
                                 </div>
                             </div>
                         </div>
-
-                        @foreach(auth()->user()->booklets as $booklet)
+                        @foreach(auth()->user()->user_booklets as $user_booklet)
                             <div
                                 class="mb-3 flex flex-col items-center justify-between rounded bg-white px-4 py-5 shadow sm:flex-row sm:py-4"
                             >
@@ -50,7 +49,7 @@
                                 >
                 <span
                     class="font-hkbold block pb-2 text-center text-sm uppercase text-secondary sm:hidden"
-                >Product Name</span
+                >{{ $user_booklet->booklet->title }}</span
                 >
                                     <div class="relative mx-auto w-20 sm:mx-0 sm:mr-3 sm:pr-0">
                                         <div class="aspect-w-1 aspect-h-1 w-full">
@@ -62,7 +61,7 @@
                                         </div>
                                     </div>
                                     <span class="mt-2 font-hk text-base text-secondary"
-                                    >Classic Beige</span
+                                    >{{ $user_booklet->payment_mode->title }}</span
                                     >
                                 </div>
                                 <div
