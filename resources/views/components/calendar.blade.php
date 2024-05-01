@@ -44,8 +44,12 @@
                 },
                 events: @json($events),
                 eventContent: function(info){
-                    // console.log(info);
-                    console.log(info.event.extendedProps);
+                    let booked_str = '';
+                    if(checkEvent(info.event._def.publicId) === false) {
+                        booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg><span style="vertical-align: middle; display: inline-block;">{{ __('Already booked') }}</span>`;
+                    }
                     return {
                         html: `
                             <div style="overflow: hidden; font-size: 12px; position: relative; cursor: pointer;
@@ -67,6 +71,7 @@
                                 }
                             )}
                             </div>
+                            <div style="color:forestgreen; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
                             <div>{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants} </div>
                             </div>
                         `
@@ -89,7 +94,12 @@
                              denyButtonText: "{{ __('Yes, add to cart') }}"
                          }).then((result) => {
                              if (result.isConfirmed) { //Book and pay
-                                 console.log("Booking and paying")
+                                 // Accessing the properties of the `info` variable
+                                 console.log(info.event._def);
+                                 // If you want to access the model : info.event.extendedProps;
+                                 const modelId = info.event._def.publicId;
+                                 // Redirecting to the cart page with modelId
+                                 window.open('/cart?modele=' + modelId +'&go_to_cart=1', "_blank")
                              }
                              if (result.isDenied){ //Add to cart
                                  // Accessing the properties of the `info` variable
@@ -97,7 +107,7 @@
                                  // If you want to access the model : info.event.extendedProps;
                                  const modelId = info.event._def.publicId;
                                  // Redirecting to the cart page with modelId
-                                 window.open('/cart?modele=' + modelId, "_blank")
+                                 window.open('/cart?modele=' + modelId)
                              }
                          });
                      }

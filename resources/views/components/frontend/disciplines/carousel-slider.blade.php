@@ -25,11 +25,13 @@
             <div class="absolute inset-0 flex items-center justify-center bg-secondary bg-opacity-85 opacity-0 transition-opacity group-hover:opacity-100" >
                 {{-- detail of the specific --}}
                 <a
-                    @if(! $discipline->categorie_id)
-                        href="{{ route('yoga_classes.show', ['yoga_class' => $discipline]) }}"
-                    @else
-                        href="{{ route('therapies.show', ['therapie' => $discipline]) }}"
+                    href="
+                    @if(get_class($discipline) == 'App\Models\Yoga')
+                        {{ route('yoga_classes.show', ['yoga_class' => $discipline]) }}
+                    @elseif(get_class($discipline) == 'App\Models\Therapie')
+                        {{ route('therapies.show', ['therapie' => $discipline]) }}
                     @endif
+                    "
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img
@@ -40,11 +42,13 @@
                 </a>
                 {{-- book a class --}}
                 <a
-                    @if(! $discipline->categorie_id)
-                        href="calendar/{{ $discipline->id }}"
-                    @else
-                        href="#"
+                    href="
+                    @if(get_class($discipline) == 'App\Models\Yoga')
+                        {{ route('yoga_classes.show', ['yoga_class' => $discipline, 'selected_tab' => 'schedule']) }}
+                    @elseif(get_class($discipline) == 'App\Models\Therapie')
+                        {{ route('therapies.show', ['therapie' => $discipline, 'selected_tab' => 'schedule']) }}
                     @endif
+                    "
                     class="mr-3 flex items-center rounded-full bg-white p-3 transition-all hover:bg-primary-light"
                 >
                     <img

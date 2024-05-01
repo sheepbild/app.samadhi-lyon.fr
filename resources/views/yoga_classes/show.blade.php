@@ -4,7 +4,7 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-        <div class="container" x-data="{ activeTab: 'schedule' }">
+        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: 'schedule' }}' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
@@ -80,18 +80,7 @@
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
                             <div class="w-4/5">
-                                {!! \Illuminate\Support\Str::limit($yoga_class->description) !!}
-                            </div>
-                            <div>
-                                <a
-                                    href="/yoga_classes"
-                                    class="ml-2 group flex items-center border-b border-primary pt-1 font-hk text-sm text-primary transition-colors hover:border-primary-light sm:pt-0"
-                                >
-                                    {{ __('Show more') }} {{-- TODO : Cristian, make link to description tab and add the same thing into all the pages (therapy, workshop, training) --}}
-                                    <i
-                                        class="bx bx-chevron-right pl-3 pt-2 text-xl text-primary transition-colors group-hover:text-primary-light"
-                                    ></i>
-                                </a>
+                                {!! $yoga_class->description !!}
                             </div>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
@@ -185,14 +174,10 @@
         crossorigin="anonymous">
     </script>
     <script>
-    function openSchedule() {
-        var schedule = document.getElementById("schedule");
-        schedule.class === "active"
-        /*if (schedule.style.display === "none") {
-            schedule.style.display = "block";
-        } else {
-            schedule.style.display = "none";
-        }*/
-    }
+    @if(request()->get('selected_tab'))
+        $('html, body').animate({
+            scrollTop: $("#tabs-more").offset().top
+        }, 1000);
+    @endif
     </script>
 @endsection

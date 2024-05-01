@@ -16,7 +16,11 @@ class CartController extends Controller
             $id = request('modele');
             $this->store($id);
         }
-        return view('dashboard.cart.cart');
+        if(request('go_to_cart')) {
+            return view('dashboard.cart.cart');
+        } else {
+            return redirect()->back()->with('success', __('Item successfully added to your cart!'));
+        }
     }
 
     public  function customer()
@@ -46,6 +50,7 @@ class CartController extends Controller
             return back()->with('error', 'You didnt select a payment method');
         }
     }
+
     public function store(int $id){
         $cart = Cart::where('event_id', $id)->first();
         if (!$cart){
@@ -57,7 +62,7 @@ class CartController extends Controller
         } else{
             return redirect()->route('cart')->with('error', 'This item has already been added');
         }
-        return redirect()->route('cart')->with('message', __('Item has been added to cart successfully!'));
+        return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }
 
     public function destroy(Cart $cart){
@@ -66,7 +71,7 @@ class CartController extends Controller
         } catch(\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', __('Item has been removed from cart!'));
+        return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }
 
     public function cancel(Cart $cart){
