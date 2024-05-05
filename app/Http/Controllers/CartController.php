@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentMode;
-use App\Models\User;
 use App\Models\Cart;
-use Illuminate\Auth\Events\PasswordReset;
+use App\Models\UserBooklet;
+use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
@@ -33,21 +33,28 @@ class CartController extends Controller
         return view('dashboard.cart.chose-booklet');
     }
 
-    public  function payment()
-    {
-//        dd(auth()->user()->booklets);
-        if (request('option') == 'use'){
+    public function showPayment(){
+        if (request()->session()->get('option') == 'use'){
             return view('dashboard.cart.payment-method', [
-                'booklets' => auth()->user()->booklets,
-                'paymentMode' => null
-            ]);
-        } else if (request('option') == 'pay'){
-            return view('dashboard.cart.payment-method', [
-                'booklets' => null,
-                'paymentMode' => PaymentMode::all()
+                'booklets' => $this->getBooklets(),
+                'paymentMode' => null,
             ]);
         } else {
-            return back()->with('error', 'You didnt select a payment method');
+            return view('dashboard.cart.payment-method', [
+                'booklets' => null,
+                'paymentMode' => PaymentMode::all(),
+            ]);
+        }
+    }
+
+    public function payment()
+    {
+        if (request('option') == 'use'){
+            return redirect()->route('cart.payment.method')->with(['option' => 'use']);
+        } else if (request('option') == 'pay'){
+            return redirect()->route('cart.payment.method')->with(['option' => 'pay']);
+        } else {
+            return back()->with('error', __('You didnt select a payment method'));
         }
     }
 
@@ -84,5 +91,6 @@ class CartController extends Controller
         }
         return redirect()->route('cart')->with('message', 'Your order has been canceled!');
     }
+
 
 }

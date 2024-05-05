@@ -52,3 +52,10 @@
         </div>
     </div>
 </div>
+<script>
+    @if(request()->get('selected_tab'))
+    $('html, body').animate({
+        scrollTop: $("#tabs-more").offset().top
+    }, 1000);
+    @endif
+</script>

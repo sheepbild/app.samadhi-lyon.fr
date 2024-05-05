@@ -100,17 +100,19 @@
                                     <p class="font-hkbold text-sm text-secondary">{{ __('Booklets') }}</p>
                                     <div class="pt-4">
                                         @foreach($booklets as $booklet)
-                                            <div class="flex items-center ">
-                                                 <input
-                                                     type="radio"
-                                                     class="form-radio"
-                                                     id="{{$booklet->id}}"
-                                                     name="booklet"
-                                                 />
-                                                 <p class="ml-3 font-hk text-secondary">
-{{--                                                     TO DO: GET SESSIONS LEFT FROM RELATIONSHIP TABLE--}}
-                                                     {{ $booklet->title}} ({{__('Sessions left')}}: {{ $booklet->sessions_left }})
-                                                 </p>
+                                            <div class="flex justify-between border-b border-grey-dark py-2">
+                                                <div class="flex items-center ">
+                                                     <input
+                                                         type="radio"
+                                                         class="form-radio"
+                                                         id="{{$booklet->id}}"
+                                                         name="booklet"
+                                                     />
+                                                     <p class="ml-3 font-hk text-secondary">
+    {{--                                                     TO DO: GET SESSIONS LEFT FROM RELATIONSHIP TABLE--}}
+                                                         {{ $booklet->title}} ({{__('Sessions left')}}: )
+                                                     </p>
+                                                </div>
                                             </div>
                                         @endforeach
                                     </div>

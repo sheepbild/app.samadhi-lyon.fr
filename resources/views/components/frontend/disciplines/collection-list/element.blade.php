@@ -37,16 +37,17 @@
                             alt="icon cart"
                         />
                     </a>
-                    <a
+                    <a href="
                         @if(str_contains(url()->current(), 'yoga'))
-                            href="{{ route('calendar', $object->id) }}"
+                            {{ route('calendar', $object->id) }}
                         @elseif(str_contains(url()->current(), 'therapie'))
-{{--                            href="{{ route('calendar', $object->id) }}"--}}
+                            {{ route('calendar', $object->id) }}
                         @elseif(str_contains(url()->current(), 'training'))
-                            href="{{ route('calendar', $object->id) }}"
+                            {{ route('calendar', $object->id) }}
                         @elseif(str_contains(url()->current(), 'workshop'))
-                            href="{{ route('calendar', $object->id) }}"
+                            {{ route('calendar', $object->id) }}
                         @endif
+                        "
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
                         <img
@@ -69,9 +70,23 @@
             </div>
         </div>
         <div class="w-full px-6 py-6 sm:w-3/5 sm:py-0 lg:w-6/11">
-            <h3 class="font-hk text-xl text-grey-darkest xl:text-2xl">
-                {{ $object->title }}
-            </h3>
+            <a
+                href="
+                @if(str_contains(url()->current(), 'yoga'))
+                    {{ route('yoga_classes.show', ['yoga_class' => $object]) }}
+                @elseif(str_contains(url()->current(), 'therapie'))
+                    {{ route('therapies.show', ['therapie' => $object]) }}
+                @elseif(str_contains(url()->current(), 'training'))
+                    {{ route('trainings.show',  ['training' => $object]) }}
+                @elseif(str_contains(url()->current(), 'workshop'))
+                    {{  route('workshops.show',  ['workshop' => $object]) }}
+                @endif
+                "
+            >
+                <h3 class="font-hk text-xl text-grey-darkest xl:text-2xl">
+                    {{ $object->title }}
+                </h3>
+            </a>
             <span class="block pt-1 font-hk text-xl font-bold text-secondary">{{ $object->grand_total_price }}€ <span class="text-sm">TTC</span></span>
             @if($object->following_events)
                 <span class="block pt-4 font-hk text-base font-bold @if($object->following_events->count()) text-v-green @endif">
