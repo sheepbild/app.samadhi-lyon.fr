@@ -109,8 +109,7 @@
                                                          name="booklet"
                                                      />
                                                      <p class="ml-3 font-hk text-secondary">
-    {{--                                                     TO DO: GET SESSIONS LEFT FROM RELATIONSHIP TABLE--}}
-                                                         {{ $booklet->title}} ({{__('Sessions left')}}: )
+                                                         {{ $booklet->title}} ({{__('Sessions left')}}: {{ $booklet->userBooklet->sessions_left }})
                                                      </p>
                                                 </div>
                                             </div>

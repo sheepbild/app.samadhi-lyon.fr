@@ -92,5 +92,19 @@ class CartController extends Controller
         return redirect()->route('cart')->with('message', 'Your order has been canceled!');
     }
 
+    //Getting both the information from Userbooklet table and Booklet table in one collection
+    public function getBooklets(){
+        $booklets = auth()->user()->booklets;
+        $userBooklets =  UserBooklet::where([
+            ['user_id', '=', auth()->user()->id],
+            ['sessions_left', '>', 0]
+        ])->get();
+
+        for ($i = 0; $i < count($booklets); $i++) {
+            $booklets->get($i)->userBooklet = $userBooklets->get($i);
+        }
+
+        return $booklets;
+    }
 
 }
