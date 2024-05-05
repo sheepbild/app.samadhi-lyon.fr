@@ -35,6 +35,7 @@ class CartController extends Controller
 
     public function showPayment(){
         if (request()->session()->get('option') == 'use'){
+            session()->keep(['option']);
             return view('dashboard.cart.payment-method', [
                 'booklets' => $this->getBooklets(),
                 'paymentMode' => null,
