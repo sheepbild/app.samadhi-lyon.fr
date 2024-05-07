@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\PaymentMode;
 use App\Models\Cart;
+use App\Models\User;
 use App\Models\UserBooklet;
 use Illuminate\Http\Request;
 
@@ -37,7 +38,7 @@ class CartController extends Controller
         if (request()->session()->get('option') == 'use'){
             session()->keep(['option']);
             return view('dashboard.cart.payment-method', [
-                'booklets' => $this->getBooklets(),
+                'booklets' => auth()->user()->getBooklets(),
                 'paymentMode' => null,
             ]);
         } else {
@@ -57,6 +58,15 @@ class CartController extends Controller
         } else {
             return back()->with('error', __('You didnt select a payment method'));
         }
+    }
+
+    public function reservation(User $student){
+        try {
+//            $student->reservation()->create();
+        } catch (\Exception $e){
+            return back()->with('error', $e);
+        }
+        return back()->with('message', 'Event !');
     }
 
     public function store(int $id){
@@ -92,20 +102,4 @@ class CartController extends Controller
         }
         return redirect()->route('cart')->with('message', 'Your order has been canceled!');
     }
-
-    //Getting both the information from Userbooklet table and Booklet table in one collection
-    public function getBooklets(){
-        $booklets = auth()->user()->booklets;
-        $userBooklets =  UserBooklet::where([
-            ['user_id', '=', auth()->user()->id],
-            ['sessions_left', '>', 0]
-        ])->get();
-
-        for ($i = 0; $i < count($booklets); $i++) {
-            $booklets->get($i)->userBooklet = $userBooklets->get($i);
-        }
-
-        return $booklets;
-    }
-
 }

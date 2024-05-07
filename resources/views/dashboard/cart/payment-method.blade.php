@@ -54,84 +54,11 @@
                         <p class="pt-2 font-hk text-secondary">
                             {{ __('All transactions are secure and encrypted') }}
                         </p>
-                        <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
-                            @if(!$booklets)
-                                <form action="">
-                                    <p class="font-hkbold text-sm text-secondary">{{ __('Credit card info') }}</p>
-                                    <div class="pt-4">
-                                        <div class="grid grid-cols-2 gap-5">
-                                            <div class="w-full">
-                                                <input
-                                                    type="number"
-                                                    placeholder="Card Number"
-                                                    class="form-input"
-                                                    id="card"
-                                                />
-                                            </div>
-                                            <div class="w-full">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Name on Card"
-                                                    class="form-input"
-                                                    id="name"
-                                                />
-                                            </div>
-                                            <div class="w-full">
-                                                <input
-                                                    type="number"
-                                                    placeholder="Expiration date (MM/YY)"
-                                                    class="form-input"
-                                                    id="expiration_date"
-                                                />
-                                            </div>
-                                            <div class="w-full">
-                                                <input
-                                                    type="number"
-                                                    placeholder="Security code"
-                                                    class="form-input"
-                                                    id="code"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                                @else
-                                <form action="">
-                                    <p class="font-hkbold text-sm text-secondary">{{ __('Booklets') }}</p>
-                                    <div class="pt-4">
-                                        @foreach($booklets as $booklet)
-                                            <div class="flex justify-between border-b border-grey-dark py-2">
-                                                <div class="flex items-center ">
-                                                     <input
-                                                         type="radio"
-                                                         class="form-radio"
-                                                         id="{{$booklet->id}}"
-                                                         name="booklet"
-                                                     />
-                                                     <p class="ml-3 font-hk text-secondary">
-                                                         {{ $booklet->title}} ({{__('Sessions left')}}: {{ $booklet->userBooklet->sessions_left }})
-                                                     </p>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                </form>
-                            @endif
-                        </div>
-                    </div>
-                    <div
-                        class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12"
-                    >
-                        <a
-                            href="/cart"
-                            class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0"
-                        >
-                            <i
-                                class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary"
-                            ></i>
-                            Return to Cart
-                        </a>
-                        <a href="/" class="btn btn-primary">Pay Now</a>
+                        @if(!$paymentMode)
+                            <x-dashboard.reservation-form :booklets="$booklets"/>
+                        @else
+                            <x-dashboard.payment-form :paymentMode="$paymentMode"/>
+                        @endif
                     </div>
                 </div>
                 <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts"/>

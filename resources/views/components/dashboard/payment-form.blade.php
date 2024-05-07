@@ -1,0 +1,51 @@
+@props(['paymentMode'])
+<form method="POST" action="">
+    <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
+        <p class="font-hkbold text-sm text-secondary">{{ __('Credit card info') }}</p>
+        <div class="pt-4">
+            <div class="grid grid-cols-2 gap-5">
+                <div class="w-full">
+                    <input
+                        type="number"
+                        placeholder="Card Number"
+                        class="form-input"
+                        id="card"
+                    />
+                </div>
+                <div class="w-full">
+                    <input
+                        type="text"
+                        placeholder="Name on Card"
+                        class="form-input"
+                        id="name"
+                    />
+                </div>
+                <div class="w-full">
+                    <input
+                        type="number"
+                        placeholder="Expiration date (MM/YY)"
+                        class="form-input"
+                        id="expiration_date"
+                    />
+                </div>
+                <div class="w-full">
+                    <input
+                        type="number"
+                        placeholder="Security code"
+                        class="form-input"
+                        id="code"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
+        <a href="/cart" class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0">
+            <i
+                class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary">
+            </i>
+            Return to Cart
+        </a>
+        <button type="submit" class="btn btn-primary">{{ __('Select') }}</button>
+    </div>
+</form>
