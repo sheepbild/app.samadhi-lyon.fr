@@ -95,8 +95,6 @@
                         </form>
                     </div>
                     <div class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12">
-                        {{--     TO DO: Make a post method just differentiate if someone is either using their booklets or buying new booklets             --}}
-                        {{--     Placeholder button to navigate             --}}
                         <a href="/cart/payment-method" class="btn btn-primary mb-3 sm:mb-0"
                         >{{ __('Next page') }}</a
                         >

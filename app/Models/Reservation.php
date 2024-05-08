@@ -32,4 +32,22 @@ class Reservation extends Pivot
     {
         return $this->belongsTo(UserBooklet::class, 'user_booklet_id');
     }
+
+    public function yoga(): BelongsTo
+    {
+        return $this->belongsTo(Yoga::class, 'id_discipline')
+            ->where('discipline_type', '=', 'yoga');
+    }
+
+    public function workshop(): BelongsTo
+    {
+        return $this->belongsTo(Workshop::class, 'id_discipline')
+            ->where('discipline_type', '=', 'workshop');
+    }
+
+    public function training(): BelongsTo
+    {
+        return $this->belongsTo(Training::class, 'id_discipline')
+            ->where('discipline_type', '=', 'training');
+    }
 }

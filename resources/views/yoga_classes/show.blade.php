@@ -138,9 +138,9 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
                         <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
-                        <button class="btn btn-outline" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button> {{-- TODO Cristian : put links with #ancre to the right tab -> target tab with ID --}}
+                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">
@@ -172,12 +172,5 @@
     <script
         src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.12/dist/js/splide.min.js"
         crossorigin="anonymous">
-    </script>
-    <script>
-    @if(request()->get('selected_tab'))
-        $('html, body').animate({
-            scrollTop: $("#tabs-more").offset().top
-        }, 1000);
-    @endif
     </script>
 @endsection
