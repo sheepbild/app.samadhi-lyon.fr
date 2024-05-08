@@ -40,14 +40,14 @@
                             <input
                                 type="text"
                                 placeholder="{{ __('First Name') }}"
-                                value="{{ auth()->user()->nom }}"
+                                value="{{ auth()->user()->first_name }}"
                                 class="form-input mb-4 mr-2 sm:mb-5"
                                 id="first_name"
                             />
                             <input
                                 type="text"
                                 placeholder="{{ __('Last Name') }}"
-                                value="{{ auth()->user()->prenom }}"
+                                value="{{ auth()->user()->last_name }}"
                                 class="form-input mb-4 ml-1 sm:mb-5"
                                 id="last_name"
                             />

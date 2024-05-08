@@ -12,7 +12,13 @@ use Livewire\Component;
 class Register extends Component
 {
     /** @var string */
-    public $name = '';
+    public $first_name = '';
+
+    /** @var string */
+    public $last_name = '';
+
+    /** @var string */
+    public $phone = '';
 
     /** @var string */
     public $email = '';
@@ -23,18 +29,29 @@ class Register extends Component
     /** @var string */
     public $passwordConfirmation = '';
 
+    /** @var string */
+    public $is_newsletter = true;
+
     public function register()
     {
         $this->validate([
-            'name' => ['required'],
+            'first_name' => ['required'],
+            'last_name' => ['required'],
+            'phone' => ['required'],
+            'is_newsletter' => ['nullable'],
             'email' => ['required', 'email', 'unique:users'],
             'password' => ['required', 'min:8', 'same:passwordConfirmation'],
         ]);
 
         $user = User::create([
             'email' => $this->email,
-            'name' => $this->name,
+            'tel' => $this->phone,
+            'name' => $this->last_name .' '. $this->first_name,
+            'first_name' => $this->first_name,
+            'last_name' => $this->last_name,
+            'is_newsletter' => $this->is_newsletter,
             'password' => Hash::make($this->password),
+            'source' => 'app.samadhi',
         ]);
 
         event(new Registered($user));

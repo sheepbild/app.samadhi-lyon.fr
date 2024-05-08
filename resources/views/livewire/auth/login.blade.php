@@ -12,7 +12,7 @@
         @if (Route::has('register'))
             <p class="mt-2 text-sm text-center text-gray-600 leading-5 max-w">
                 {{ __('Or') }}
-                <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none focus:underline transition ease-in-out duration-150">
+                <a href="{{ route('register') }}" class="font-medium text-primary hover:text-primary focus:outline-none focus:underline transition ease-in-out duration-150">
                     {{ __('create a new account') }}
                 </a>
             </p>

@@ -41,7 +41,7 @@
                                     <input
                                         type="text"
                                         class="form-input"
-                                        value="{{ auth()->user()->nom }}"
+                                        value="{{ auth()->user()->first_name }}"
                                         id="first_name"
                                     />
                                 </div>
@@ -52,7 +52,7 @@
                                     <input
                                         type="text"
                                         class="form-input"
-                                        value="{{ auth()->user()->prenom }}"
+                                        value="{{ auth()->user()->last_name }}"
                                         id="last_name"
                                     />
                                 </div>

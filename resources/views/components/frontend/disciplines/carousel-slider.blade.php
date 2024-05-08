@@ -79,7 +79,7 @@
             <div>
                 <div class="flex w-full">
                     <div class="font-hk text-sm text-secondary" style="margin-right:auto;">
-                        {{ __('With:') }} {{ $discipline->prof->nom }}
+                        {{ __('With:') }} {{ $discipline->prof->first_name }}
                     </div>
                     @if($discipline->following_events)
                         <div class="font-hk text-sm text-secondary">
