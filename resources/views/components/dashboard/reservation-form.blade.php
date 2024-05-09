@@ -1,17 +1,18 @@
 @props(['booklets'])
-<form method="POST" action="cart/payment-process/{{auth()->user()->id}}/reservation">
+<form method="POST" action="{{auth()->user()->id}}/reservation">
+    @csrf
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <p class="font-hkbold text-lg text-secondary">{{ __('Booklets') }}</p>
         <div class="pt-4">
             @foreach($booklets as $booklet)
-                <div class="flex justify-between border-b border-grey-dark py-2">
+                <div class="flex justify-between border-t border-grey-dark py-2">
                     <div class="flex items-center">
                         <input
                             type="radio"
                             class="form-radio"
-                            id="{{$booklet->id}}"
+                            id="{{$booklet->userBooklet->id}}"
                             name="booklet"
-                            value="{{$booklet->id}}"
+                            value="{{$booklet->userBooklet->id}}"
                         />
                         <p class="ml-3 font-hk text-secondary">
                             {{ $booklet->title}} ({{__('Sessions left')}}: {{ $booklet->userBooklet->sessions_left }}),

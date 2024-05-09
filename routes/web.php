@@ -50,8 +50,10 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/payment-process', [CartController::class, 'showPayment'])
         ->name('cart.payment.method');
 
-//    Route::post('cart/payment-process/{user:id}/reservation', [CartController::class, 'reservation'])
-//        ->name('cart.booklet.reservation');
+//    Route::get('/cart/{user:id}/checkout')->name('cart.checkout');
+
+    Route::post('cart/{user:id}/reservation', [CartController::class, 'reservation'])
+        ->name('cart.booklet.reservation');
 
     Route::post('cart/payment-method', [CartController::class, 'payment'])
         ->name('cart.payment.info');
