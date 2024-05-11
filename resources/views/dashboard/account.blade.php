@@ -13,14 +13,22 @@
                         <h1 class="font-hkbold mb-12 text-2xl text-secondary sm:text-left">
                             {{ __('General')  }}
                         </h1>
-                        <form>
+                        <form action="{{ route('dashboard.account.update') }}" method="POST">
+                            @csrf
+                            @method('PUT')
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                <div class="">
-                                    <img
-                                        src="https://manager.samadhi-lyon.fr/storage/{{auth()->user()->avatar_url}}"
-                                        alt="user image"
-                                        class="h-40 w-40 overflow-hidden rounded-full object-cover"
-                                    />
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                    @if(auth()->user()->avatar_url)
+                                        <img src="https://manager.samadhi-lyon.fr/storage/{{auth()->user()->avatar_url}}" alt="user image" class="h-40 w-40 overflow-hidden rounded-full object-cover">
+                                    @else
+                                        <svg class="h-40 w-40 text-gray-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0021.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 003.065 7.097A9.716 9.716 0 0012 21.75a9.716 9.716 0 006.685-2.653zm-12.54-1.285A7.486 7.486 0 0112 15a7.486 7.486 0 015.855 2.812A8.224 8.224 0 0112 20.25a8.224 8.224 0 01-5.855-2.438zM15.75 9a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" clip-rule="evenodd" />
+                                        </svg>
+                                    @endif
+                                    <div>
+                                        <input type="file" hidden id="change_photo_input" name="photo">
+                                        <button type="button" id="change_photo_btn" class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Change</button>
+                                    </div>
                                 </div>
                                 <div class="">
                                     <label for="description" class="mb-2 block font-hk text-secondary"
@@ -195,4 +203,15 @@
 
         <x-login-module></x-login-module>
     </div>
+
+    @push('scripts')
+        <script>
+            $('#change_photo_input').on('change', function() {
+                $('#change_photo_btn').text('Photo mise à jour');
+            })
+            $('#change_photo_btn').on('click', function() {
+                $('#change_photo_input').click();
+            })
+        </script>
+    @endpush
 @endsection

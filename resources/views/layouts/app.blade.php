@@ -15,9 +15,6 @@
     <x-layouts.session-messages></x-layouts.session-messages>
 
     <script src="/assets/js/main.js"></script>
-    <script>
-        console.log('brrrrr');
-    </script>
     @if(\Illuminate\Support\Facades\Session::has('message'))
         <script>
             toastr.success("{{ \Illuminate\Support\Facades\Session::get('message') }}")

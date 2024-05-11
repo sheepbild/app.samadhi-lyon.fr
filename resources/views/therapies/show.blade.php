@@ -99,7 +99,7 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">Durée:</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $therapie->duree_seance }} hr
+                            {{ $therapie->duration }} hr
                         </p>
                     </div>
                     <div class="flex pb-5">

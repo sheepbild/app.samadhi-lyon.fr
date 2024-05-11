@@ -58,7 +58,7 @@ class Register extends Component
 
         Auth::login($user, true);
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('dashboard.account'))->with('success', __('Account successfully created'));
     }
 
     public function render()

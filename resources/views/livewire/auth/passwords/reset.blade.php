@@ -1,4 +1,4 @@
-@section('title', 'Reset password')
+@section('title', __('Reset password'))
 
 <div>
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
@@ -18,7 +18,7 @@
 
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 leading-5">
-                        {{ __('Email address') }}
+                        {{ __('Email Address') }}
                     </label>
 
                     <div class="mt-1 rounded-md shadow-sm">
