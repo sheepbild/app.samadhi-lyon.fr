@@ -49,7 +49,16 @@ class User extends Authenticatable
     }
 
     public function pendingCarts() {
-        return $this->hasMany(Cart::class, 'user_id');
+        return $this->hasMany(Cart::class, 'user_id')
+            ->where('status', '!=' , 'delivered');
+    }
+
+    public function userBooklets() {
+        return $this->belongsTo(UserBooklet::class, 'user_id');
+    }
+
+    public function reservation(){
+        return $this->hasMany(Reservation::class, 'student_id');
     }
 
     public function booklets() {
@@ -58,10 +67,23 @@ class User extends Authenticatable
             "user_booklets",
             'user_id',
             'booklet_id'
-        )->where('sessions_left','>' ,0);
+        )->where('sessions_left','>' ,0)
+            ->where('user_booklets.validity_numero','>', 0);
     }
 
-    public function userBooklets() {
-        return $this->belongsTo(UserBooklet::class, 'user_id');
+
+    //Getting both the information from Userbooklet table and Booklet table in one collection
+    public function getBooklets(){
+        $booklets = auth()->user()->booklets;
+        $userBooklets =  UserBooklet::where([
+            ['user_id', '=', auth()->user()->id],
+            ['sessions_left', '>', 0]
+        ])->get();
+
+        for ($i = 0; $i < count($booklets); $i++) {
+            $booklets->get($i)->userBooklet = $userBooklets->get($i);
+        }
+
+        return $booklets;
     }
 }

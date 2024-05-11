@@ -60,13 +60,40 @@ class CartController extends Controller
         }
     }
 
-    public function reservation(User $student){
+    public function checkout(Request $request, User $user){
+    }
+
+    public function reservation(User $user){
         try {
-//            $student->reservation()->create();
+            //Making a reservation for each pending Cart
+            $carts = auth()->user()->pendingCarts->where('status', '!=', 'cancel');
+            foreach($carts as $cart){
+                //Create a reservation
+                $user->reservation()->create([
+                    'discipline_id' => $cart->event->discipline_id,
+                    'discipline_type' => $cart->event->discipline_type,
+                    'event_id' => $cart->event_id,
+                    'user_booklet_id' => request('booklet'),
+                    'has_participated' => 0,
+                    'student_id' => $cart->user_id
+                ]);
+                //Change cart state from new -> delivered
+                $bookletCard = UserBooklet::find(request('booklet'));
+                if ($bookletCard){
+                    $bookletCard->update([
+                        'sessions_left' => $bookletCard->sessions_left - 1,
+                        'sessions_used' => $bookletCard->sessions_used + 1
+                    ]);
+                }
+                //Remove one the sessions_left
+                $cart->update([
+                    'status' => 'delivered'
+                ]);
+            }
         } catch (\Exception $e){
-            return back()->with('error', $e);
+            return back()->with('error', __('Could\'nt make the reservation'));
         }
-        return back()->with('message', 'Event !');
+        return back()->with('message', __('The event has been successfully booked'));
     }
 
     public function store(int $id){
@@ -100,6 +127,6 @@ class CartController extends Controller
         } catch(\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', 'Your order has been canceled!');
+        return redirect()->route('cart')->with('message', __('Your order has been canceled!'));
     }
 }

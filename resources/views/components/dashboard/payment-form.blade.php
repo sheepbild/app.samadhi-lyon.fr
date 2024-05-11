@@ -1,5 +1,37 @@
 @props(['paymentMode'])
 <form method="POST" action="">
+    @csrf
+    <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
+        <h1 class="text-primary py-2 text-lg">{{ __('Select a Booklet collection') }}</h1>
+        @foreach(\App\Models\Booklet::all() as $booklet)
+            <div class="flex justify-between border-t border-grey-dark py-2">
+                <div class="flex items-center">
+                    <input
+                        type="radio"
+                        class="form-radio"
+                        id="{{$booklet->id}}"
+                        name="booklet"
+                        value="{{$booklet->id}}"
+                    />
+                    <p class="ml-3 font-hk text-secondary">
+                        {{ $booklet->title}} ({{__('Available Sessions')}}: {{ $booklet->sessions_nb }}),
+                    </p>
+                    <p class="ml-3 font-hk text-secondary-light">
+                        {{ __('Validity time') }}: {{ $booklet->validity_numero }} {{ $booklet->validity_period }}
+                    </p>
+                </div>
+                <div class="flex items-center">
+                    <h2 class="ml-3 font-hk text-primary">
+                        {{ __('Price') }}: {{ $booklet->price_ttc }}
+                    </h2>
+                    <p class="ml-3 text-sm text-secondary-light">
+                        *{{ __('prices excluding taxes') }}
+                    </p>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <p class="font-hkbold text-sm text-secondary">{{ __('Credit card info') }}</p>
         <div class="pt-4">

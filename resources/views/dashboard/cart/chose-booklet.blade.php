@@ -94,11 +94,6 @@
                             </div>
                         </form>
                     </div>
-                    <div class="flex flex-col-reverse items-center justify-between pt-8 sm:flex-row sm:pt-12">
-                        <a href="/cart/payment-method" class="btn btn-primary mb-3 sm:mb-0"
-                        >{{ __('Next page') }}</a
-                        >
-                    </div>
                 </div>
                 <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts"/>
             </div>
