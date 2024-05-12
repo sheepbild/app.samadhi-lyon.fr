@@ -33,7 +33,7 @@
                 </div>
                 <div class="pt-4 pb-10">
                     <h4 class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl">
-                        {{ __('Shipping address') }}
+                        {{ __('Billing Address') }}
                     </h4>
                     <div class="pt-4 md:pt-5">
                         <div class="flex justify-between">

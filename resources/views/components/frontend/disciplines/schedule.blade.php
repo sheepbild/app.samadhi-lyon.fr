@@ -4,6 +4,9 @@
 >
     <div id="calendar" style="max-width: 100%;">
         {{--  Adds the title of the current event to each event  --}}
+        @php
+            $events = [];
+        @endphp
         @foreach($discipline->events as $event)
             @php
                 $event['title'] = $discipline->title;

@@ -199,9 +199,11 @@
                                 <span class="font-hkbold text-secondary">1 {{ __('Yoga Booklet') }}</span>
                             </div>
                         </div>
-                        <a href="/cart/customer-info" class="btn btn-primary w-full"
-                        >{{ __('Proceed to checkout') }}</a
-                        >
+                        @if(auth()->user()->pendingCarts->count())
+                            <a href="/cart/customer-info" class="btn btn-primary w-full">
+                                {{ __('Proceed to checkout') }}
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

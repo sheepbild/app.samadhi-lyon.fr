@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $yoga_class->title)
+@section('title', $workshop->title)
 
 @section('content')
     <div><!-- unibeautify:enable -->
@@ -8,7 +8,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }})"
+                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $workshop->image }})"
 
                 ></div>
                 <div
@@ -18,7 +18,7 @@
                         <h1
                             class="font-butler text-2xl text-white sm:text-3xl md:text-4.5xl lg:text-5xl"
                         >
-                            {{ $yoga_class->title }}
+                            {{ $workshop->title }}
                         </h1>
                         <div class="flex pt-2">
                             <a
@@ -29,7 +29,7 @@
                             </a
                             >
                             <span class="px-2 font-hk text-base text-white">•</span>
-                            <span class="font-hk text-base text-white">{{ $yoga_class->title }}</span>
+                            <span class="font-hk text-base text-white">{{ $workshop->title }}</span>
                         </div>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}' }"
+                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $workshop->image }}' }"
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
@@ -51,8 +51,12 @@
                                 <img
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
-                                    alt="{{ $yoga_class->title }}"
-                                    src="https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}"
+                                    alt="{{ $workshop->title }}"
+                                    @if($workshop->image)
+                                        src="https://manager.samadhi-lyon.fr/storage/{{$workshop->image}}"
+                                    @else
+                                        src="/assets/img/banner-8.jpg"
+                                    @endif
                                 />
                             </div>
                         </div>
@@ -61,7 +65,7 @@
                         <div
                             class="aspect-w-1 aspect-h-1 relative flex items-center justify-center rounded border border-grey bg-v-pink"
                         >
-                            <img class="object-cover" alt="{{ $yoga_class->title }}" :src="selectedImage" />
+                            <img class="object-cover" alt="{{ $workshop->title }}" :src="selectedImage" />
                         </div>
                     </div>
                 </div>
@@ -70,7 +74,7 @@
                     <div class="mb-8 border-b border-grey-dark">
                         <div class="flex items-center">
                             <h2 class="font-butler text-3xl md:text-4xl lg:text-4.5xl">
-                                {{ $yoga_class->title }}
+                                {{ $workshop->title }}
                             </h2>
 {{--                            <p--}}
 {{--                                class="ml-8 rounded-full bg-primary px-5 py-2 font-hk text-sm font-bold uppercase leading-none text-white"--}}
@@ -80,37 +84,39 @@
                         </div>
                         <div class="flex items-center pt-3">
                               <span class="font-hk text-secondary">
-                                  {!! \Illuminate\Support\Str::limit($yoga_class->description, 100) !!}
+                                  {!! \Illuminate\Support\Str::limit($workshop->description, 100) !!}
                               </span>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
-{{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
+{{--                            >${{  $workshop->prix_seance_base  }}</span--}}
 {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
-                            <x-frontend.disciplines.discipline-rating :discipline="$yoga_class"/>
+                            <x-frontend.disciplines.discipline-rating :discipline="$workshop"/>
                         </div>
                     </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $yoga_class->prof->name }}
+                            {{ $workshop->prof->name }}
                         </p>
                     </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ \App\Repositories\Utils::formatTime($yoga_class->duration) }}
+                            @if($workshop->duration)
+                                {{ \App\Repositories\Utils::formatTime($workshop->duration) }}
+                            @endif
                         </p>
                     </div>
 
-                    @if($yoga_class->is_for_children  || $yoga_class->is_for_adults)
+                    @if($workshop->is_for_children  || $workshop->is_for_adults)
                         <div class="flex pb-5">
                             <p class="font-hk text-secondary">
-                                @if($yoga_class->is_for_children && $yoga_class->is_for_adults)
+                                @if($workshop->is_for_children && $workshop->is_for_adults)
                                     {{ __('For children and adults') }}
-                                @elseif($yoga_class->is_for_children)
+                                @elseif($workshop->is_for_children)
                                     {{ __('For children only') }}
-                                @elseif($yoga_class->is_for_adults)
+                                @elseif($workshop->is_for_adults)
                                     {{ __('For adults only') }}
                                 @endif
                             </p>
@@ -130,12 +136,12 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">
                             <span class="pr-2">Tags:</span>
-                            @if(!$yoga_class->tag()->first())
+                            @if(!$workshop->tag()->first())
                                 <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                     {{ __('No tags') }}
                                 </span>
                             @else
-                                @foreach($yoga_class->tag as $tag)
+                                @foreach($workshop->tag as $tag)
                                     <x-frontend.disciplines.tags :tag="$tag"/>
                                 @endforeach
                             @endif
@@ -148,13 +154,13 @@
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">
-                            <x-calendar :events="$yoga_class->events"/>
+                            <x-calendar :events="$workshop->events"/>
                         </div>
                     </div>--}}
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$yoga_class"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$workshop"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
@@ -167,7 +173,7 @@
                         {{ __('Discover other disciplines that may interest you') }}
                     </p>
                 </div>
-                <x-frontend.disciplines.discipline-carousel :disciplines="$yoga_classes"/>
+                <x-frontend.disciplines.discipline-carousel :disciplines="$workshops"/>
             </div>
         </div>
         <x-login-module></x-login-module>

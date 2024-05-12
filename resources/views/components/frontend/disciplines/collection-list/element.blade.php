@@ -6,7 +6,12 @@
             <div class="relative rounded-l">
                 <div
                     class="h-68 w-full bg-cover bg-center bg-no-repeat"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$object->image}})"
+                    @if($object->image)
+                        src="https://manager.samadhi-lyon.fr/storage/{{$object->image}}"
+                    @else
+                        src="/assets/img/banner-8.jpg"
+                    @endif
+                    style="background-image:url({{ $object->image ? 'https://manager.samadhi-lyon.fr/storage/'. $object->image : '/assets/img/banner-8.jpg' }})"
                 ></div>
                 @if($object->is_new)
                     <span
@@ -28,7 +33,17 @@
                     class="group absolute inset-0 flex items-center justify-center bg-secondary bg-opacity-85 py-28 opacity-0 transition-all hover:shadow-lg group-hover:opacity-100"
                 >
                     <a
-                        href="/cart"
+                        href="
+                        @if(str_contains(url()->current(), 'yoga'))
+                            {{ route('yoga_classes.show', ['yoga_class' => $object]) }}
+                        @elseif(str_contains(url()->current(), 'therapie'))
+                            {{ route('therapies.show', ['therapie' => $object]) }}
+                        @elseif(str_contains(url()->current(), 'training'))
+                            {{ route('trainings.show',  ['training' => $object]) }}
+                        @elseif(str_contains(url()->current(), 'workshop'))
+                            {{  route('workshops.show',  ['workshop' => $object]) }}
+                        @endif
+                        "
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
                         <img
@@ -37,15 +52,16 @@
                             alt="icon cart"
                         />
                     </a>
-                    <a href="
+                    <a
+                        href="
                         @if(str_contains(url()->current(), 'yoga'))
-                            {{ route('calendar', $object->id) }}
+                            {{ route('yoga_classes.show', ['yoga_class' => $object, 'selected_tab' => 'schedule']) }}
                         @elseif(str_contains(url()->current(), 'therapie'))
-                            {{ route('calendar', $object->id) }}
+                            {{ route('therapies.show', ['therapie' => $object, 'selected_tab' => 'schedule']) }}
                         @elseif(str_contains(url()->current(), 'training'))
-                            {{ route('calendar', $object->id) }}
+                            {{ route('trainings.show',  ['training' => $object, 'selected_tab' => 'schedule']) }}
                         @elseif(str_contains(url()->current(), 'workshop'))
-                            {{ route('calendar', $object->id) }}
+                            {{  route('workshops.show',  ['workshop' => $object, 'selected_tab' => 'schedule']) }}
                         @endif
                         "
                         class="mr-3 flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
@@ -87,7 +103,9 @@
                     {{ $object->title }}
                 </h3>
             </a>
-            <span class="block pt-1 font-hk text-xl font-bold text-secondary">{{ $object->grand_total_price }}€ <span class="text-sm">TTC</span></span>
+            <div class="font-hk text-secondary" style="margin-right:auto;">
+                {{ __('With:') }} {{ $object->prof->first_name }}
+            </div>
             @if($object->following_events)
                 <span class="block pt-4 font-hk text-base font-bold @if($object->following_events->count()) text-v-green @endif">
                     {{ $object->following_events->count() .' '. __('courses coming') }}

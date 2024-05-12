@@ -44,7 +44,7 @@
                         <h1
                             class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
                         >
-                            Shipping address
+                            {{ __('Billing Address') }}
                         </h1>
 
                         <div
