@@ -19,9 +19,11 @@ class CartController extends Controller
         }
         if(request('go_to_cart')) {
             return view('dashboard.cart.cart');
-        } else {
+        } elseif(request('add_to_cart')) {
             return redirect()->back()->with('success', __('Item successfully added to your cart!'));
         }
+
+        return view('dashboard.cart.cart');
     }
 
     public  function customer()

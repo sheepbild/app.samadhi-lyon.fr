@@ -103,16 +103,6 @@
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Is it for children?:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            @if($object->is_for_children == 1)
-                                {{ __('Yes') }}
-                            @else
-                                {{ __('No') }}
-                            @endif
-                        </p>
-                    </div>
-                    <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             @if($event)

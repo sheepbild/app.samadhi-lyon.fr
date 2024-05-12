@@ -98,18 +98,18 @@
                 <x-calendar :events="$events"/>
             </div>
 
-            <div class="text-center sm:text-left pb-5">
+            <div class="text-center sm:text-left py-5">
                 <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
-                    {{ __('Therapies') }}
+                    {{ __('Workshops') }}
                 </h2>
                 <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
-                    Vous avez besoin d'un renouveau ?
+                    {{ __('Discover our unique workshops, all the year at Samadhi!') }}
                 </p>
             </div>
 
             <div class="grid grid-cols-1 gap-10 pb-20 md:pb-24 lg:grid-cols-2 lg:pb-32">
-                @foreach($categories as $category)
-                    <x-frontend.disciplines.therapies.therapies-categories-card :therapie_category="$category"/>
+                @foreach(\App\Models\Workshop::whereNull('desactivated_at')->get() as $workshop)
+                    <x-frontend.disciplines.workshops.card :obj="$workshop"/>
                 @endforeach
             </div>
 

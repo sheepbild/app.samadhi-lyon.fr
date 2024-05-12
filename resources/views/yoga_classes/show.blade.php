@@ -102,16 +102,19 @@
                             {{ \App\Repositories\Utils::formatTime($yoga_class->duration) }}
                         </p>
                     </div>
-                    <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Is it for children?:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            @if($yoga_class->is_for_children == 1)
-                                {{ __('Yes') }}
-                            @else
-                                {{ __('No') }}
-                            @endif
-                        </p>
-                    </div>
+                    @if($yoga_class->is_for_children || $yoga_class->is_for_adults)
+                        <div class="flex pb-5">
+                            <p class="font-hk text-secondary">
+                                @if($yoga_class->is_for_children && $yoga_class->is_for_adults)
+                                    {{ __('For children and adults') }}
+                                @elseif($yoga_class->is_for_children)
+                                    {{ __('For children only') }}
+                                @elseif($yoga_class->is_for_adults)
+                                    {{ __('For adults only') }}
+                                @endif
+                            </p>
+                        </div>
+                    @endif
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
