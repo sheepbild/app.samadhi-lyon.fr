@@ -31,14 +31,19 @@
                                     </div>
                                 </div>
                                 <div class="">
-                                    <label for="description" class="mb-2 block font-hk text-secondary"
-                                    >{{ __('About You') }}</label
-                                    >
-                                    <div class="mt-2">
-                                        <textarea id="description" name="description" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                                        >{!! auth()->user()->description !!}</textarea>
+                                    <label for="status" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Statut') }}
+                                    </label>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center gap-x-3">
+                                            <input id="push-everything" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Individual' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Individual') }}</label>
+                                        </div>
+                                        <div class="flex items-center gap-x-3">
+                                            <input id="push-email" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Professional' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
+                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Professional') }}</label>
+                                        </div>
                                     </div>
-                                    <p class="mt-1 mb-2 text-sm leading-6 text-gray-600">{{ __('Write a few sentences about yourself.') }}</p>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -117,7 +122,6 @@
                                 </div>
                             </div>
                             <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
-
                                 <div class="">
                                     <label for="sexe" class="mb-2 block font-hk text-secondary">
                                         {{ __('Sexe') }}

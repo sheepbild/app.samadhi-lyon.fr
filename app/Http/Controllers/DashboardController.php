@@ -78,6 +78,8 @@ class DashboardController extends Controller
                 ]
             ]);
 
+            dd(request()->all());
+
             if(request()->photo) {
                 $fichier = time() .'_'. request()->photo->getClientOriginalName();
                 $chemin = request()->file('photo')->storeAs('', $fichier, 'public');
