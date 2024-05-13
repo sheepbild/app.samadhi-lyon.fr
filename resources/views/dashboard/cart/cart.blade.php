@@ -19,17 +19,17 @@
                             <div class="hidden sm:block">
                                 <div class="flex justify-between border-b border-grey-darker">
                                     <div class="w-1/2 pl-8 pb-2 sm:pl-12 lg:w-3/5 xl:w-1/2">
-                    <span class="font-hkbold text-sm uppercase text-secondary"
-                    >{{ __('Product Name') }}</span
-                    >
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Product Name') }}</span
+                                        >
                                     </div>
-                                    {{--<div
+                                    <div
                                         class="w-1/4 pb-2 text-right sm:mr-2 sm:w-1/6 md:mr-18 lg:mr-12 lg:w-1/5 xl:mr-18 xl:w-1/4"
                                     >
                     <span class="font-hkbold text-sm uppercase text-secondary"
                     >{{ __('Quantity') }}</span
                     >
-                                    </div>--}}
+                                    </div>
                                     <div class="w-1/4 pb-2 text-right md:pr-10 lg:w-1/5 xl:w-1/4">
                                         <span class="font-hkbold text-sm uppercase text-secondary"
                                         >{{ __('Price') }}</span
@@ -76,10 +76,11 @@
                                         </span
                                         >
                                     </div>
-                                    {{--<div
+                                    <div
                                         class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
                                     >
-                                        <div class="mx-auto mr-8 xl:mr-4">
+                                        <small>Vous souhaitez inviter des amis ?</small>
+                                        <div class="mx-auto mr-8 xl:mr-4 mt-2">
                                             <div
                                                 class="flex justify-center"
                                                 x-data="{ productQuantity: 1 }"
@@ -92,13 +93,13 @@
                                                     min="1"
                                                 />
                                                 <div class="flex flex-col">
-                            <span
-                                class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
-                                @click="productQuantity++"
-                            ><i
-                                    class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
-                                ></i
-                                ></span>
+                                                    <span
+                                                        class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1"
+                                                        @click="productQuantity++"
+                                                    ><i
+                                                        class="bx bxs-up-arrow pointer-events-none text-xs text-primary"
+                                                    ></i
+                                                    ></span>
                                                     <span
                                                         class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1"
                                                         @click="productQuantity > 1 ? productQuantity-- : productQuanity = 1"
@@ -109,8 +110,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>--}}
-                                    <div class="w-1/4 pr-10 pb-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
+                                    </div>
+                                    <div class="w-1/4 pr-10 py-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
                                         <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
                                     </div>
                                 </div>

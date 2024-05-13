@@ -53,8 +53,8 @@ class User extends Authenticatable
             ->where('status', '!=' , 'delivered');
     }
 
-    public function userBooklets() {
-        return $this->belongsTo(UserBooklet::class, 'user_id');
+    public function user_booklets() {
+        return $this->hasMany(UserBooklet::class, 'user_id');
     }
 
     public function reservation(){
@@ -70,7 +70,6 @@ class User extends Authenticatable
         )->where('sessions_left','>' ,0)
             ->where('user_booklets.validity_numero','>', 0);
     }
-
 
     //Getting both the information from Userbooklet table and Booklet table in one collection
     public function getBooklets(){

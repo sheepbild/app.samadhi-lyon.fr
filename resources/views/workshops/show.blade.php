@@ -4,12 +4,15 @@
 
 @section('content')
     <div><!-- unibeautify:enable -->
-        <div class="container">
+        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: 'schedule' }}' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $workshop->image }})"
-
+                    @if($workshop->image)
+                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$workshop->image}})"
+                    @else
+                        style="background-image:url(/assets/img/banner-8.jpg)"
+                    @endif
                 ></div>
                 <div
                     class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
@@ -37,13 +40,17 @@
 
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
-                <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $workshop->image }}' }"
+                <div
+                    class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
+                    @if($workshop->image)
+                        x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$workshop->image}}' }"
+                    @else
+                        x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                    @endif
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
                     >
-
                         <div class="relative mr-3 w-28 pb-5 sm:w-32 sm:pr-0 lg:w-24 xl:w-28">
                             <div
                                 class="relative flex w-full items-center justify-center rounded border border-grey bg-v-pink"
@@ -52,11 +59,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $workshop->title }}"
-                                    @if($workshop->image)
-                                        src="https://manager.samadhi-lyon.fr/storage/{{$workshop->image}}"
-                                    @else
-                                        src="/assets/img/banner-8.jpg"
-                                    @endif
+                                    src="{{ $workshop->image ? 'https://manager.samadhi-lyon.fr/storage/'. $workshop->image : '/assets/img/banner-8.jpg' }}"
                                 />
                             </div>
                         </div>

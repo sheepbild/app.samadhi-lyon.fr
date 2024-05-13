@@ -18,7 +18,7 @@
             @click="activeTab = 'reviews'"
             class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
             :class="{ 'active': activeTab === 'reviews' }">
-            {{ __('Reviews') }}
+            {{ __('Reviews') }} ({{ $discipline->reviews->count() }})
         </span>
 
     </div>
@@ -54,8 +54,8 @@
 </div>
 <script>
     @if(request()->get('selected_tab'))
-    $('html, body').animate({
-        scrollTop: $("#tabs-more").offset().top
-    }, 1000);
+        $('html, body').animate({
+            scrollTop: $("#tabs-more").offset().top
+        }, 1000);
     @endif
 </script>

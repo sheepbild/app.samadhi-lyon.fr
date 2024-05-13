@@ -53,7 +53,7 @@
                                     >
                                         {{ $yoga->title }}
                                         @if($yoga->following_events->count())
-                                            <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                            <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                                 {{ $yoga->following_events->count() }}
                                             </span>
                                         @endif
@@ -75,7 +75,7 @@
                                     >
                                         {{ $yoga->title }}
                                         @if($yoga->following_events->count())
-                                            <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                            <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                                 {{ $yoga->following_events->count() }}
                                             </span>
                                         @endif
