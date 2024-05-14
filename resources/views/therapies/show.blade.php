@@ -6,11 +6,15 @@
 
     <div><!-- unibeautify:enable -->
 
-        <div class="container">
+        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: 'schedule' }}' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://source.unsplash.com/1000x640/?ge-04)"
+                    @if($therapie->image)
+                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$therapie->image}})"
+                    @else
+                        style="background-image:url(/assets/img/banner-8.jpg)"
+                    @endif
                 ></div>
                 <div
                     class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
@@ -25,7 +29,9 @@
                             <a
                                 href="/"
                                 class="font-hk text-base text-white transition-colors hover:text-primary"
-                            >{{ __('Home') }}</a
+                            >
+                                {{ __('Home') }}
+                            </a
                             >
                             <span class="px-2 font-hk text-base text-white">•</span>
                             <span class="font-hk text-base text-white">{{ $therapie->title }}</span>
@@ -37,7 +43,11 @@
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                     x-data="{ selectedImage: 'https://source.unsplash.com/1000x640/?ack-2' }"
+                     @if($therapie->image)
+                         x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$therapie->image}}' }"
+                     @else
+                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                     @endif
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
@@ -51,7 +61,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $therapie->title }}"
-                                    src="https://source.unsplash.com/1000x640/?ack-2"
+                                    src="{{ $therapie->image ? 'https://manager.samadhi-lyon.fr/storage/'. $therapie->image : '/assets/img/banner-8.jpg' }}"
                                 />
                             </div>
                         </div>
@@ -77,38 +87,53 @@
                             {{--                                20% off--}}
                             {{--                            </p>--}}
                         </div>
-                        <div class="flex items-center pt-3">
-                              <span class="font-hk text-secondary">
-                                {!! \Illuminate\Support\Str::limit($therapie->description, 200 , '...') !!}
-                              </span>
-
+                        <div class="flex items-center pt-3 font-hk text-secondary">
+                            <div class="w-4/5">
+                                {!! $therapie->description !!}
+                            </div>
                             {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
                             {{--                            >${{  $therapie->prix_seance_base  }}</span--}}
                             {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
-                            <x-frontend.disciplines.discipline-rating :discipline="$yoga_class"/>
+                            <x-frontend.disciplines.discipline-rating :discipline="$therapie"/>
                         </div>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Professionnel:</p>
+                        <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             {{ $therapie->prof->name }}
                         </p>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Durée:</p>
+                        <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $therapie->duration }} hr
+                            @if($therapie->duration)
+                                {{ \App\Repositories\Utils::formatTime($therapie->duration) }}
+                            @endif
                         </p>
                     </div>
+                    @if($therapie->is_for_children || $therapie->is_for_adults)
+                        <div class="flex pb-5">
+                            <p class="font-hk text-secondary">
+                                @if($therapie->is_for_children && $therapie->is_for_adults)
+                                    {{ __('For children and adults') }}
+                                @elseif($therapie->is_for_children)
+                                    {{ __('For children only') }}
+                                @elseif($therapie->is_for_adults)
+                                    {{ __('For adults only') }}
+                                @endif
+                            </p>
+                        </div>
+                    @endif
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">Cours suivant:</p>
+                        <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             @if($event)
-                                {{ $event->start }}
+                                {{ \App\Repositories\Utils::formatDateTime($event->start) }}
+                                ({{ \App\Repositories\Utils::delay($event->start) }})
                             @else
-                                No next course
+                                {{ __('No next course') }}
                             @endif
                         </p>
                     </div>
@@ -116,7 +141,9 @@
                         <p class="font-hk text-secondary">
                             <span class="pr-2">Tags:</span>
                             @if(!$therapie->tag()->first())
-                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">No Tags</span>
+                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                    {{ __('No tags') }}
+                                </span>
                             @else
                                 @foreach($therapie->tag as $tag)
                                     <x-frontend.disciplines.tags :tag="$tag"/>
@@ -129,6 +156,11 @@
                         <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
                         <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
+                    {{--<div class="flex pb-8">
+                        <div id="calendar" style="max-width: 100%;">
+                            <x-calendar :events="$therapie->events"/>
+                        </div>
+                    </div>--}}
                 </div>
             </div>
 
@@ -137,12 +169,12 @@
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
                     <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl">
-                        Related Products
+                        {{ __('Related Disciplines') }}
                     </h2>
                     <p
                         class="pt-2 pb-6 font-hk text-lg text-secondary-lighter sm:pb-8 md:text-xl lg:pb-0"
                     >
-                        Get the latest news & updates from Elyssi
+                        {{ __('Discover other disciplines that may interest you') }}
                     </p>
                 </div>
                 <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>

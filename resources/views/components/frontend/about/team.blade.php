@@ -9,13 +9,13 @@
     </p>
     <div class="flex flex-wrap justify-between sm:-mx-5 lg:-mx-3 xl:-mx-4">
         @foreach(\App\Models\User::where('is_professeur', 1)->get() as $user)
-            @if($user->avatar_url && ($user->yogas->count() || $user->therapies->count()))
+            @if($user->is_professeur)
                 <div
                     class="mb-3 group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
                 >
                     <div
                         class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$user->avatar_url}})"
+                        style="background-image:url({{ $user->avatar_url ? 'https://manager.samadhi-lyon.fr/storage/' .$user->avatar_url : '/assets/img/banner-8.jpg' }})"
                     >
                         <div
                             class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"

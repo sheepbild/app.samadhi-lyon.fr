@@ -94,7 +94,7 @@
                 </div>
             </div>
 
-            <div class="py-5">
+            <div class="py-5 w-2/3 mx-auto">
                 <x-calendar :events="$events"/>
             </div>
 

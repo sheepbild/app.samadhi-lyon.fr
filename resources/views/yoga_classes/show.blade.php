@@ -8,8 +8,11 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }})"
-
+                    @if($yoga_class->image)
+                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}})"
+                    @else
+                        style="background-image:url(/assets/img/banner-8.jpg)"
+                    @endif
                 ></div>
                 <div
                     class="c-hero-gradient-bg absolute top-0 left-0 h-56 w-full bg-cover bg-no-repeat lg:h-68"
@@ -38,7 +41,11 @@
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}' }"
+                     @if($yoga_class->image)
+                         x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}}' }"
+                     @else
+                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                    @endif
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
@@ -52,7 +59,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $yoga_class->title }}"
-                                    src="https://manager.samadhi-lyon.fr/storage/{{ $yoga_class->image }}"
+                                    src="{{ $yoga_class->image ? 'https://manager.samadhi-lyon.fr/storage/'. $yoga_class->image : '/assets/img/banner-8.jpg' }}"
                                 />
                             </div>
                         </div>
@@ -99,7 +106,9 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ \App\Repositories\Utils::formatTime($yoga_class->duration) }}
+                            @if($yoga_class->duration)
+                                {{ \App\Repositories\Utils::formatTime($yoga_class->duration) }}
+                            @endif
                         </p>
                     </div>
                     @if($yoga_class->is_for_children || $yoga_class->is_for_adults)

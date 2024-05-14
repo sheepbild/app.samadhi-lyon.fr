@@ -79,11 +79,6 @@
                             <h2 class="font-butler text-3xl md:text-4xl lg:text-4.5xl">
                                 {{ $workshop->title }}
                             </h2>
-{{--                            <p--}}
-{{--                                class="ml-8 rounded-full bg-primary px-5 py-2 font-hk text-sm font-bold uppercase leading-none text-white"--}}
-{{--                            >--}}
-{{--                                20% off--}}
-{{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3">
                               <span class="font-hk text-secondary">
