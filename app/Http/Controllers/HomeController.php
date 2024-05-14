@@ -50,6 +50,7 @@ class HomeController extends Controller
             }
             if (!$title) continue;
             $events[] = [
+                'id' => $event->id,
                 'title' => $title,
                 'discipline_type' => $event->discipline_type,
                 'start' => $event->start,

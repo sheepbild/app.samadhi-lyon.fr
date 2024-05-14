@@ -10,18 +10,29 @@
             //check if the event is on the users cart and if that event is cancelled
             function checkEvent(id){
                 @if(auth()->user())
-                    var userCarts = <?php echo json_encode(auth()->user()->pendingCarts, JSON_HEX_TAG);?>;
+                    //get a json list of all the carts from user
+                    var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
                     for(var i = 0; i < userCarts.length; i++){
                         if(userCarts[i].event_id == id){
                             if(userCarts[i].status != 'cancel'){
                                 return false;
                             }
-                            console.log('the event is cancelled')
                         }
                     }
                     return true;
                 @endif
+            }
+            function getEventStatus(id){
+                @if(auth()->user())
+                //get a json list of all the carts from user
+                var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
+                for(var i = 0; i < userCarts.length; i++){
+                    if(userCarts[i].event_id == id){
+                        return userCarts[i].status;
+                    }
+                }
                 return true;
+                @endif
             }
             //import frLocale from '@fullcalendar/core/locales/fr';
             //import enLocale from '@fullcalendar/core/locales/en';
@@ -45,10 +56,20 @@
                 events: @json($events),
                 eventContent: function(info){
                     let booked_str = '';
-                    if(checkEvent(info.event._def.publicId) === false) {
-                        booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                            </svg><span style="vertical-align: middle; display: inline-block;">{{ __('Already booked') }}</span>`;
+                    console.log(info.event);
+                    if(!checkEvent(info.event._def.publicId)) {
+                        switch (getEventStatus(info.event._def.publicId)){
+                            case 'delivered':
+                                booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg><span style="vertical-align: middle; display: inline-block;">{{ __('Already booked') }}</span>`;
+                                break;
+                            case 'new':
+                                booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="orange" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg><span style="vertical-align: middle; display: inline-block; color: orange;">{{ __('Pending on Cart') }}</span>`;
+                                break
+                        }
                     }
                     return {
                         html: `
