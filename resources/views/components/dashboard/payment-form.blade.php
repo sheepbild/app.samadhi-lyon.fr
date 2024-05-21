@@ -10,11 +10,11 @@
                         type="radio"
                         class="form-radio"
                         id="{{$booklet->id}}"
-                        name="price"
-                        value="{{ round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc }}"
+                        name="booklet"
+                        value="{{$booklet->id}}"
                     />
                     <p class="ml-3 font-hk text-secondary">
-                        {{ $booklet->title}} ({{__('Available Sessions')}}: {{ $booklet->sessions_nb }}),
+                        {{ $booklet->title}} ({{__('Available Sessions')}}: {{ $booklet->sessions_nb }})
                     </p>
                 </div>
                 <div class="flex items-center">
@@ -25,45 +25,19 @@
             </div>
         @endforeach
     </div>
-
+    <!--/ Card Payment -->
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
-        <p class="font-hkbold text-sm text-secondary">{{ __('Credit card info') }}</p>
-        <div class="pt-4">
-            <div class="grid grid-cols-2 gap-5">
-                <div class="w-full">
-                    <input
-                        type="number"
-                        placeholder="Card Number"
-                        class="form-input"
-                        id="card"
-                    />
-                </div>
-                <div class="w-full">
-                    <input
-                        type="text"
-                        placeholder="Name on Card"
-                        class="form-input"
-                        id="name"
-                    />
-                </div>
-                <div class="w-full">
-                    <input
-                        type="number"
-                        placeholder="Expiration date (MM/YY)"
-                        class="form-input"
-                        id="expiration_date"
-                    />
-                </div>
-                <div class="w-full">
-                    <input
-                        type="number"
-                        placeholder="Security code"
-                        class="form-input"
-                        id="code"
-                    />
-                </div>
-            </div>
+        <p class="font-hkbold text-primary py-2 text-lg">{{ __('Credit card info') }}</p>
+        <!-- STRIPE -->
+        <input id="payment_method" name="payment_method" type="hidden">
+        <div id="card-element"></div>
+
+        <div class="content">
+            <img src="{{ ('/backend/img/payment-method.png') }}" alt="#">
         </div>
+        <p class="mt-2">
+            <small>Votre paiement est pris en charge par Stripe. Nous n'enregistrons aucune carte bleue sur le site luthier-francais.fr</small>
+        </p>
     </div>
     <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
         <a href="/cart" class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0">
@@ -72,6 +46,7 @@
             </i>
             Return to Cart
         </a>
-        <button type="submit" class="btn btn-primary">{{ __('Select') }}</button>
+        <button type="submit" class="btn btn-primary">{{ __('Proceed with payment') }}</button>
     </div>
 </form>
+

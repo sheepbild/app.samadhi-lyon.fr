@@ -12,7 +12,7 @@
                 @if(auth()->user())
                     //get a json list of all the carts from user
                     var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
-                    for(var i = 0; i < userCarts.length; i++){
+                    for(var i = 0; i < userCarts.length ; i++){
                         if(userCarts[i].event_id == id){
                             if(userCarts[i].status != 'cancel'){
                                 return false;
@@ -24,14 +24,14 @@
             }
             function getEventStatus(id){
                 @if(auth()->user())
-                //get a json list of all the carts from user
-                var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
-                for(var i = 0; i < userCarts.length; i++){
-                    if(userCarts[i].event_id == id){
-                        return userCarts[i].status;
+                    //get a json list of all the carts from user
+                    var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
+                    for(var i = 0; i < userCarts.length; i++){
+                        if(userCarts[i].event_id == id){
+                            return userCarts[i].status;
+                        }
                     }
-                }
-                return true;
+                    return true;
                 @endif
             }
             //import frLocale from '@fullcalendar/core/locales/fr';
@@ -56,7 +56,6 @@
                 events: @json($events),
                 eventContent: function(info){
                     let booked_str = '';
-                    console.log(info.event);
                     if(!checkEvent(info.event._def.publicId)) {
                         switch (getEventStatus(info.event._def.publicId)){
                             case 'delivered':

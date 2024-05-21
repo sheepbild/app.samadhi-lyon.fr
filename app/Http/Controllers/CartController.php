@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booklet;
 use App\Models\PaymentMode;
 use App\Models\Cart;
 use App\Models\User;
 use App\Models\UserBooklet;
 use Illuminate\Http\Request;
+use mysql_xdevapi\Exception;
 
 class CartController extends Controller
 {
@@ -63,6 +65,37 @@ class CartController extends Controller
     }
 
     public function checkout(Request $request, User $user){
+        $order =  UserBooklet::where('user_id', '=', $user->id);
+        $booklet = Booklet::find($request->id);
+        $amount = $request->total;
+        //Saving usersBooklets
+        try{
+            $order->create([
+                'user_id' => $user->id,
+                'booklet' => $booklet->id,
+                'sessions_used' => 0,
+                'sessions_left' => $booklet->sessions_nb,
+                'session_total' => $booklet->sessions_nb,
+                'payment_mode_id' => 7,
+                'tva_percent' => $booklet->tva_percent,
+                'price_ttc' => $booklet->price_ttc,
+                'validity_numero' => $booklet->validity_numero,
+                'validity_period' => $booklet->validity_period,
+            ]);
+
+            if(!is_null($request->payment_method)) {
+                $user->charge($amount, $request->payment_method);
+            } else {
+                return redirect()->back()->with('error', __('The card credentials are incorrect'));
+            }
+            return redirect()->route('cart.payment.method')
+                ->with([
+                    'option' => 'use',
+                    'message' => 'The payment was successful!'
+                ]);
+        } catch (\Exception $e){
+            return redirect()->back()->with('error', __('Could\'nt make the payment'));
+        }
     }
 
     public function reservation(User $user){
