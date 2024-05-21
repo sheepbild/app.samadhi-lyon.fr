@@ -3,7 +3,6 @@
 @section('content')
 
     <div><!-- unibeautify:enable -->
-
         <div class="container border-t border-grey-dark">
             <div
                 class="flex flex-col justify-between pt-10 pb-16 sm:pt-12 sm:pb-20 lg:flex-row lg:pb-24"

@@ -1,5 +1,5 @@
 @props(['paymentMode'])
-<form method="POST" action="">
+<form method="POST" action="{{auth()->user()->id}}/checkout">
     @csrf
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <h1 class="text-primary py-2 text-lg">{{ __('Select a Booklet collection') }}</h1>
@@ -10,23 +10,17 @@
                         type="radio"
                         class="form-radio"
                         id="{{$booklet->id}}"
-                        name="booklet"
-                        value="{{$booklet->id}}"
+                        name="price"
+                        value="{{ round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc }}"
                     />
                     <p class="ml-3 font-hk text-secondary">
                         {{ $booklet->title}} ({{__('Available Sessions')}}: {{ $booklet->sessions_nb }}),
                     </p>
-                    <p class="ml-3 font-hk text-secondary-light">
-                        {{ __('Validity time') }}: {{ $booklet->validity_numero }} {{ $booklet->validity_period }}
-                    </p>
                 </div>
                 <div class="flex items-center">
                     <h2 class="ml-3 font-hk text-primary">
-                        {{ __('Price') }}: {{ $booklet->price_ttc }}
+                        {{ __('Price') }}: {{ round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc }}€
                     </h2>
-                    <p class="ml-3 text-sm text-secondary-light">
-                        *{{ __('prices excluding taxes') }}
-                    </p>
                 </div>
             </div>
         @endforeach

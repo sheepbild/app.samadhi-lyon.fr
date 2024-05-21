@@ -54,6 +54,10 @@ class User extends Authenticatable
             ->where('status', '!=' , 'delivered');
     }
 
+    public function allCarts(){
+        return $this->hasMany(Cart::class, 'user_id');
+    }
+
     public function user_booklets() {
         return $this->hasMany(UserBooklet::class, 'user_id');
     }
