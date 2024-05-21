@@ -1,4 +1,4 @@
-<div class="container mb-20">
+{{--<div class="container mb-20">
     <div
         class="bg-cover bg-center bg-no-repeat"
         style="background-image: url(/assets/img/bg-cta.png)"
@@ -42,4 +42,4 @@
             </form>
         </div>
     </div>
-</div>
+</div>--}}

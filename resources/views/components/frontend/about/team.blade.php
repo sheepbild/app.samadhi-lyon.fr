@@ -5,11 +5,11 @@
         Notre équipe
     </h3>
     <p class="pt-3 pb-12 font-hk text-secondary sm:pt-5 sm:pb-16 md:text-lg">
-        Rencontrez nos héros
+        Une équipe de 15 professeurs et thérapeutes sont présents pour vous accompagner sur le chemin de l'équilibre et du développement personnel.
     </p>
     <div class="flex flex-wrap justify-between sm:-mx-5 lg:-mx-3 xl:-mx-4">
-        @foreach(\App\Models\User::where('is_professeur', 1)->get() as $user)
-            @if($user->is_professeur)
+        @foreach(\App\Models\User::where('is_professeur', 1)->get()->shuffle() as $user)
+            @if($user->yogas->count() || $user->therapies->count())
                 <div
                     class="mb-3 group relative mx-auto w-5/6 pb-10 sm:mx-0 sm:w-1/2 sm:px-5 lg:w-1/4 lg:px-3 lg:pb-0 xl:px-4"
                 >
@@ -54,7 +54,7 @@
                             @elseif($user->therapies->count())
                                 Thérapeute
                             @else
-                                Error
+                                Intervenant
                             @endif
                         </p>
                     </div>

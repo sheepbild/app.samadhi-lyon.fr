@@ -1,15 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-
-        <div><!-- unibeautify:enable -->
-
+    <div><!-- unibeautify:enable -->
             <div class="container">
                 <div class="relative flex">
                     <div
                         class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-
-                        style="background-image:url(https://source.unsplash.com/1000x640/?-hero)"
+                        style="background-image:url(https://manager.samadhi-lyon.fr/samadhi-assets/images/yoga.jpg)"
 
                     ></div>
                     <div
@@ -36,20 +33,17 @@
                 <div class="py-20 lg:py-24">
     <span
         class="mb-3 block text-center font-hk text-sm uppercase text-secondary sm:text-base md:text-lg"
-    >Our Story</span
+    >{{ __('Our Story') }}</span
     >
                     <h1
                         class="text-center font-butler text-2xl text-secondary sm:text-3xl md:text-4.5xl lg:text-5xl"
                     >
-                        Get To Know Us
+                        {{ __('Get To Know Us') }}
                     </h1>
                     <p
                         class="mx-auto mt-6 mb-12 text-center font-hk text-base text-secondary lg:mt-10 lg:w-3/4"
                     >
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua. Risus ultricies tristique nulla aliquet enim tortor at auctor.
-                        Mattis vulputate enim nulla aliquet porttitor lacus luctus accumsan. Volutpat ac tincidunt vitae
-                        semper quis lectus nulla at. Odio euismod lacinia at quis.
+                        Samadhi est un centre de yoga et de thérapies douces en plein cœur du pôle bien-être de Sainte-Foy-lès-Lyon, à quelques pas de Calicéo.
                     </p>
                     <div
                         class="flex flex-col justify-between text-center sm:text-left md:flex-row"
@@ -58,12 +52,12 @@
                             <div class="px-4">
                                 <div class="aspect-w-16 aspect-h-11">
                                     <img
-                                        src="https://source.unsplash.com/1000x640/?ge-01"
-                                        alt="column image"
+                                        src="https://manager.samadhi-lyon.fr/samadhi-assets/images/yoga3.jpg"
+                                        alt="chamanisme"
                                         class="object-cover"
                                     />
                                 </div>
-                                <p class="mt-10 font-hk text-base text-secondary">
+                                {{--<p class="mt-10 font-hk text-base text-secondary">
                                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
                                     incididunt ut labore et dolore magna aliqua. Dignissim diam quis enim lobortis
                                     scelerisque. Suspendisse interdum consectetur libero id faucibus nisl tincidunt eget
@@ -78,19 +72,19 @@
                                     mauris in. Tortor vitae purus faucibus ornare suspendisse sed nisi lacus. Justo eget
                                     magna fermentum iaculis eu non diam phasellus vestibulum.
 
-                                </p>
+                                </p>--}}
                             </div>
                         </div>
                         <div class="mt-12 md:mt-0 md:w-1/2">
                             <div class="px-4">
                                 <div class="aspect-w-16 aspect-h-11">
                                     <img
-                                        src="https://source.unsplash.com/1000x640/?ge-02"
+                                        src="https://manager.samadhi-lyon.fr/samadhi-assets/images/yoga2.jpg"
                                         alt="column image"
                                         class="object-cover"
                                     />
                                 </div>
-                                <p class="mt-10 font-hk text-base text-secondary">
+                                {{--<p class="mt-10 font-hk text-base text-secondary">
                                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
                                     incididunt ut labore et dolore magna aliqua. Dignissim diam quis enim lobortis
                                     scelerisque. Suspendisse interdum consectetur libero id faucibus nisl tincidunt eget
@@ -99,7 +93,7 @@
                                     aenean sed adipiscing diam. Euismod quis viverra nibh cras pulvinar mattis nunc sed
                                     blandit. Amet mauris commodo quis imperdiet massa tincidunt.
 
-                                </p>
+                                </p>--}}
                             </div>
                         </div>
                     </div>
@@ -118,7 +112,7 @@
                     <h3
                         class="mx-auto mt-12 px-6 text-center font-butler text-2xl leading-tight text-secondary sm:px-16 sm:text-3xl md:text-4xl xl:text-5xl"
                     >
-                        Nous voulons créer, à Samadhi, un espace de bien être ouvert.
+                        Samadhi est l'état de complétude, celui que l'on atteint lorsque le physique, l'émotionnel et l'énergétique sont en parfaite harmonie
                     </h3>
                     <p class="font-hkbold mt-8 text-lg text-secondary md:mt-12">
                         Valérie Fenet
@@ -138,31 +132,20 @@
                         <div class="md:w-1/2">
                             <div class="px-4">
                                 <h4 class="font-butler text-3xl font-medium text-white">
-                                    Our Mission
+                                    La semaine
                                 </h4>
                                 <p class="pt-6 font-hk text-base text-white md:pt-8">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                    incididunt ut labore et dolore magna aliqua. <br/><br/> Lorem ipsum dolor sit amet,
-                                    consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                                    magna aliqua.
-
+                                    Chaque jour, des cours de Hatha Yoga, Vinyasa, Viniyoga, Yin Yoga, Sophro-Yoga, Yoga Prénatal, Yoga Ado, Méditation et Qi-gong vous sont proposés dans une atmosphère légère et détendue.
                                 </p>
                             </div>
                         </div>
                         <div class="pt-12 md:w-1/2 md:pt-0">
                             <div class="px-4">
                                 <h4 class="font-butler text-3xl font-medium text-white">
-                                    Our Vision
+                                    Les week-end
                                 </h4>
                                 <p class="pt-6 font-hk text-base text-white md:pt-8">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                    incididunt ut labore et dolore magna aliqua. <br/><br/> Lorem ipsum dolor sit amet,
-                                    consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                                    magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                                    eiusmod tempor incididunt ut labore et dolore magna aliqua. <br/><br/> Lorem ipsum
-                                    dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                                    labore et dolore magna aliqua.
-
+                                    Les week-ends sont rythmés par des ateliers en tous genres autour du bien-être, de la santé au naturel, de la spiritualité et du développement personnel.
                                 </p>
                             </div>
                         </div>
@@ -174,21 +157,19 @@
                         <h3
                             class="mx-auto text-center font-butler text-2xl text-secondary sm:text-3xl sm:leading-tight md:text-4.5xl lg:text-5xl"
                         >
-                            Elyssi is a Stockholm-based, fashion and creativity company
+                            Découvrir le lieu
                         </h3>
                         <p
                             class="mx-auto mt-8 mb-12 font-hk text-secondary sm:mt-10 md:text-lg lg:pb-5"
                         >
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                            do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                            Un cocon chaleureux organisé autour d’un concept de recyclage des meubles à la déco!
                         </p>
-                        <div
-                            class="relative mx-auto flex h-64 cursor-pointer items-center justify-center bg-cover bg-center bg-no-repeat sm:h-80 md:h-100 lg:h-128"
-                            style="background-image:url(https://source.unsplash.com/1000x640/?image)"
-                            @click="modal = true"
-                        >
-                            <i class="bx bx-play-circle z-0 text-9xl text-white opacity-75"></i>
+                        <div class="aspect-w-16 aspect-h-8">
+                            <img
+                                src="https://manager.samadhi-lyon.fr/samadhi-assets/images/e63b432a-ca4b-420c-9b07-b9aab0e5f5aejpeg-x-large.webp"
+                                alt="chamanisme"
+                                class="object-cover"
+                            />
                         </div>
                     </div>
                 </div>
@@ -199,7 +180,4 @@
             <x-login-module></x-login-module>
 
         </div>
-
-    @extends('layouts.app')
-
 @endsection('content')

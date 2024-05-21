@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use DateTime;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -69,6 +70,31 @@ class User extends Authenticatable
             'booklet_id'
         )->where('sessions_left','>' ,0)
             ->where('user_booklets.validity_numero','>', 0);
+    }
+
+    public function reservations() {
+        return $this->belongsToMany(
+            Event::class,
+            "reservations",
+            'student_id',
+            'event_id'
+        );
+    }
+
+    public function family() {
+        return $this->belongsToMany(
+            User::class,
+            "family",
+            'owner_id',
+            'user_id'
+        )->withPivot('relation');
+    }
+
+    public function getAgeAttribute() {
+        $date = new DateTime($this->birth_date);
+        $now = new DateTime();
+        $interval = $now->diff($date);
+        return $interval->y;
     }
 
     //Getting both the information from Userbooklet table and Booklet table in one collection

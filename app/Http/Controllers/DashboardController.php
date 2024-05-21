@@ -2,17 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Mission;
-use App\Models\Therapie;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    public function family()
+    {
+        $route = 'dashboard.family';
+        session()->put('current_route', $route);
+        return view($route);
+    }
+
+    public function history()
+    {
+        $route = 'dashboard.history';
+        session()->put('current_route', $route);
+        return view($route);
+    }
+
     public function account()
     {
-        return view('dashboard.account');
+        $route = 'dashboard.account';
+        session()->put('current_route', $route);
+        return view($route);
     }
 
     public function account_update()
@@ -162,6 +174,8 @@ class DashboardController extends Controller
 
     public function orders()
     {
-        return view('dashboard.orders');
+        $route = 'dashboard.orders';
+        session()->put('current_route', $route);
+        return view($route);
     }
 }

@@ -13,7 +13,7 @@
                         <h1
                             class="font-hkbold pb-6 text-center text-2xl text-secondary sm:text-left"
                         >
-                            {{ __('Order List') }}
+                            {{ __('My Booklets') }}
                         </h1>
                         <div class="hidden sm:block">
                             <div class="flex justify-between pb-3">

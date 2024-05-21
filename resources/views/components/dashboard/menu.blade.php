@@ -5,23 +5,23 @@
     <div class="flex flex-col pl-3">
 
         <a href="{{ route('dashboard.history') }}"
-           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk font-bold text-primary">
-            {{ __('My History') }}
+           class="@if(session()->get('current_route') == 'dashboard.history') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk text-primary">
+            {{ __('Event History') }}
         </a>
 
         <a href="{{ route('dashboard.orders') }}"
-           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary  font-hk">
-            {{ __('Orders') }}
+           class="@if(session()->get('current_route') == 'dashboard.orders') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary  font-hk">
+            {{ __('Booklets') }}
         </a>
 
-        <a href="/account/wishlist"
-           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
-            {{ __('Wishlist') }}
+        <a href="{{ route('dashboard.family') }}"
+           class="@if(session()->get('current_route') == 'dashboard.family') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk">
+            {{ __('My Family') }}
         </a>
 
         <a href="{{ route('dashboard.account') }}"
-           class="@if(session()->get('current_route') == 'dashboard.account') text-primary @else text-grey-darkest @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 border-primary-lighter hover:border-primary font-hk">
-            {{ __('Account  Details') }}
+           class="@if(session()->get('current_route') == 'dashboard.account') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk">
+            {{ __('Account Details') }}
         </a>
 
     </div>
