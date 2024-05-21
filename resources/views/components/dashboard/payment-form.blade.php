@@ -14,7 +14,7 @@
                         value="{{ round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc }}"
                     />
                     <p class="ml-3 font-hk text-secondary">
-                        {{ $booklet->title}} ({{__('Available Sessions')}}: {{ $booklet->sessions_nb }}),
+                        {{ $booklet->title }} ({{ $booklet->object_type }}),
                     </p>
                 </div>
                 <div class="flex items-center">

@@ -28,7 +28,7 @@
                         </div>
                         <div class="flex justify-between py-2">
                             <div class="w-1/5">
-                                <p class="font-hk text-secondary">{{ __('Ship to') }}</p>
+                                <p class="font-hk text-secondary">{{ __('Billing address') }}</p>
                             </div>
                             <div class="w-3/5">
                                 <p class="font-hk text-secondary">{{ auth()->user()->adresse_rue }}, {{ auth()->user()->adresse_ville }} {{ auth()->user()->adresse_cp }} {{ auth()->user()->adresse_pays }}</p>

@@ -27,7 +27,7 @@
                         </div>
                         <div class="flex border-b border-grey-dark pt-2 pb-2">
                             <div class="w-1/5">
-                                <p class="font-hk text-secondary">{{ __('Ship to') }}</p>
+                                <p class="font-hk text-secondary">{{ __('Billing address') }}</p>
                             </div>
                             <div class="w-3/5">
                                 <p class="font-hk text-secondary">{{ auth()->user()->adresse_rue }}, {{ auth()->user()->adresse_ville }} {{ auth()->user()->adresse_cp }} {{ auth()->user()->adresse_pays }}</p>
@@ -40,9 +40,9 @@
                         </div>
                         <div class="flex pt-2">
                             <div class="w-1/5">
-                                <p class="font-hk text-secondary">{{__('Method')}}</p>
+                                <p class="font-hk text-secondary">{{__('Type')}}</p>
                             </div>
-                            <p class="font-hk text-secondary">{{__('International Shipping · $20.00') }}</p>
+                            <p class="font-hk text-secondary">{{__('Personal') }}</p>
                         </div>
                     </div>
                     <div class="pt-8 md:pt-10">
