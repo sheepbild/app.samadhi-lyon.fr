@@ -67,5 +67,36 @@
         <x-login-module></x-login-module>
     </div>
 @endsection
+@push('scripts')
+    <script src="https://js.stripe.com/v3"></script>
+    <script>
+        const stripe = Stripe(" {{ env('STRIPE_KEY') }} ");
+
+        const elements = stripe.elements();
+        const cardElement = elements.create('card', {
+            classes: {
+                base: 'StripeElement stripeStyle'
+            }
+        })
+
+        cardElement.mount('#card-element');
+
+        const cardButton = document.getElementById('submit-button');
+
+        cardButton.addEventListener('click', async(e) => {
+            e.preventDefault();
+
+            const { paymentMethod, error } = await stripe.createPaymentMethod('card', cardElement);
+
+            if(error) {
+                alert(error)
+            } else {
+                document.getElementById('payment_method').value = paymentMethod.id
+            }
+
+            document.getElementById('form').submit();
+        })
+    </script>
+@endpush
 
 

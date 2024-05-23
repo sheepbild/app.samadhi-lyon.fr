@@ -37,7 +37,6 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
     Route::put('dashboard/account', [DashboardController::class, 'account_update'])->name('dashboard.account.update');
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
-    Route::get('dashboard/family', [DashboardController::class, 'family'])->name('dashboard.family');
     Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
 
     // Cart
@@ -52,7 +51,8 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/payment-process', [CartController::class, 'showPayment'])
         ->name('cart.payment.method');
 
-//    Route::get('/cart/{user:id}/checkout')->name('cart.checkout');
+    Route::post('/cart/{user:id}/checkout', [CartController::class, 'checkout'])
+        ->name('cart.checkout');
 
     Route::post('cart/{user:id}/reservation', [CartController::class, 'reservation'])
         ->name('cart.booklet.reservation');

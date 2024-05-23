@@ -60,7 +60,8 @@ class HomeController extends Controller
                 'participants_max' => $event->participants_max,
                 'participants' => $event->participants,
                 'start_time' => $event->start_time,
-                'end_time' => $event->end_time
+                'end_time' => $event->end_time,
+                'backgroundColor' => $event->color
             ];
         }
         return $events;
