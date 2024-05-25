@@ -1,5 +1,5 @@
 @props(['paymentMode'])
-<form method="POST" action="/{{auth()->user()->id}}/checkout">
+<form method="POST" action="/cart/{{auth()->user()->id}}/checkout" id="form">
     @csrf
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <h1 class="text-primary py-2 text-lg">{{ __('Select a Booklet collection') }}</h1>
@@ -12,15 +12,16 @@
                         id="{{$booklet->id}}"
                         name="booklet"
                         value="{{$booklet->id}}"
+                        required
                     />
                     <label class="ml-3 font-hk text-secondary" for="{{$booklet->id}}">
                         {{ $booklet->title }} ({{ $booklet->object_type }})
                     </label>
                 </div>
                 <div class="flex items-center">
-                    <h2 class="ml-3 font-hk text-primary">
+                    <label class="ml-3 font-hk text-primary" for="{{ $booklet->price_ttc}}">
                         {{ __('Price') }}: {{ round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc }}€
-                    </h2>
+                    </label>
                 </div>
             </div>
         @endforeach
@@ -46,7 +47,7 @@
             </i>
             Return to Cart
         </a>
-        <button type="submit" class="btn btn-primary">{{ __('Proceed with payment') }}</button>
+        <button type="submit" id="submit-button" class="btn btn-primary">{{ __('Proceed with payment') }}</button>
     </div>
 </form>
 

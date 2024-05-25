@@ -34,24 +34,13 @@ class HomeController extends Controller
         $allEvents = Event::all()->where('start', '>=', '2024-01-01 00:00:00');
         $events = [];
         foreach ($allEvents as $event){
-            switch ($event->discipline_type){
-                case "yoga":
-                    if (!$event->yoga) break;
-                    $title = $event->yoga->title;
-                    break;
-                case "workshop":
-                    if ($event->workshop) break;
-                    $title = $event->workshop->title;
-                    break;
-                case "training":
-                    if ($event->training) break;
-                    $title = $event->training->title;
-                    break;
-            }
-            if (!$title) continue;
+            $places = $event->participants_max-$event->participants;
+            $is_active = !($event->start < now()->format('Y-m-d h:i:s') || auth()->user()->allCarts->pluck('event_id')->contains($event->id) || $places < 1);
+            $is_grey = !($event->start < now()->format('Y-m-d h:i:s') || $places < 1);
+            $bg_color = $is_grey ? optional($event->discipline)->color : optional($event->discipline)->light_color;
             $events[] = [
                 'id' => $event->id,
-                'title' => $title,
+                'title' => optional($event->discipline)->title,
                 'discipline_type' => $event->discipline_type,
                 'start' => $event->start,
                 'start_datetime' => $event->start,
@@ -59,9 +48,14 @@ class HomeController extends Controller
                 'end_datetime' => $event->end,
                 'participants_max' => $event->participants_max,
                 'participants' => $event->participants,
+                'places' => $places,
                 'start_time' => $event->start_time,
                 'end_time' => $event->end_time,
-                'backgroundColor' => $event->color
+                'display' => 'block',
+                'is_active' => $is_active,
+                'text_color' => optional($event->discipline)->text_color,
+                'borderColor' => $bg_color,
+                'backgroundColor' => $bg_color
             ];
         }
         return $events;

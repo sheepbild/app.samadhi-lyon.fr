@@ -12,11 +12,11 @@ class ProfessionnelController extends Controller
     {
         session()->put('link', 'yoga_classes');
 
-        $event = $user->getNextEventAttribute()->first();
+        //$event = $user->getNextEventAttribute()->first();
         return view('professionnels.show', [
-            'yoga_class' => $user,
-            'yoga_classes' => User::whereNull('desactivated_at')->get()->shuffle(),
-            'event' => $event
+            'user' => $user,
+            'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
+            //'event' => $event
         ]);
 
     }

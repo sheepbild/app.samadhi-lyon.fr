@@ -65,37 +65,33 @@ class CartController extends Controller
     }
 
     public function checkout(Request $request, User $user){
-        $order =  UserBooklet::where('user_id', '=', $user->id);
         $booklet = Booklet::find($request->booklet);
-        $amount = $request->total;
+        $amount = round(($booklet->price_ttc * $booklet->tva_percent)/100) + $booklet->price_ttc;
         //Saving usersBooklets
-        //try{
-            $order->create([
+        try {
+            UserBooklet::create([
                 'user_id' => $user->id,
                 'booklet_id' => $booklet->id,
                 'sessions_used' => 0,
                 'sessions_left' => $booklet->sessions_nb,
-                'session_total' => $booklet->sessions_nb,
+                'sessions_total' => $booklet->sessions_nb,
                 'payment_mode_id' => 7,
                 'tva_percent' => $booklet->tva_percent,
                 'price_ttc' => $booklet->price_ttc,
                 'validity_numero' => $booklet->validity_numero,
                 'validity_period' => $booklet->validity_period,
             ]);
-
-            if(!is_null($request->payment_method)) {
+            if (!is_null($request->payment_method)) {
                 $user->charge($amount, $request->payment_method);
             } else {
-                return redirect()->back()->with('error', __('The card credentials are incorrect'));
-            }
-            return redirect()->route('cart.payment.method')
-                ->with([
+                redirect()->back()->with([
                     'option' => 'use',
                     'message' => 'The payment was successful!'
                 ]);
-        /*} catch (\Exception $e){
+            }
+        } catch (\Exception $e){
             return redirect()->back()->with('error', __('Could\'nt make the payment'));
-        }*/
+        }
     }
 
     public function reservation(User $user){

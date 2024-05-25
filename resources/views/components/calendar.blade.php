@@ -31,8 +31,8 @@
                             return userCarts[i].status;
                         }
                     }
-                    return true;
                 @endif
+                return false;
             }
             //import frLocale from '@fullcalendar/core/locales/fr';
             //import enLocale from '@fullcalendar/core/locales/en';
@@ -59,20 +59,25 @@
                     if(!checkEvent(info.event._def.publicId)) {
                         switch (getEventStatus(info.event._def.publicId)){
                             case 'delivered':
-                                booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg><span style="vertical-align: middle; display: inline-block;">{{ __('Already booked') }}</span>`;
+                                booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
+                                            <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                            </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">{{ __('Already booked') }}</span>
+                                            </div>`;
                                 break;
                             case 'new':
-                                booked_str = `<svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="orange" class="w-5 h-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg><span style="vertical-align: middle; display: inline-block; color: orange;">{{ __('Pending on Cart') }}</span>`;
+                                booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
+                                <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
+                                </div>`;
                                 break
                         }
                     }
+                    let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
-                            <div style="overflow: hidden; font-size: 12px; position: relative; cursor: pointer;
+                            <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
                             font-family: 'Inter', sans-serif;">
                             <div> <strong>${info.event.title}</strong> </div>
                             <div>${info.event.start.toLocaleDateString(
@@ -98,8 +103,8 @@
                     }
                 },
                 eventClick: function(info) {
-                    let places = info.event.extendedProps.participants_max-info.event.extendedProps.participants;
-                     if (info.event.start >= date && checkEvent(info.event._def.publicId) && places > 0){
+                    let places = info.event.extendedProps.places;
+                     if (info.event.extendedProps.is_active){
                          Swal.fire({
                              title: "{{ __('Do you want to make a reservation?') }}",
                              html:`{{ __('You will be prompted to connect and confirm!') }}
