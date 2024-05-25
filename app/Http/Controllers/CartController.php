@@ -66,13 +66,13 @@ class CartController extends Controller
 
     public function checkout(Request $request, User $user){
         $order =  UserBooklet::where('user_id', '=', $user->id);
-        $booklet = Booklet::find($request->id);
+        $booklet = Booklet::find($request->booklet);
         $amount = $request->total;
         //Saving usersBooklets
-        try{
+        //try{
             $order->create([
                 'user_id' => $user->id,
-                'booklet' => $booklet->id,
+                'booklet_id' => $booklet->id,
                 'sessions_used' => 0,
                 'sessions_left' => $booklet->sessions_nb,
                 'session_total' => $booklet->sessions_nb,
@@ -93,9 +93,9 @@ class CartController extends Controller
                     'option' => 'use',
                     'message' => 'The payment was successful!'
                 ]);
-        } catch (\Exception $e){
+        /*} catch (\Exception $e){
             return redirect()->back()->with('error', __('Could\'nt make the payment'));
-        }
+        }*/
     }
 
     public function reservation(User $user){

@@ -102,7 +102,9 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            {{ $therapie->prof->name }}
+                            <a href="{{ route('professionnels.show', $therapie->prof->id) }}" target="_blank">
+                                {{ $therapie->prof->name }}
+                            </a>
                         </p>
                     </div>
                     <div class="flex pb-5">

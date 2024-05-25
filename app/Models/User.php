@@ -85,6 +85,12 @@ class User extends Authenticatable
         );
     }
 
+    public function getNextEventAttribute(){
+        return $this->events->where('start', '>=', now())
+            ->sortBy('start_time')
+            ->take(1);
+    }
+
     public function family() {
         return $this->belongsToMany(
             User::class,

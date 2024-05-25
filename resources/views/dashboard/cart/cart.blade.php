@@ -189,12 +189,14 @@
                                     <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
                                 </div>
                             @endif
+                            {{--
                             <div
                                 class="flex justify-between border-b border-grey-darker pt-2 pb-1"
                             >
                                 <span class="font-hk text-secondary">{{ __('Active booklets') }}</span>
                                 <span class="font-hk text-secondary">{{ \App\Models\Booklet::orderByDesc('title')->first()->title }}</span>
                             </div>
+                            --}}
                             <div class="flex justify-between pt-3">
                                 <span class="font-hkbold text-secondary">Total</span>
                                 <span class="font-hkbold text-secondary">1 {{ __('Yoga Booklet') }}</span>

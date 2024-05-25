@@ -7,6 +7,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfessionnelController;
 use App\Http\Controllers\TherapiesController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\WorkshopController;
@@ -75,6 +76,8 @@ Route::get('test', [CarryAllController::class, 'test'])->name('test');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('about', [HomeController::class, 'about'])->name('about');
+
+Route::get('professionnels/{user:id}', [ProfessionnelController::class, 'show'])->name('professionnels.show');
 
 Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
 Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
