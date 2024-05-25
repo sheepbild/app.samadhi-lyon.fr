@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
+use App\Repositories\EventRepository;
 use Illuminate\Http\Request;
 use App\Models\Yoga;
 class YogaController extends Controller
@@ -20,10 +22,15 @@ class YogaController extends Controller
         session()->put('link', 'yoga_classes');
 
         $event = $yoga_class->getNextEventAttribute()->first();
-//        dd($event);
+
+        $allEvents = Event::where('start', '>=', '2024-01-01 00:00:00')->where('discipline_type', 'yoga')->where('discipline_id', $yoga_class->id)->get();
+
+        $events = EventRepository::generate_calendar($allEvents);
+
         return view('yoga_classes.show', [
             'yoga_class' => $yoga_class,
             'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
+            'events' => $events,
             'event' => $event
         ]);
 

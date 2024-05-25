@@ -7,35 +7,6 @@
             const calendarEl = document.getElementById('calendar');
             //get current date
             const date = new Date();
-            //check if the event is on the users cart and if that event is cancelled
-            function checkEvent(id){
-                @if(auth()->user())
-                    //get a json list of all the carts from user
-                    var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
-                    for(var i = 0; i < userCarts.length ; i++){
-                        if(userCarts[i].event_id == id){
-                            if(userCarts[i].status != 'cancel'){
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                @endif
-            }
-            function getEventStatus(id){
-                @if(auth()->user())
-                    //get a json list of all the carts from user
-                    var userCarts = <?php echo json_encode(auth()->user()->allCarts, JSON_HEX_TAG);?>;
-                    for(var i = 0; i < userCarts.length; i++){
-                        if(userCarts[i].event_id == id){
-                            return userCarts[i].status;
-                        }
-                    }
-                @endif
-                return false;
-            }
-            //import frLocale from '@fullcalendar/core/locales/fr';
-            //import enLocale from '@fullcalendar/core/locales/en';
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 locale: '{{ session('lang') }}',
                 initialView: 'dayGridMonth',
@@ -56,23 +27,30 @@
                 events: @json($events),
                 eventContent: function(info){
                     let booked_str = '';
-                    if(!checkEvent(info.event._def.publicId)) {
-                        switch (getEventStatus(info.event._def.publicId)){
-                            case 'delivered':
-                                booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
-                                            <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                            </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">{{ __('Already booked') }}</span>
-                                            </div>`;
-                                break;
-                            case 'new':
-                                booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
-                                <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
-                                </div>`;
-                                break
-                        }
+                    switch (info.event.extendedProps.status){
+                        case 'delivered':
+                            let phrase = '';
+                            if(info.event.start < date) {
+                                phrase = "{{ __('You were present') }}"
+                            } else {
+                                phrase = "{{ __('Already booked') }}"
+                            }
+                            booked_str = `<div style="background-color:white; padding:3px; border-radius:5px; width:min-content; margin:3px;">
+                                        <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">`+ phrase +`</span>
+                                        </div>`;
+                            break;
+                        case 'new':
+                            booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
+                            <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
+                            </div>`;
+                            break
+                        default :
+                            booked_str = '';
+                            break;
                     }
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {

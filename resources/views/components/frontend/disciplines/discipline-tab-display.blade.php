@@ -1,4 +1,4 @@
-@props(['discipline'])
+@props(['discipline', 'events'])
 <div class="pb-16 sm:pb-20 md:pb-24" id="tabs-more">
     <div class="tabs flex flex-col sm:flex-row" role="tablist">
         <span
@@ -29,7 +29,7 @@
             role="tabpanel">
 
             <div class="mx-auto w-5/6 text-center sm:text-left">
-                <x-frontend.disciplines.schedule :discipline="$discipline"></x-frontend.disciplines.schedule>
+                <x-frontend.disciplines.schedule :discipline="$discipline" :events="$events"></x-frontend.disciplines.schedule>
             </div>
         </div>
         <div

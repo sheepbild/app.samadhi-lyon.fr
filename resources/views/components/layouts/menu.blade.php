@@ -45,16 +45,16 @@
                             {{ __('Current Classes') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('6') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
                                         class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }}
-                                        @if($yoga->following_events->count())
+                                        @if($yoga->auto_following_events)
                                             <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                                {{ $yoga->following_events->count() }}
+                                                {{ $yoga->auto_following_events }}
                                             </span>
                                         @endif
                                     </a>
@@ -67,7 +67,7 @@
                             {{ __('Most Popular') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->shuffle()->take('6') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
