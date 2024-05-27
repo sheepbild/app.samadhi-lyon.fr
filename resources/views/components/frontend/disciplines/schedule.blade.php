@@ -10,11 +10,11 @@
         @if(get_class($discipline) == 'App\Models\Therapie')
             @foreach($discipline->prof->slots as $slot)
                 @php
-                    $slots['title'] = $discipline->title;
+                    $slot['title'] = $discipline->title;
                     $slots[] = $slot;
                 @endphp
             @endforeach
-            <x-frontend.disciplines.therapies.therapies-calendar :slots="$slots"/>
+                <x-frontend.disciplines.therapies.therapies-calendar :slots="$slots"/>
         @else
             <x-calendar :events="$events"/>
         @endif
