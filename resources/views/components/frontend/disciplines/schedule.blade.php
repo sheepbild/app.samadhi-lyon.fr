@@ -11,6 +11,7 @@
             @foreach($discipline->prof->slots as $slot)
                 @php
                     $slot['title'] = $discipline->title;
+                    $slot['slot_duration'] = $discipline->duree_seance;
                     $slots[] = $slot;
                 @endphp
             @endforeach
