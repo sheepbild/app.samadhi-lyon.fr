@@ -4,6 +4,7 @@
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', function (){
+            //Generate slots options
             function generateSlots(startTime, endTime, duration) {
                 //Converts into js datetime type
                 const start = new Date(`1970-01-01T${startTime}`);
@@ -29,6 +30,8 @@
                 return slots;
             }
 
+
+            //Change the format of the time
             function formatTime(date) {
                 const hours = date.getHours();
                 const minutes = date.getMinutes();
@@ -61,7 +64,7 @@
                 allDaySlot: false,
                 events: @json($slots),
                 eventContent: function(info){
-                    console.log(info.event);
+                    // console.log(info.event);
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
@@ -108,24 +111,25 @@
                     //getting the slots
                     let slotTimes = generateSlots(info.event.extendedProps.start_time, info.event.extendedProps.end_time, info.event.extendedProps.slot_duration);
                     //Calendar with inputs
-                    const { value: slot } = Swal.fire({
+                    Swal.fire({
                         title: "{{ __('Do you want to make a reservation?') }}",
-                        html:`{{ __('You will be prompted to connect and confirm!') }}
-                        <br> {{ __('Free Places') }}:
-                         ${places}`,
+                        html:`{{ __('You will be prompted to connect and confirm!') }}`,
                         input: 'select',
                         inputOptions: slotTimes,
                         inputPlaceholder: "{{ __('Select an available hour slot') }}",
                         confirmButtonColor: "#3085d6",
                         confirmButtonText: "{{ __('Make a reservation') }}",
                     }).then((result) => {
-                        if (result.isConfirmed) { //Book and pay
+                        if (result.isConfirmed) { //Book
                             // Accessing the properties of the `info` variable
                             console.log(info.event._def);
+                            console.log(result);
                             // If you want to access the model : info.event.extendedProps;
                             const modelId = info.event._def.publicId;
+                            const slotValue = result.value;
+                            const durationValue = info.event.extendedProps.slot_duration;
                             // Redirecting to the cart page with modelId
-                            window.open('/cart?modele=' + modelId +'&go_to_cart=1', "_blank")
+                            // window.open('/cart?modele=' + modelId +'&slot='+ slotValue + '&duration=' + durationValue +'&go_to_cart=1' , "_blank")
                         }
                     });
                 }
