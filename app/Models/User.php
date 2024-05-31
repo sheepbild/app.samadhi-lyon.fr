@@ -85,6 +85,10 @@ class User extends Authenticatable
         );
     }
 
+    public function slots(){
+        return $this->hasMany(Slot::class, 'user_id');
+    }
+
     public function getNextEventAttribute(){
         return $this->events->where('start', '>=', now())
             ->sortBy('start_time')

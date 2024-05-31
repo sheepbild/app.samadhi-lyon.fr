@@ -8,8 +8,8 @@ class EventRepository {
         $events = [];
         foreach ($allEvents as $event){
             $places = $event->participants_max-$event->participants;
-
-            $cart = auth()->user()->allCarts->where('event_id', $event->id)->first();
+            //If there's no one logged in, then the cart is null
+            $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
             $is_active = !($event->start < now()->format('Y-m-d H:i:s') || $cart || $places < 1);
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
 
