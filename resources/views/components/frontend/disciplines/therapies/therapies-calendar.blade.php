@@ -1,4 +1,4 @@
-@props(['slots'])
+@props(['slots', 'events'])
 <div id="calendar"></div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
@@ -21,8 +21,14 @@
                     //Adding the hours and minutes if needed
                     next.setHours(next.getHours() + durationHours);
                     next.setMinutes(next.getMinutes() + durationMinutes);
+                    let currentTimeStamp = current.getTime();
+                    let nextTimeStamp = next.getTime();
                     //Goes and changes the format for readability
-                    slots.push(`${formatTime(current)} - ${formatTime(next)}`);
+                    slots.push({
+                        time: `${formatTime(current)} - ${formatTime(next)}`,
+                        startTimeStamp: `${currentTimeStamp}`,
+                        endTimeStamp: `${nextTimeStamp}`
+                    });
                     //changes the current time so it progresses
                     current = next;
                 }
@@ -64,7 +70,7 @@
                 allDaySlot: false,
                 events: @json($slots),
                 eventContent: function(info){
-                    // console.log(info.event);
+                    console.log(info.event);
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
@@ -108,28 +114,35 @@
                 },
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
-                    //getting the slots
+                    // Getting the slots
                     let slotTimes = generateSlots(info.event.extendedProps.start_time, info.event.extendedProps.end_time, info.event.extendedProps.slot_duration);
+                    // Extract the time attribute from slotTimes
+                    const inputOptions = slotTimes.reduce((options, slot) => {
+                        options[slot.time] = slot.time;
+                        return options;
+                    }, {});
                     //Calendar with inputs
                     Swal.fire({
                         title: "{{ __('Do you want to make a reservation?') }}",
                         html:`{{ __('You will be prompted to connect and confirm!') }}`,
                         input: 'select',
-                        inputOptions: slotTimes,
+                        inputOptions: inputOptions,
                         inputPlaceholder: "{{ __('Select an available hour slot') }}",
                         confirmButtonColor: "#3085d6",
                         confirmButtonText: "{{ __('Make a reservation') }}",
                     }).then((result) => {
                         if (result.isConfirmed) { //Book
                             // Accessing the properties of the `info` variable
-                            console.log(info.event._def);
-                            console.log(result);
                             // If you want to access the model : info.event.extendedProps;
+                            // Get the parameters to send
                             const modelId = info.event._def.publicId;
-                            const slotValue = result.value;
-                            const durationValue = info.event.extendedProps.slot_duration;
+                            const disciplineId = info.event.extendedProps.discipline_id;
+                            // Get the selected object and extract the time stamps
+                            const selectedSlot = slotTimes.find(slot => slot.time === result.value);
+                            const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
+                            const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
                             // Redirecting to the cart page with modelId
-                            // window.open('/cart?modele=' + modelId +'&slot='+ slotValue + '&duration=' + durationValue +'&go_to_cart=1' , "_blank")
+                            window.open('/cart?modele=' + modelId + '&discipline='+ disciplineId +'&start='+ startTimeStamp + '&end=' + endTimeStamp + '&go_to_cart=1' , "_blank")
                         }
                     });
                 }

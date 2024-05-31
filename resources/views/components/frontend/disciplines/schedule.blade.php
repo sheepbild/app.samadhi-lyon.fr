@@ -12,6 +12,7 @@
                 @php
                     $slot['title'] = $discipline->title;
                     $slot['slot_duration'] = $discipline->duree_seance;
+                    $slot['discipline_id'] = $discipline->id;
                     $slots[] = $slot;
                 @endphp
             @endforeach

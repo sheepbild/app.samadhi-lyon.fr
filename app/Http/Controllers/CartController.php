@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booklet;
+use App\Models\Event;
 use App\Models\PaymentMode;
 use App\Models\Cart;
+use App\Models\Slot;
 use App\Models\User;
 use App\Models\UserBooklet;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
 use mysql_xdevapi\Exception;
 
 class CartController extends Controller
@@ -17,7 +20,15 @@ class CartController extends Controller
     {
         if(request('modele')){
             $id = request('modele');
-            $this->store($id);
+            if (request('start') && request('end') && request('discipline')){
+                //Capturing all the parameters
+                $discipline = request('discipline');
+                $start = request('start');
+                $end = request('end');
+                $this->storeSlot($id, $discipline ,$start, $end);
+            } else{
+                $this->store($id);
+            }
         }
         if(request('go_to_cart')) {
             return view('dashboard.cart.cart');
@@ -37,7 +48,6 @@ class CartController extends Controller
     {
         return view('dashboard.cart.chose-booklet');
     }
-
     public function showPayment(){
         if (request()->session()->get('option') == 'use'){
             session()->keep(['option']);
@@ -139,6 +149,64 @@ class CartController extends Controller
             return redirect()->route('cart')->with('error', 'This item has already been added');
         }
         return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
+    }
+
+    public function storeSlot(int $id, int $discipline, string $start, string $end){
+        // Get the slot object
+        $slot = Slot::find($id);
+
+        // Create a new event for the therapy
+        // REMIDER: NEED TO FIX THE TIMEZONE
+        Event::create([
+            'place_id' => $slot->place_id,
+            'discipline_id' => $discipline,
+            'discipline_type' => 'therapie',
+            'date' => date('Y-m-d', $start),
+            'start_time' => date('Y-m-d H:i:s', $start),
+            'end_time' => date('Y-m-d H:i:s', $end),
+            'start' => date('H:i:s', $start),
+            'end' => date('H:i:s', $start),
+            'participants' => 1,
+            'presents' => 0,
+            'max_participants' => 1
+        ]);
+        // Separate the slot
+        // If the first slot is picked
+        if (date('H:i:s', $slot->start) == date('H:i:s', $start)){
+            // Updating
+            $slot->update([
+                'start' => date('Y-m-d H:i:s', $end) ,
+                'start_time' => date('H:i:s', $end)
+            ]);
+        }
+        // If the last slot is picked
+        else if (date('H:i:s', $slot->end) == date('H:i:s', $end)){
+            // Updating
+            $slot->update([
+                'end' => date('Y-m-d H:i:s', $start) ,
+                'end_time' => date('H:i:s', $start)
+            ]);
+        }
+        // If an intermediate slot is picked
+        else {
+            //Creating other half
+            Slot::create([
+                'place_id' => $slot->place_id,
+                'user_id' => $slot->user_id,
+                'date' => $slot->date,
+                'start_time' => date('H:i:s', $end),
+                'end_time' => $slot->end_time,
+                'start' => date('Y-m-d H:i:s', $end) ,
+                'end' => $slot->end
+            ]);
+
+            // Updating
+            $slot->update([
+                'end' => date('Y-m-d H:i:s', $start) ,
+                'end_time' => date('H:i:s', $start)
+            ]);
+
+        }
     }
 
     public function destroy(Cart $cart){
