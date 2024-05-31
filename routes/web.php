@@ -39,6 +39,7 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::put('dashboard/account', [DashboardController::class, 'account_update'])->name('dashboard.account.update');
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
     Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
+    Route::get('dashboard/family', [DashboardController::class, 'family'])->name('dashboard.family');
 
     // Cart
     Route::get('/cart', [CartController::class, 'cart'])->name('cart');

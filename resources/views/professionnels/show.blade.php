@@ -32,7 +32,7 @@
                             </a
                             >
                             <span class="px-2 font-hk text-base text-white">•</span>
-                            <span class="font-hk text-base text-white">{{ $user->title }}</span>
+                            <span class="font-hk text-base text-white">{{ $user->name }}</span>
                         </div>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                         <div
                             class="aspect-w-1 aspect-h-1 relative flex items-center justify-center rounded border border-grey bg-v-pink"
                         >
-                            <img class="object-cover" alt="{{ $user->title }}" :src="selectedImage"/>
+                            <img class="object-cover" alt="{{ $user->name }}" :src="selectedImage"/>
                         </div>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                     <div class="mb-8 border-b border-grey-dark">
                         <div class="flex items-center">
                             <h2 class="font-butler text-3xl md:text-4xl lg:text-4.5xl">
-                                {{ $user->title }}
+                                {{ $user->name }}
                             </h2>
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
@@ -94,14 +94,6 @@
                             {{ $user->prof->name }}
                         </p>
                     </div>--}}
-                    <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            @if($user->duration)
-                                {{ \App\Repositories\Utils::formatTime($user->duration) }}
-                            @endif
-                        </p>
-                    </div>
                     @if($user->is_for_children || $user->is_for_adults)
                         <div class="flex pb-5">
                             <p class="font-hk text-secondary">

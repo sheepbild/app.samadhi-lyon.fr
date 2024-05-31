@@ -166,7 +166,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie" :events="[]"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">

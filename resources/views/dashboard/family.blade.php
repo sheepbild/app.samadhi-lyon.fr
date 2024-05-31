@@ -55,8 +55,9 @@
                                 >
                                     <span
                                         class="font-hkbold block pt-3 pb-2 text-center text-sm uppercase text-secondary sm:hidden"
-                                    >{{ __('Date') }}</span
                                     >
+                                        {{ __('Date') }}
+                                    </span>
                                     <span class="mt-2 font-hk text-base text-secondary"
                                     >{{ $member->age }} {{ __('years old') }}</span
                                     >
