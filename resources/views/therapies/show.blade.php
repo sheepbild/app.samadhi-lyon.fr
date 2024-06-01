@@ -166,7 +166,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie" :events="$events"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
@@ -179,7 +179,7 @@
                         {{ __('Discover other disciplines that may interest you') }}
                     </p>
                 </div>
-                <x-frontend.disciplines.discipline-carousel :disciplines="$therapies"/>
+                <x-frontend.disciplines.discipline-carousel :disciplines="$therapies" />
             </div>
         </div>
 

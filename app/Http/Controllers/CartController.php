@@ -151,62 +151,69 @@ class CartController extends Controller
         return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }
 
-    public function storeSlot(int $id, int $discipline, string $start, string $end){
-        // Get the slot object
-        $slot = Slot::find($id);
-
-        // Create a new event for the therapy
-        // REMIDER: NEED TO FIX THE TIMEZONE
-        Event::create([
-            'place_id' => $slot->place_id,
-            'discipline_id' => $discipline,
-            'discipline_type' => 'therapie',
-            'date' => date('Y-m-d', $start),
-            'start_time' => date('Y-m-d H:i:s', $start),
-            'end_time' => date('Y-m-d H:i:s', $end),
-            'start' => date('H:i:s', $start),
-            'end' => date('H:i:s', $start),
-            'participants' => 1,
-            'presents' => 0,
-            'max_participants' => 1
-        ]);
-        // Separate the slot
-        // If the first slot is picked
-        if (date('H:i:s', $slot->start) == date('H:i:s', $start)){
-            // Updating
-            $slot->update([
-                'start' => date('Y-m-d H:i:s', $end) ,
-                'start_time' => date('H:i:s', $end)
-            ]);
-        }
-        // If the last slot is picked
-        else if (date('H:i:s', $slot->end) == date('H:i:s', $end)){
-            // Updating
-            $slot->update([
-                'end' => date('Y-m-d H:i:s', $start) ,
-                'end_time' => date('H:i:s', $start)
-            ]);
-        }
-        // If an intermediate slot is picked
-        else {
-            //Creating other half
-            Slot::create([
+    public function storeSlot(int $id, int $discipline, string $start, string $end)
+    {
+        try {
+            // Get the slot object
+            $slot = Slot::find($id);
+            // Create a new event for the therapy
+            // REMIDER: NEED TO FIX THE TIMEZONE
+            //Js timestamps are milliseconds, php are seconds, divide by 1000 to get the real time
+            // TODO: Set the timezone to france, for know i just subtracted the difference between timezones
+            Event::create([
                 'place_id' => $slot->place_id,
-                'user_id' => $slot->user_id,
-                'date' => $slot->date,
-                'start_time' => date('H:i:s', $end),
-                'end_time' => $slot->end_time,
-                'start' => date('Y-m-d H:i:s', $end) ,
-                'end' => $slot->end
+                'discipline_id' => $discipline,
+                'discipline_type' => 'therapie',
+                'date' => date('Y-m-d', $start/1000-21600),
+                'start' => date('Y-m-d H:i:s', $start/1000-21600),
+                'end' => date('Y-m-d H:i:s', $end/1000-21600),
+                'start_time' => date('H:i:s', $start/1000-21600),
+                'end_time' => date('H:i:s', $end/1000-21600),
+                'participants' => 1,
+                'presents' => 0,
+                'participants_max' => 1
             ]);
 
-            // Updating
-            $slot->update([
-                'end' => date('Y-m-d H:i:s', $start) ,
-                'end_time' => date('H:i:s', $start)
-            ]);
+            // Separate the slot
+            // If the first slot is picked
+            if ($slot->start == date('Y-m-d H:i:s', $start/1000-21600)){
+                // Updating
+                $slot->update([
+                    'start' => date('Y-m-d H:i:s', $end/1000-21600) ,
+                    'start_time' => date('H:i:s', $end/1000-21600)
+                ]);
+            }
+            // If the last slot is picked
+            else if ($slot->end == date('Y-m-d H:i:s', $end/1000-21600)){
+                // Updating
+                $slot->update([
+                    'end' => date('Y-m-d H:i:s', $start/1000-21600) ,
+                    'end_time' => date('H:i:s', $start/1000-21600)
+                ]);
+            }
+            // If an intermediate slot is picked
+            else {
+                //Creating other half
+                Slot::create([
+                    'place_id' => $slot->place_id,
+                    'user_id' => $slot->user_id,
+                    'date' => $slot->date,
+                    'start_time' => date('H:i:s', $end/1000-21600),
+                    'end_time' => $slot->end_time,
+                    'start' => date('Y-m-d H:i:s', $end/1000-21600) ,
+                    'end' => $slot->end
+                ]);
 
+                // Updating
+                $slot->update([
+                    'end' => date('Y-m-d H:i:s', $start/1000-21600) ,
+                    'end_time' => date('H:i:s', $start/1000-21600)
+                ]);
+            }
+        } catch (\Exception $e){
+            return back()->with('error', __('Could\'nt make the reservation'));
         }
+        return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }
 
     public function destroy(Cart $cart){
