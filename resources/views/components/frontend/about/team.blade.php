@@ -5,7 +5,7 @@
         Notre équipe
     </h3>
     <p class="pt-3 pb-12 font-hk text-secondary sm:pt-5 sm:pb-16 md:text-lg">
-        Une équipe de 15 professeurs et thérapeutes sont présents pour vous accompagner sur le chemin de l'équilibre et du développement personnel.
+        Notre équipe de {{ \App\Models\User::where('is_professeur', 1)->get()->count() }} professeurs et thérapeutes sont présents pour vous accompagner sur le chemin de l'équilibre et du développement personnel.
     </p>
     <div class="flex flex-wrap justify-between sm:-mx-5 lg:-mx-3 xl:-mx-4">
         @foreach(\App\Models\User::where('is_professeur', 1)->get()->shuffle() as $user)

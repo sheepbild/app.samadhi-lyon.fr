@@ -83,7 +83,7 @@
                     </div>
                     @if($discipline->following_events)
                         <div class="font-hk text-sm text-secondary">
-                            {{ $discipline->following_events->count() }} {{ __('next courses') }}
+                            {{ $discipline->following_events->count() }} {{ __('incoming courses') }}
                         </div>
                     @endif
                 </div>

@@ -14,11 +14,11 @@
 
     <a href="/cart/chose-booklet"
        class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk">
-        {{ __('Shipping method') }}
+        {{ __('Choose a booklet') }}
     </a>
     <i class="bx bx-chevron-right text-sm text-secondary px-2"></i>
 
-    <a href="/cart/payment-method"
+    <a
        class="transition-all border-b border-transparent hover:border-primary text-sm text-secondary hover:text-primary font-hk">
         {{ __('Payment method') }}
     </a>

@@ -16,7 +16,17 @@ class Event extends Model
     protected $connection = 'objects';
 
     public function discipline(){
-        return $this->belongsTo(Yoga::class, 'discipline_id');
+        if($this->discipline_type == 'yoga') {
+            return $this->belongsTo(Yoga::class, 'discipline_id');
+        } elseif($this->discipline_type == 'therapie') {
+            return $this->belongsTo(Therapie::class, 'discipline_id');
+        } elseif($this->discipline_type == 'training') {
+            return $this->belongsTo(Training::class, 'discipline_id');
+        } elseif($this->discipline_type == 'workshop') {
+            return $this->belongsTo(Workshop::class, 'discipline_id');
+        } else {
+            return null;
+        }
     }
 
     public function yoga(){

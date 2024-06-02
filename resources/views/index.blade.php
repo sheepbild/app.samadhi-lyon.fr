@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Yoga et Thérapies douces')
+
 @section('content')
     <div><!-- unibeautify:enable -->
         <div class="container" x-data x-init="collectionSliders">
@@ -52,7 +54,7 @@
                             Yogas & Pilates
                         </h3>
                         <p class="font-hk text-base tracking-wide text-secondary-lighter">
-                            {{ __('Faire une réservation !') }}
+                            {{ __('Parcourez le calendrier') }}
                         </p>
                     </div>
                 </div>
@@ -70,7 +72,7 @@
                             Therapies
                         </h3>
                         <p class="font-hk text-base tracking-wide text-secondary-lighter">
-                            Faire une réservation !
+                            Découvrez nos thérapeutes talentueux
                         </p>
                     </div>
                 </div>
@@ -85,10 +87,10 @@
                     </div>
                     <div class="ml-6 md:mt-3 lg:mt-0">
                         <h3 class="font-hk text-xl font-semibold tracking-wide text-primary">
-                            {{ __('Trainings') }}
+                            {{ __('Workshops') }}
                         </h3>
                         <p class="font-hk text-base tracking-wide text-secondary-lighter">
-                            Vérifiez les cours !
+                            Inscrivez vos enfants le mercredi matin !
                         </p>
                     </div>
                 </div>
