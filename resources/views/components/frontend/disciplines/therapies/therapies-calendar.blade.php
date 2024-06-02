@@ -1,4 +1,4 @@
-@props(['slots', 'events'])
+@props(['slots'])
 <div id="calendar"></div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
@@ -7,8 +7,8 @@
             //Generate slots options
             function generateSlots(startTime, endTime, duration) {
                 //Converts into js datetime type
-                const start = new Date(`1970-01-01T${startTime}`);
-                const end = new Date(`1970-01-01T${endTime}`);
+                const start = new Date(startTime);
+                const end = new Date(endTime);
                 const [durationHours, durationMinutes] = duration.split(':').map(Number);
                 //create the slots array
                 const slots = [];
@@ -26,18 +26,17 @@
                     //Goes and changes the format for readability
                     slots.push({
                         time: `${formatTime(current)} - ${formatTime(next)}`,
-                        startTimeStamp: `${currentTimeStamp}`,
-                        endTimeStamp: `${nextTimeStamp}`
+                        startTimeStamp: currentTimeStamp,
+                        endTimeStamp: nextTimeStamp
                     });
                     //changes the current time so it progresses
                     current = next;
                 }
-                //at the end it has a collection of all the diferrent times for the class
+                //at the end it has a collection of all the different times for the class
                 return slots;
             }
 
-
-            //Change the format of the time
+            // Change the format for the view page
             function formatTime(date) {
                 const hours = date.getHours();
                 const minutes = date.getMinutes();
@@ -70,7 +69,7 @@
                 allDaySlot: false,
                 events: @json($slots),
                 eventContent: function(info){
-                    console.log(info.event);
+                    // console.log(info.event);
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
@@ -115,7 +114,7 @@
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
                     // Getting the slots
-                    let slotTimes = generateSlots(info.event.extendedProps.start_time, info.event.extendedProps.end_time, info.event.extendedProps.slot_duration);
+                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.slot_duration);
                     // Extract the time attribute from slotTimes
                     const inputOptions = slotTimes.reduce((options, slot) => {
                         options[slot.time] = slot.time;
