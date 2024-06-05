@@ -47,19 +47,19 @@
                                 class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
                             >
                                 <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-center pb-4 w-1/4 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/4 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                 >
                                     <p
                                         class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                     >
-                                        {{ __('Product Name') }}
+                                        {{ __('Name') }}
                                     </p>
                                     <span class="mt-2 font-hk text-base text-secondary"
                                     >{{ $member->name }}</span
                                     >
                                 </div>
                                 <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-center pb-4 w-1/4 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/4 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                 >
                                     <p
                                         class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -71,7 +71,7 @@
                                     </span>
                                 </div>
                                 <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-center pb-4 w-1/4 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/4 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                 >
                                     <p
                                         class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -83,7 +83,7 @@
                                     </span>
                                 </div>
                                 <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-center pb-4 w-1/4 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/4 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                 >
                                     <p
                                         class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"

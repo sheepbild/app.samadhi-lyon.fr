@@ -18,7 +18,7 @@
                 {{ __('For adults only') }}
             @endif
         </p>
-        <a href="/therapies" class="group flex items-center pt-5">
+        <a href="{{ route('workshops.show', $obj->id) }}" class="group flex items-center pt-5">
             <div
                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white p-2"
             >

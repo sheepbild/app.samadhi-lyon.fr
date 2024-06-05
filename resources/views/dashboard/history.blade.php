@@ -109,8 +109,12 @@
                                     @endif
                                 </div>
                                 @if($reservation->start > now())
-                                    <a href="/collection-grid" class="btn btn-primary whitespace-nowrap">
-                                        {{ __('Cancel') }}
+                                    <a title="{{ __('Voir plus') }}" class="mt-2 font-hk text-secondary" target="_blank">
+                                        <img
+                                            src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
+                                            class="h-6 w-6 mx-auto"
+                                            alt="{{ __('Voir plus') }}"
+                                        />
                                     </a>
                                 {{--@else
                                     <a href="/collection-grid" class="btn btn-primary whitespace-nowrap">

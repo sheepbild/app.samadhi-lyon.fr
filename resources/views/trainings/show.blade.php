@@ -140,7 +140,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$object" :events="events"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$object" :events="$events"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
