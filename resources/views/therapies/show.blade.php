@@ -110,8 +110,8 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            @if($therapie->duration)
-                                {{ \App\Repositories\Utils::formatTime($therapie->duration) }}
+                            @if($therapie->duree_seance)
+                                {{ \App\Repositories\Utils::formatTime($therapie->duree_seance) }}
                             @endif
                         </p>
                     </div>

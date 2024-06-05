@@ -19,6 +19,7 @@ class TherapiesController extends Controller
         ]);
     }
 
+    //Show
     public function show(Therapie $therapie)
     {
         session()->put('link', 'therapies');
