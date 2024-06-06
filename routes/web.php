@@ -73,7 +73,7 @@ Route::get('/', function () {
     else return redirect(route('home'));
 });
 
-Route::get('test', [CarryAllController::class, 'test'])->name('test');
+//Route::get('test', [CarryAllController::class, 'test'])->name('test');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('about', [HomeController::class, 'about'])->name('about');

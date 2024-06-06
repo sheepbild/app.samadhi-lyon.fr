@@ -15,6 +15,7 @@ class EventRepository {
 
             $bg_color = $is_grey ? optional($event->discipline)->light_color : optional($event->discipline)->color;
             $status = optional($cart)->status;
+
             $events[] = [
                 'id' => $event->id,
                 'title' => optional($event->discipline)->title,

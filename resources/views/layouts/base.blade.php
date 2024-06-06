@@ -58,6 +58,17 @@
 
         <meta name="twitter:site" content="@tailwindmade" />
 
+        <style>
+            .fc-timegrid-slot {
+                height: 3em !important;
+                border-bottom: 0 !important;
+            }
+            .fc .fc-non-business {
+                background: var(--fc-non-business-color);
+                display: none !important;
+            }
+        </style>
+
         <!-- jQuery script-->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 

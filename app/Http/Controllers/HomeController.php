@@ -8,6 +8,7 @@ use App\Models\TherapieCategorie;
 use App\Models\Therapie;
 use App\Models\Yoga;
 use App\Repositories\EventRepository;
+use DateTime;
 
 class HomeController extends Controller
 {
@@ -32,7 +33,9 @@ class HomeController extends Controller
     }
 
     public function loadEvents(){
-        $allEvents = Event::all()->where('start', '>=', '2024-01-01 00:00:00');
+        $dt = new DateTime();
+        $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
+        $allEvents = Event::all()->where('start', '>=', $date);
 
         $events = EventRepository::generate_calendar($allEvents);
 

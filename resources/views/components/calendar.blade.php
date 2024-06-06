@@ -8,8 +8,22 @@
             //get current date
             const date = new Date();
             const calendar = new FullCalendar.Calendar(calendarEl, {
+                schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
-                initialView: 'dayGridMonth',
+                initialView: 'timeGridWeek',
+                minTime: '08:00:00',
+                maxTime: '21:00:00',
+                headerToolbar: {
+                    left: 'prev,next',
+                    center: 'title',
+                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
+                },
+                contentHeight: 680,
+                businessHours: {
+                    daysOfWeek: [1,2,3,4,5,6,7],
+                    startTime: '08:00', // a start time (10am in this example)
+                    endTime: '21:00', // an end time (6pm in this example)
+                },
                 view:{
                     dayGrid: {
                         // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
@@ -25,6 +39,18 @@
                     }
                 },
                 events: @json($events),
+                viewDidMount: function(event, element) {
+                    $('td[data-time]').each(function() {
+                        var time = $(this).attr("data-time");
+                        if(time < "08:00:00"){
+                            $(this).parent().remove();
+                        }
+                        if(time > "21:00:00"){
+                            $(this).parent().remove();
+                        }
+                        console.log($(this).parent());
+                    });
+                },
                 eventContent: function(info){
                     let booked_str = '';
                     switch (info.event.extendedProps.status){
@@ -35,14 +61,14 @@
                             } else {
                                 phrase = "{{ __('Already booked') }}"
                             }
-                            booked_str = `<div style="background-color:white; padding:3px; border-radius:5px; width:min-content; margin:3px;">
-                                        <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
+                            booked_str = `<div style="background-color:white; padding:3px; border-radius:5px; width:50%; margin:3px;">
+                                        <svg style="vertical-align: middle; display: inline;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                         </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">`+ phrase +`</span>
                                         </div>`;
                             break;
                         case 'new':
-                            booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
+                            booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:50%; margin:3px;">
                             <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
                               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                             </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
@@ -74,7 +100,7 @@
                                 }
                             )}
                             </div>
-                            <div style="color:forestgreen; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
+                            <div style="width:100%; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
                             <div>{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants} </div>
                             </div>
                         `
