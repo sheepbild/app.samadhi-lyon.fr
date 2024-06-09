@@ -16,21 +16,21 @@
                     right: 50,
                 },
                 breakpoints: {
-                    1024: {
+                    2000: {
                         perPage: 3,
                         padding: {
                             left: 20,
                             right: 20,
                         },
                     },
-                    768: {
+                    1535: {
                         perPage: 2,
                         padding: {
                             left: 10,
                             right: 10,
                         },
                     },
-                    600: {
+                    625: {
                         perPage: 1,
                         padding: {
                             left: 0,

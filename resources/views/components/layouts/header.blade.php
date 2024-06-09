@@ -9,8 +9,8 @@
                     ></i>
                 </div>
 
-                <a
-                    href="/search"
+                {{--<a
+                    href="#"
                     class="group ml-2 hidden cursor-pointer rounded-full border-2 border-transparent p-2 transition-colors hover:border-primary focus:outline-none sm:ml-3 sm:p-4 md:ml-5 lg:mr-8 lg:block"
                 >
                     <img
@@ -23,7 +23,7 @@
                         class="hidden h-5 w-5 group-hover:block sm:h-6 sm:w-6 md:h-8 md:w-8"
                         alt="icon search hover"
                     />
-                </a>
+                </a>--}}
 
                 <button
                     @click="mobileSearch = !mobileSearch"

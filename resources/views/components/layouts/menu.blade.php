@@ -149,8 +149,7 @@
                                                 class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
                                                 {{ $therapy->title }}
-                                            </a
-                                            >
+                                            </a>
                                         </li>
                                     @endforeach
                                 </ul>

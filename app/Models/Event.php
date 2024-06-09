@@ -18,7 +18,7 @@ class Event extends Model
     public function discipline(){
         if($this->discipline_type == 'yoga') {
             return $this->belongsTo(Yoga::class, 'discipline_id');
-        } elseif($this->discipline_type == 'therapie') {
+        } elseif($this->discipline_type == 'therapie' || $this->discipline_type == 'slot') {
             return $this->belongsTo(Therapie::class, 'discipline_id');
         } elseif($this->discipline_type == 'training') {
             return $this->belongsTo(Training::class, 'discipline_id');

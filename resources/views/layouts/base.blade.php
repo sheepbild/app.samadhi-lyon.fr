@@ -119,6 +119,41 @@
 
         <!-- Fullcalendar script -->
         <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+
+        <script>
+            var log = function(msg) {
+                if (console && console.log){
+                    console.log(msg)
+                }
+            };
+            $(document).ready(function(){
+                var maxTry = 5, lptopHideTimeout;
+                var clearLptop = function(delay) {
+                    var $lptop = $("div[id^='lptopspacer']");
+                    if (lptopHideTimeout) {
+                        window.clearTimeout(lptopHideTimeout);
+                    }
+                    if ($lptop.length && $lptop.is(':visible')) {
+                        log("** Hiding lastPass lptopspacer...");
+                        $lptop.css( "display","none" );
+                    }
+                    else {
+                        maxTry -= 1;
+                        if (maxTry > 0) {
+                            log("## No lastPass lptopspacer div found yet. Retrying in " + (delay/1000) + ' second...');
+                            lptopHideTimeout = window.setTimeout(function(){
+                                clearLptop(delay);
+                            },delay);
+                        }
+                        else {
+                            log("## Giving up after too much attempts.");
+                        }
+                    }
+                };
+
+                clearLptop(500);
+            });
+        </script>
     </head>
 
     <body
