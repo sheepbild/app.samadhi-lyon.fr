@@ -72,7 +72,7 @@
                             alt="icon search"
                         />
                     </a>
-                    <a
+                    {{--<a
                         href="/account/wishlist/"
                         class="flex items-center rounded-full bg-white px-3 py-3 transition-all hover:bg-primary-light"
                     >
@@ -81,7 +81,7 @@
                             class="h-6 w-6"
                             alt="icon heart"
                         />
-                    </a>
+                    </a>--}}
                 </div>
             </div>
         </div>
@@ -111,9 +111,9 @@
                     {{ $object->following_events->count() .' '. __('courses coming') }}
                 </span>
             @endif
-            <p class="pt-2 font-hk text-sm text-grey-darkest xl:text-base">
+            <div class="pt-2 font-hk text-sm text-grey-darkest xl:text-base" style="height:173px; overflow:hidden;">
                 {!! $object->short_description !!}
-            </p>
+            </div>
             <div class="flex items-center pt-3 xl:pt-5">
                 <x-frontend.disciplines.discipline-rating :discipline="$object"/>
             </div>

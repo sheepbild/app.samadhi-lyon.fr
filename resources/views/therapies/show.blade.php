@@ -6,7 +6,7 @@
 
     <div><!-- unibeautify:enable -->
 
-        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: 'schedule' }}' }">
+        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: ($has_subscription ? 'schedule' : 'professionnel-information') }}' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
@@ -115,30 +115,41 @@
                             @endif
                         </p>
                     </div>
-                    @if($therapie->is_for_children || $therapie->is_for_adults)
+                    @if($has_subscription)
+                        @if($therapie->is_for_children || $therapie->is_for_adults)
+                            <div class="flex pb-5">
+                                <p class="font-hk text-secondary">
+                                    @if($therapie->is_for_children && $therapie->is_for_adults)
+                                        {{ __('For children and adults') }}
+                                    @elseif($therapie->is_for_children)
+                                        {{ __('For children only') }}
+                                    @elseif($therapie->is_for_adults)
+                                        {{ __('For adults only') }}
+                                    @endif
+                                </p>
+                            </div>
+                        @endif
                         <div class="flex pb-5">
-                            <p class="font-hk text-secondary">
-                                @if($therapie->is_for_children && $therapie->is_for_adults)
-                                    {{ __('For children and adults') }}
-                                @elseif($therapie->is_for_children)
-                                    {{ __('For children only') }}
-                                @elseif($therapie->is_for_adults)
-                                    {{ __('For adults only') }}
+                            <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
+                            <p class="font-hkbold pl-3 text-primary">
+                                @if($event)
+                                    {{ \App\Repositories\Utils::formatDateTime($event->start) }}
+                                    ({{ \App\Repositories\Utils::delay($event->start) }})
+                                @else
+                                    {{ __('No next course') }}
+                                @endif
+                            </p>
+                        </div>
+                    @else
+                        <div class="flex pb-5">
+                            <p class="font-hk text-secondary">{{ __('Prendre rendez-vous sur doctolib:') }}</p>
+                            <p class="font-hkbold pl-3 text-primary">
+                                @if($therapie->doctolib_link)
+                                    Cliquez ici
                                 @endif
                             </p>
                         </div>
                     @endif
-                    <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            @if($event)
-                                {{ \App\Repositories\Utils::formatDateTime($event->start) }}
-                                ({{ \App\Repositories\Utils::delay($event->start) }})
-                            @else
-                                {{ __('No next course') }}
-                            @endif
-                        </p>
-                    </div>
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">
                             <span class="pr-2">Tags:</span>
@@ -154,7 +165,11 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
+                        @if($discipline->prof->has_therapist_subscription))
+                            <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
+                        @elseif($therapie->doctolib_link)
+                            <a class="btn btn-primary mr-4 md:mr-6" href="$therapie->doctolib_link">{{ __('DOCTOLIB') }}</a>
+                        @endif
                         <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
                         <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>

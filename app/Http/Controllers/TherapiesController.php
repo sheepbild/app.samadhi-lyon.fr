@@ -27,8 +27,11 @@ class TherapiesController extends Controller
         $allEvents = Event::where('start', '>=', '2024-01-01 00:00:00')->where('discipline_type', 'therapie')->where('discipline_id', $therapie->id)->get();
         $events = EventRepository::generate_calendar($allEvents);
 
+        $has_subscription = $therapie->prof->has_therapist_subscription;
+
         return view('therapies.show', [
             'therapie' => $therapie,
+            'has_subscription' => $has_subscription,
             'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
             'event' => $event,
             'events' => $allEvents
