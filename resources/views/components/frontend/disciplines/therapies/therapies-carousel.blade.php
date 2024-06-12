@@ -1,4 +1,4 @@
-@props(['therapies', 'category'])
+@props(['category'])
 <div
     class="product-slider relative"
     x-data
@@ -66,10 +66,7 @@
     <!--Splide JS-->
     <div class="splide__track">
         <div class="splide__list">
-            @foreach($therapies as $therapie)
-                @if(!($category->id == $therapie->categorie_id && $therapie->prof))
-                    @continue
-                @endif
+            @foreach($category->therapies as $therapie)
                 <x-frontend.disciplines.carousel-slider :discipline="$therapie"/>
             @endforeach
         </div>

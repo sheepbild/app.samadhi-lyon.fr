@@ -156,19 +156,14 @@
             <div class="2xl:max-w-screen-xxl relative z-10 mx-auto w-5/6 md:max-w-screen-sm lg:ml-auto lg:mr-10 lg:max-w-full xl:mr-16 xl:w-5/6 2xl:mx-auto">
                 @foreach($categories as $category)
                     @if($loop->even)
-                        <x-frontend.disciplines.therapies.therapies-container :therapies="$therapies" :category="$category"/>
+                        <x-frontend.disciplines.therapies.therapies-container :category="$category"/>
                     @else
-                        <x-frontend.disciplines.therapies.therapies-reverse-container :therapies="$therapies" :category="$category"/>
+                        <x-frontend.disciplines.therapies.therapies-reverse-container :category="$category"/>
                     @endif
                 @endforeach
             </div>
         </div>
-
     </div>
-
-
-
-
 
     <!-- Splide's CDN  -->
     <script

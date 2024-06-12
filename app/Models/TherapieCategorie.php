@@ -12,6 +12,6 @@ class TherapieCategorie extends Model
     protected $connection = 'objects';
 
     public function therapies() {
-        return $this->hasMany(Therapie::class, 'categorie_id');
+        return $this->hasMany(Therapie::class, 'categorie_id')->whereNull('desactivated_at');
     }
 }

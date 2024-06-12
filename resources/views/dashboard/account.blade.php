@@ -27,7 +27,9 @@
                                     @endif
                                     <div>
                                         <input type="file" hidden id="change_photo_input" name="photo">
-                                        <button type="button" id="change_photo_btn" class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">Change</button>
+                                        <button type="button" id="change_photo_btn" class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                                            {{ __('Change') }}
+                                        </button>
                                     </div>
                                 </div>
                                 <div class="">
@@ -36,37 +38,50 @@
                                     </label>
                                     <div class="space-y-3">
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-everything" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Individual' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Individual') }}</label>
+                                            <input
+                                                id="status_individual" name="account_status" type="radio"
+                                                {{ auth()->user()->account_status == 'Individual' ? 'checked' : '' }}
+                                                value="Individual"
+                                                class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2"
+                                            >
+                                            <label for="status_individual" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Individual') }}</label>
                                         </div>
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-email" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Professional' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Professional') }}</label>
+                                            <input
+                                                id="status_professional" name="account_status" type="radio"
+                                                {{ auth()->user()->account_status == 'Professional' ? 'checked' : '' }}
+                                                value="Professional"
+                                                class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2"
+                                            >
+                                            <label for="status_professional" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Professional') }}</label>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div class="">
-                                    <label for="first_name" class="mb-2 block font-hk text-secondary"
-                                    >{{ __('First Name') }}</label
-                                    >
+                                    <label for="first_name" class="mb-2 block font-hk text-secondary">
+                                        {{ __('First Name') }} *
+                                    </label>
                                     <input
                                         type="text"
+                                        required
                                         class="form-input"
                                         value="{{ auth()->user()->first_name }}"
                                         id="first_name"
+                                        name="first_name"
                                     />
                                 </div>
                                 <div class="">
-                                    <label for="last_name" class="mb-2 block font-hk text-secondary"
-                                    >{{ __('Last Name') }}</label
-                                    >
+                                    <label for="last_name" class="mb-2 block font-hk text-secondary">
+                                        {{ __('Last Name') }} *
+                                    </label>
                                     <input
                                         type="text"
                                         class="form-input"
                                         value="{{ auth()->user()->last_name }}"
                                         id="last_name"
+                                        name="last_name"
                                     />
                                 </div>
                             </div>
@@ -75,24 +90,33 @@
                                     <label
                                         for="tel"
                                         class="mb-2 block font-hk text-secondary"
-                                    >{{ __('Phone') }}</label
                                     >
+                                        {{ __('Phone') }} *
+                                    </label>
                                     <input
                                         type="tel"
                                         class="form-input"
-                                        value="{{ auth()->user()->tel }}"
+                                        @if(old('tel'))
+                                            value="{{ old('tel') }}"
+                                        @else
+                                            value="{{ auth()->user()->tel }}"
+                                        @endif
+                                        required
                                         id="tel"
+                                        name="tel"
                                     />
                                 </div>
                                 <div class="">
                                     <label for="email" class="mb-2 block font-hk text-secondary">
-                                        {{ __('Email Address') }}
+                                        {{ __('Email Address') }} *
                                     </label>
                                     <input
                                         type="email"
-                                        class="form-input"
+                                        class="form-input bg-grey"
                                         value="{{ auth()->user()->email }}"
+                                        disabled
                                         id="email"
+                                        name="email"
                                     />
                                 </div>
                             </div>
@@ -107,6 +131,7 @@
                                         class="form-input"
                                         value="{{ auth()->user()->website }}"
                                         id="website"
+                                        name="website"
                                     />
                                 </div>
                                 <div class="">
@@ -118,26 +143,43 @@
                                         class="form-input"
                                         value="{{ auth()->user()->birth_date }}"
                                         id="birth_date"
+                                        name="birth_date"
                                     />
                                 </div>
                             </div>
                             <div class="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2">
                                 <div class="">
-                                    <label for="sexe" class="mb-2 block font-hk text-secondary">
-                                        {{ __('Sexe') }}
+                                    <label class="mb-2 block font-hk text-secondary">
+                                        {{ __('Sexe') }} *
                                     </label>
                                     <div class="space-y-3">
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-everything" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Homme' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-everything" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Man') }}</label>
+                                            <input
+                                                id="sexe_homme" name="sexe" type="radio"
+                                                {{ auth()->user()->sexe == 'masculine' ? 'checked' : '' }}
+                                                value="masculine"
+                                                class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2"
+                                                required
+                                            >
+                                            <label for="sexe_homme" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Man') }}</label>
                                         </div>
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-email" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Femme' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-email" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Woman') }}</label>
+                                            <input
+                                                id="sexe_femme" name="sexe" type="radio"
+                                                {{ auth()->user()->sexe == 'feminine' ? 'checked' : '' }}
+                                                value="feminine"
+                                                class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2"
+                                            >
+                                            <label for="sexe_femme" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Woman') }}</label>
                                         </div>
                                         <div class="flex items-center gap-x-3">
-                                            <input id="push-nothing" name="push-notifications" type="radio" {{ auth()->user()->sexe == 'Non spécifié' ? 'checked' : '' }} class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2">
-                                            <label for="push-nothing" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Not Specified') }}</label>
+                                            <input
+                                                id="sexe_non_specifie" name="sexe" type="radio"
+                                                {{ auth()->user()->sexe == 'not applicable' ? 'checked' : '' }}
+                                                value="not applicable"
+                                                class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600 mr-2"
+                                            >
+                                            <label for="sexe_non_specifie" class="block text-sm font-medium leading-6 text-gray-900">{{ __('Not Specified') }}</label>
                                         </div>
                                     </div>
                                 </div>
@@ -152,13 +194,13 @@
                                             <label for="street" class="mb-2 block font-hk text-secondary"
                                             >{{ __('Street') }}</label
                                             >
-                                            <input type="text" class="form-input" id="street" />
+                                            <input type="text" class="form-input" id="street" name="street" />
                                         </div>
                                         <div class="w-full">
                                             <label for="zip_code" class="mb-2 block font-hk text-secondary"
                                             >{{ __('Zip Code') }}</label
                                             >
-                                            <input type="text" class="form-input" id="zip_code" />
+                                            <input type="text" class="form-input" name="zip_code" id="zip_code" />
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -166,14 +208,14 @@
                                             <label for="city" class="mb-2 block font-hk text-secondary"
                                             >{{ __('City') }}</label
                                             >
-                                            <input type="text" class="form-input" id="city" />
+                                            <input type="text" class="form-input" name="city" id="city" />
                                         </div>
                                         <div class="">
                                             <label for="country" class="mb-2 block font-hk text-secondary"
                                             >
                                                 {{ __('Country') }}
                                             </label>
-                                            <select class="form-select" id="country">
+                                            <select class="form-select" name="country" id="country">
                                                 <option value="FR" selected>{{ __('France') }}</option>
                                             </select>
                                         </div>
@@ -185,10 +227,10 @@
                                     </h4>
                                     <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
                                         <div class="">
-                                            <label for="bgroup" class="mb-2 block font-hk text-secondary"
-                                            >{{ __('Group') }}</label
-                                            >
-                                            <input type="group" class="form-input" id="bgroup" />
+                                            <label for="bgroup" class="mb-2 block font-hk text-secondary">
+                                                {{ __('Group') }}
+                                            </label>
+                                            <input type="text" class="form-input" id="bgroup" disabled />
                                         </div>
                                     </div>
                                 </div>

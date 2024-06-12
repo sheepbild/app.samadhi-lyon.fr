@@ -36,7 +36,7 @@ class DashboardController extends Controller
                     'file',
                     'mimes:jpg,jpeg,gif,png',
                 ],
-                'description' => [
+                'account_status' => [
                     'string',
                     'required'
                 ],
@@ -54,11 +54,11 @@ class DashboardController extends Controller
                 ],
                 'email' => [
                     'string',
-                    'required'
+                    'nullable'
                 ],
                 'website' => [
                     'string',
-                    'required'
+                    'nullable'
                 ],
                 'birth_date' => [
                     'string',
@@ -70,27 +70,21 @@ class DashboardController extends Controller
                 ],
                 'street' => [
                     'string',
-                    'required'
+                    'nullable'
                 ],
                 'zip_code' => [
                     'string',
-                    'required'
+                    'nullable'
                 ],
                 'city' => [
                     'string',
-                    'required'
+                    'nullable'
                 ],
                 'country' => [
                     'string',
-                    'required'
-                ],
-                'group' => [
-                    'string',
-                    'required'
+                    'nullable'
                 ]
             ]);
-
-            dd(request()->all());
 
             if(request()->photo) {
                 $fichier = time() .'_'. request()->photo->getClientOriginalName();
@@ -102,7 +96,7 @@ class DashboardController extends Controller
             }
 
             $user->update([
-                'description' => $attributes['description'],
+                'account_status' => $attributes['account_status'],
                 'first_name' => $attributes['first_name'],
                 'last_name' => $attributes['last_name'],
                 'tel' => $attributes['tel'],
@@ -114,56 +108,10 @@ class DashboardController extends Controller
                 'zip_code' => $attributes['zip_code'],
                 'city' => $attributes['city'],
                 'country' => $attributes['country'],
-                'group' => $attributes['group'],
             ]);
 
-            DB::table('etablissements')->where('mission_id', $mission->id)->delete();
-            if(!is_null($etablissements = request()->input('etablissements'))) {
-                foreach($etablissements as $etablissement) {
-                    DB::table('etablissements')->insert([
-                        'title' => $etablissement,
-                        'mission_id' => $mission->id
-                    ]);
-                }
-            }
-
-            DB::table('gestionnaire_mission')->where('mission_id', $mission->id)->delete();
-            if(!is_null($gestionnaires = request()->input('gestionnaires'))) {
-                foreach($gestionnaires as $gestionnaire) {
-                    DB::table('gestionnaire_mission')->insert([
-                        'gestionnaire_id' => $gestionnaire,
-                        'mission_id' => $mission->id
-                    ]);
-                }
-            }
-
-            DB::table('freelance_mission')->where('mission_id', $mission->id)->delete();
-            if(!is_null($freelances = request()->input('freelances'))) {
-                foreach($freelances as $freelance) {
-                    DB::table('freelance_mission')->insert([
-                        'freelance_id' => $freelance,
-                        'mission_id' => $mission->id
-                    ]);
-                }
-            }
-
-            DB::table('consultant_mission')->where('mission_id', $mission->id)->delete();
-            if(!is_null($consultants = request()->input('consultants'))) {
-                foreach($consultants as $consultant) {
-                    DB::table('consultant_mission')->insert([
-                        'consultant_id' => $consultant,
-                        'mission_id' => $mission->id
-                    ]);
-                }
-            }
-
-            activity()
-                ->causedBy(\Auth::user())
-                ->withProperties(['utilisateur'=> auth()->user()->name, 'mission M-' => $attributes['numero']])
-                ->log("Utilisateur ". auth()->user()->name ." - Mise à jour de la mission ". $attributes['numero']);
-
-            return redirect('/missions/'. $mission->id)->with([
-                'success' => 'Mission mise à jour avec succès'
+            return redirect()->back()->with([
+                'success' => 'Profil mis à jour avec succès'
             ]);
         } else {
             return redirect()->back()->with([

@@ -48,9 +48,15 @@
             :class="{ 'active': activeTab === 'reviews' }"
             class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
             role="tabpanel">
-            @foreach($discipline->reviews as $review)
-                <x-frontend.disciplines.discipline-review :review="$review"/>
-            @endforeach
+            @if($discipline->reviews->count())
+                @foreach($discipline->reviews as $review)
+                    <x-frontend.disciplines.discipline-review :review="$review"/>
+                @endforeach
+            @else
+                <p class="ml-8">
+                    Aucun avis sur cette discipline.
+                </p>
+            @endif
             <x-frontend.disciplines.review-form :discipline="$discipline"/>
         </div>
     </div>

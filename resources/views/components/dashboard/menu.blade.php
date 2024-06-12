@@ -6,7 +6,7 @@
 
         <a href="{{ route('dashboard.history') }}"
            class="@if(session()->get('current_route') == 'dashboard.history') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk text-primary">
-            {{ __('Event History') }}
+            {{ __('My appointments') }}
         </a>
 
         <a href="{{ route('dashboard.orders') }}"
