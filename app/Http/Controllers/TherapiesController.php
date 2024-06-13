@@ -19,22 +19,21 @@ class TherapiesController extends Controller
         ]);
     }
 
-    //Show
     public function show(Therapie $therapie)
     {
         session()->put('link', 'therapies');
-        $event = $therapie->getNextEventAttribute()->first();
-        $allEvents = Event::where('start', '>=', '2024-01-01 00:00:00')->where('discipline_type', 'therapie')->where('discipline_id', $therapie->id)->get();
-        $events = EventRepository::generate_calendar($allEvents);
 
-        $has_subscription = $therapie->prof->has_therapist_subscription;
+        $event = $therapie->getNextEventAttribute()->first();
+
+        $allEvents = Event::where('start', '>=', '2024-01-01 00:00:00')->whereIn('discipline_type', ['slot', 'therapie'])->where('discipline_id', $therapie->id)->get();
+
+        $events = EventRepository::generate_calendar($allEvents);
 
         return view('therapies.show', [
             'therapie' => $therapie,
-            'has_subscription' => $has_subscription,
             'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
             'event' => $event,
-            'events' => $allEvents
+            'events' => $events
         ]);
     }
 }

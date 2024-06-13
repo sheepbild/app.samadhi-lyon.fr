@@ -18,7 +18,6 @@ use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
 use App\Livewire\Auth\Passwords\Reset;
-use App\Livewire\Auth\Passwords\Set;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\Verify;
 use Illuminate\Support\Facades\Route;
@@ -41,7 +40,9 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
     Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
     Route::get('dashboard/family', [DashboardController::class, 'family'])->name('dashboard.family');
-
+    // Dashboard
+    Route::post('dashboard/{reservation:id}/cancel', [DashboardController::class, 'cancel'])
+        ->name('dashboard.remove.reservation');
     // Cart
     Route::get('/cart', [CartController::class, 'cart'])->name('cart');
 
@@ -74,7 +75,7 @@ Route::get('/', function () {
     else return redirect(route('home'));
 });
 
-//Route::get('test', [CarryAllController::class, 'test'])->name('test');
+Route::get('test', [CarryAllController::class, 'test'])->name('test');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('about', [HomeController::class, 'about'])->name('about');
@@ -116,9 +117,6 @@ Route::get('password/reset', Email::class)
 
 Route::get('password/reset/{token}', Reset::class)
     ->name('password.reset');
-
-Route::get('password/set/{token}', Set::class)
-    ->name('password.set');
 
 Route::middleware('auth')->group(function () {
     Route::get('email/verify', Verify::class)

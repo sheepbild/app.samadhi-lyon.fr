@@ -6,6 +6,7 @@ use App\Models\Booklet;
 use App\Models\Event;
 use App\Models\PaymentMode;
 use App\Models\Cart;
+use App\Models\Reservation;
 use App\Models\Slot;
 use App\Models\User;
 use App\Models\UserBooklet;
@@ -23,12 +24,11 @@ class CartController extends Controller
     {
         if(request('modele')){
             $id = request('modele');
-            if (request('start') && request('end') && request('discipline')){
+            if (request('start') && request('end')){
                 //Capturing all the parameters
-                $discipline = request('discipline');
                 $start = request('start');
                 $end = request('end');
-                $this->repo->storeSlot($id, $discipline ,$start, $end);
+                $this->repo->storeSlot($id, $start, $end);
             } else {
                 $this->repo->store($id);
             }
@@ -103,7 +103,7 @@ class CartController extends Controller
                 ]);
             }
         } catch (\Exception $e){
-            return redirect()->back()->with('error', __('Could\'nt make the payment'));
+            return redirect()->route('history')->with('error', __('Could\'nt make the payment'));
         }
     }
 
@@ -129,10 +129,19 @@ class CartController extends Controller
                         'sessions_used' => $bookletCard->sessions_used + 1
                     ]);
                 }
+
+                //Update the event remove vacant place in participants attribute
+                $event = Event::find($cart->event_id);
+                $event->update([
+                    'participants' => $event->participants + 1,
+
+                ]);
+
                 //Remove one the sessions_left
                 $cart->update([
                     'status' => 'delivered'
                 ]);
+
             }
         } catch (\Exception $e){
             return back()->with('error', __('Could\'nt make the reservation'));
@@ -146,7 +155,7 @@ class CartController extends Controller
         } catch(\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
+        return redirect()->route('cart')->with('message', __('Item successfully removed from your cart!'));
     }
 
     public function cancel(Cart $cart){

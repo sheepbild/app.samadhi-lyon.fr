@@ -2,10 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\CartRepository;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    protected $repo;
+
+    public function __construct() {
+        $this->repo = new CartRepository();
+    }
+
     public function family()
     {
         $route = 'dashboard.family';
@@ -125,5 +132,18 @@ class DashboardController extends Controller
         $route = 'dashboard.orders';
         session()->put('current_route', $route);
         return view($route);
+    }
+
+    public function cancel(Event $reservation)
+    {
+        try {
+            $this->repo->destroyReservation($reservation->id);
+            $reservation->update([
+                'deleted_at' => now(),
+            ]);
+        } catch (\Exception $e){
+            return back()->with('error', $e);
+        }
+        return back()->with('message', __('Reservation successfully canceled!'));
     }
 }

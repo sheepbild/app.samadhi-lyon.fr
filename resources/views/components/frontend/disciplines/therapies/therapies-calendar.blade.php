@@ -1,4 +1,4 @@
-@props(['slots'])
+@props(['events'])
 <div id="calendar"></div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
@@ -50,8 +50,22 @@
             //get current date
             const date = new Date();
             const calendar = new FullCalendar.Calendar(calendarEl, {
+                schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
                 initialView: 'timeGridWeek',
+                minTime: '08:00:00',
+                maxTime: '21:00:00',
+                headerToolbar: {
+                    left: 'prev,next',
+                    center: 'title',
+                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
+                },
+                contentHeight: 680,
+                businessHours: {
+                    daysOfWeek: [1,2,3,4,5,6,7],
+                    startTime: '08:00', // a start time (10am in this example)
+                    endTime: '21:00', // an end time (6pm in this example)
+                },
                 view:{
                     dayGrid: {
                         // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
@@ -66,10 +80,21 @@
                         // options apply to dayGridDay and timeGridDay views
                     }
                 },
-                allDaySlot: false,
-                events: @json($slots),
+                events: @json($events),
+                viewDidMount: function(event, element) {
+                    $('td[data-time]').each(function() {
+                        var time = $(this).attr("data-time");
+                        if(time < "08:00:00"){
+                            $(this).parent().remove();
+                        }
+                        if(time > "21:00:00"){
+                            $(this).parent().remove();
+                        }
+                        // console.log($(this).parent());
+                    });
+                },
                 eventContent: function(info){
-                    // console.log(info.event);
+                    console.log(info.event);
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
@@ -83,30 +108,30 @@
                                 day: "numeric",
                                 year: "numeric"
                             }
-                            )} {{ __('at') }}
-                            ${info.event.start.toLocaleTimeString(
-                                "{{ session('calendar-locale') }}",
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                }
-                            )}
+                        )} {{ __('at') }}
+                        ${info.event.start.toLocaleTimeString(
+                            "{{ session('calendar-locale') }}",
+                            {
+                                hour: "numeric",
+                                minute: "numeric",
+                            }
+                        )}
                             </div>
                             <div>${info.event.end.toLocaleDateString(
-                                "{{ session('calendar-locale') }}",
-                                {
-                                    month: "long",
-                                    day: "numeric",
-                                    year: "numeric"
-                                }
-                            )} {{ __('at') }}
-                            ${info.event.end.toLocaleTimeString(
-                                "{{ session('calendar-locale') }}",
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                }
-                            )}
+                            "{{ session('calendar-locale') }}",
+                            {
+                                month: "long",
+                                day: "numeric",
+                                year: "numeric"
+                            }
+                        )} {{ __('at') }}
+                        ${info.event.end.toLocaleTimeString(
+                            "{{ session('calendar-locale') }}",
+                            {
+                                hour: "numeric",
+                                minute: "numeric",
+                            }
+                        )}
                             </div>
                         `
                     }
@@ -114,36 +139,40 @@
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
                     // Getting the slots
-                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.slot_duration);
+                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.duration_class);
                     // Extract the time attribute from slotTimes
                     const inputOptions = slotTimes.reduce((options, slot) => {
                         options[slot.time] = slot.time;
                         return options;
                     }, {});
-                    //Calendar with inputs
-                    Swal.fire({
-                        title: "{{ __('Do you want to make a reservation?') }}",
-                        html:`{{ __('You will be prompted to connect and confirm!') }}`,
-                        input: 'select',
-                        inputOptions: inputOptions,
-                        inputPlaceholder: "{{ __('Select an available hour slot') }}",
-                        confirmButtonColor: "#3085d6",
-                        confirmButtonText: "{{ __('Make a reservation') }}",
-                    }).then((result) => {
-                        if (result.isConfirmed) { //Book
-                            // Accessing the properties of the `info` variable
-                            // If you want to access the model : info.event.extendedProps;
-                            // Get the parameters to send
-                            const modelId = info.event._def.publicId;
-                            const disciplineId = info.event.extendedProps.discipline_id;
-                            // Get the selected object and extract the time stamps
-                            const selectedSlot = slotTimes.find(slot => slot.time === result.value);
-                            const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
-                            const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
-                            // Redirecting to the cart page with modelId
-                            window.open('/cart?modele=' + modelId + '&discipline='+ disciplineId +'&start='+ startTimeStamp + '&end=' + endTimeStamp + '&go_to_cart=1' , "_blank")
-                        }
-                    });
+                    if(info.event.extendedProps.discipline_type === 'slot'){
+                        //Calendar with inputs
+                        Swal.fire({
+                            title: "{{ __('Do you want to make a reservation?') }}",
+                            html:`{{ __('You will be prompted to connect and confirm!') }}`,
+                            input: 'select',
+                            inputOptions: inputOptions,
+                            inputPlaceholder: "{{ __('Select an available hour slot') }}",
+                            confirmButtonColor: "#3085d6",
+                            confirmButtonText: "{{ __('Make a reservation') }}",
+                        }).then((result) => {
+                            if (result.isConfirmed) { //Book
+                                // Accessing the properties of the `info` variable
+                                // If you want to access the model : info.event.extendedProps;
+                                // Get the parameters to send
+                                const modelId = info.event._def.publicId;
+                                // Get the selected object and extract the time stamps
+                                const selectedSlot = slotTimes.find(slot => slot.time === result.value);
+                                const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
+                                const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
+                                // Redirecting to the cart page with modelId
+                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp + '&go_to_cart=1' , "_blank")
+                            }
+                        });
+                    }
+                    else {
+                        return false;
+                    }
                 }
             });
             calendar.render();

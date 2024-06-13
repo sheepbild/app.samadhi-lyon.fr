@@ -8,13 +8,21 @@ class EventRepository {
         $events = [];
         foreach ($allEvents as $event){
             $places = $event->participants_max-$event->participants;
-            //If there's no one logged in, then the cart is null
-            $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
-            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || $cart || $places < 1);
-            $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
 
-            $bg_color = $is_grey ? optional($event->discipline)->light_color : optional($event->discipline)->color;
+            //If there's no one logged in, then the cart is null (Yoga)
+            $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
+
+            //If there's no one logged in then the reservation is null (Therapie)
+//            if ($event->discipline_type == 'therapie'){
+//                $reservation = (auth()->user()) ? auth()->user()->reservation->where('student_id', $event->id)->first() : null;
+//                if ($reservation == null) continue;
+//            }
+
+            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || $cart  || $places < 1);
+
             $status = optional($cart)->status;
+            $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
+            $bg_color = $is_grey ? optional($event->discipline)->light_color : optional($event->discipline)->color;
 
             $events[] = [
                 'id' => $event->id,
@@ -24,6 +32,7 @@ class EventRepository {
                 'start_datetime' => $event->start,
                 'end' => $event->end,
                 'end_datetime' => $event->end,
+                'duration_class' => ($event->discipline_type == 'yoga') ? optional($event->discipline)->duration : optional($event->discipline)->duree_seance,
                 'participants_max' => $event->participants_max,
                 'participants' => $event->participants,
                 'places' => $places,
