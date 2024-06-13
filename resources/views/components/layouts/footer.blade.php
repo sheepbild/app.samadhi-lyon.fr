@@ -97,28 +97,27 @@
 
                     <li class="block pb-2">
                         <a
-                            href="/collection-list"
+                            href="/#cal_div"
                             class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
-                        >Shop</a
+                        >Calendrier</a
                         >
                     </li>
 
                     <li class="block pb-2">
                         <a
-                            href="/contact"
+                            href="mailto:contact@samadhi-lyon.fr"
                             class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
-                        >Contact Us</a
+                        >Contactez-nous</a
                         >
                     </li>
 
                     <li class="block pb-2">
                         <a
-                            href="/single"
+                            href="/terms"
                             class="font-hk text-base tracking-wide text-white transition-colors hover:text-primary"
-                        >Terms & Conditions</a
+                        >Conditions d'utilisation</a
                         >
                     </li>
-
                 </ul>
             </div>
         </div>

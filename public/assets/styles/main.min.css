@@ -1,3 +1,7 @@
+.hover\:border-secondary:hover {
+    border-color:#5D7074;
+}
+
 /* purgecss start ignore */
 /* ! tailwindcss v3.0.23 | MIT License | https://tailwindcss.com */
 /*

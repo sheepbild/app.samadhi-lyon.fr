@@ -25,7 +25,7 @@
                                 </div>
                                 <div class="w-1/5 pl-4">
                                     <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Quantity') }}</span
+                                    >{{ __('Payment method') }}</span
                                     >
                                 </div>
                                 <div class="w-1/5 pl-4">
@@ -35,12 +35,12 @@
                                 </div>
                                 <div class="w-1/5 pl-4">
                                     <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Status') }}</span
+                                    >{{ __('Restant') }}</span
                                     >
                                 </div>
                                 <div class="w-1/5 pl-4">
                                     <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Action') }}</span
+                                    >{{ __('Facture') }}</span
                                     >
                                 </div>
                             </div>

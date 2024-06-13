@@ -20,24 +20,30 @@
                         <div
                             class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
                         >
+                            @if($user->instagram_link)
                             <a
-                                href="https://www.google.com"
+                                href="https://{{ $user->instagram_link }}"
                                 class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
                             >
-                                <i class="bx bxl-twitter"></i>
+                                <i class="bx bxl-instagram"></i>
                             </a>
-                            <a
-                                href="https://www.google.com"
+                            @endif
+                            @if($user->linkedin_link)
+                                <a
+                                    href="https://{{ $user->linkedin_link }}"
                                 class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
                             >
                                 <i class="bx bxl-linkedin"></i>
                             </a>
+                            @endif
+                            @if($user->facebook_link)
                             <a
-                                href="https://www.google.com"
+                                href="https://{{ $user->facebook_link }}"
                                 class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
                             >
                                 <i class="bx bxl-facebook-square"></i>
                             </a>
+                            @endif
                         </div>
                     </div>
                     <div class="mt-6">
@@ -85,24 +91,30 @@
                         <div
                             class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
                         >
-                            <a
-                                href="https://www.google.com"
-                                class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                            >
-                                <i class="bx bxl-twitter"></i>
-                            </a>
-                            <a
-                                href="https://www.google.com"
-                                class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                            >
-                                <i class="bx bxl-linkedin"></i>
-                            </a>
-                            <a
-                                href="https://www.google.com"
-                                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
-                            >
-                                <i class="bx bxl-facebook-square"></i>
-                            </a>
+                            @if($user->instagram_link)
+                                <a
+                                    href="https://{{ $user->instagram_link }}"
+                                    class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-instagram"></i>
+                                </a>
+                            @endif
+                            @if($user->linkedin_link)
+                                <a
+                                    href="https://{{ $user->linkedin_link }}"
+                                    class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-linkedin"></i>
+                                </a>
+                            @endif
+                            @if($user->facebook_link)
+                                <a
+                                    href="https://{{ $user->facebook_link }}"
+                                    class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-facebook-square"></i>
+                                </a>
+                            @endif
                         </div>
                     </div>
                     <div class="mt-6">

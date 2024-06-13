@@ -104,7 +104,7 @@
                     {{ __('Cours de yoga, ateliers, événements et formations!') }}
                 </p>
             </div>
-            <div class="py-5 w-full mx-auto">
+            <div class="py-5 w-full mx-auto" id="cal_div">
                 <x-calendar :events="$events"/>
             </div>
 

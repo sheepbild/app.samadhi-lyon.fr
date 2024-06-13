@@ -76,7 +76,7 @@
             <div class="flex items-center">
                 <a
                     href="{{ route('dashboard.account') }}"
-                    class="group rounded-full border-2 border-transparent p-2 transition-all hover:border-primary sm:p-4"
+                    class="group rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:p-4"
                 >
                     <img
                         src="/assets/img/icons/icon-user.svg"
@@ -92,7 +92,7 @@
 
                 <a
                     href="{{ route('cart') }}"
-                    class="relative group ml-2 hidden rounded-full border-2 border-transparent p-2 transition-all hover:border-primary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:block"
+                    class="relative group ml-2 hidden rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:block"
                 >
                     <img
                         src="/assets/img/icons/icon-cart.svg"
@@ -113,7 +113,7 @@
 
                 <span
                     @click="mobileCart = !mobileCart"
-                    class="group ml-2 block rounded-full border-2 border-transparent p-2 transition-all hover:border-primary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:hidden"
+                    class="group ml-2 block rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:hidden"
                 >
           <img
               src="/assets/img/icons/icon-cart.svg"
