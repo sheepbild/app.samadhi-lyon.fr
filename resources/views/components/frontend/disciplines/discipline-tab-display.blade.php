@@ -1,7 +1,7 @@
 @props(['discipline', 'events'])
 <div class="pb-16 sm:pb-20 md:pb-24" id="tabs-more">
     <div class="tabs flex flex-col sm:flex-row" role="tablist">
-        @if((get_class($discipline) == 'App\Models\Therapie' && $discipline->prof->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')
+        @if((get_class($discipline) == 'App\Models\Therapie' && optional($discipline->prof)->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')
             <span
                 @click="activeTab = 'schedule'"
                 class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
@@ -21,10 +21,9 @@
             :class="{ 'active': activeTab === 'reviews' }">
             {{ __('Reviews') }} ({{ $discipline->reviews->count() }})
         </span>
-
     </div>
     <div class="tab-content relative">
-        @if((get_class($discipline) == 'App\Models\Therapie' && $discipline->prof->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')
+        @if((get_class($discipline) == 'App\Models\Therapie' && optional($discipline->prof)->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')
             <div
                 :class="{ 'active': activeTab === 'schedule' }"
                 class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"

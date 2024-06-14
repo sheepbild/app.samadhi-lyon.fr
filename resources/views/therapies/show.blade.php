@@ -5,8 +5,7 @@
 @section('content')
 
     <div><!-- unibeautify:enable -->
-
-        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: ($has_subscription ? 'schedule' : 'professionnel-information') }}' }">
+        <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: (isset($has_subscription) ? ($has_subscription ? 'schedule' : 'professionnel-information') : 'professionnel-information') }}' }">
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
@@ -115,7 +114,7 @@
                             @endif
                         </p>
                     </div>
-                    @if($has_subscription)
+                    @if((isset($has_subscription) && $has_subscription) || !isset($has_subscription))
                         @if($therapie->is_for_children || $therapie->is_for_adults)
                             <div class="flex pb-5">
                                 <p class="font-hk text-secondary">
@@ -165,7 +164,7 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        @if($discipline->prof->has_therapist_subscription))
+                        @if(optional($therapie->prof)->has_therapist_subscription))
                             <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         @elseif($therapie->doctolib_link)
                             <a class="btn btn-primary mr-4 md:mr-6" href="$therapie->doctolib_link">{{ __('DOCTOLIB') }}</a>

@@ -114,21 +114,44 @@
                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
                 >
                     <div class="relative z-20 flex-1">
-                        @foreach(App\Models\TherapieCategorie::all()->sortBy('id')->take('2') as $cat)
-                            @if($cat->therapies)
+                        @php $cat_ids = [3] @endphp
+                        @foreach($cat_ids as $cat_id)
+                            @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp
+                            @if($cat->therapies->count())
                                 <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
                                     {{ $cat->title }}
                                 </h4>
                                 <ul>
-                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
                                                 class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
                                                 {{ $therapy->title }}
-                                            </a
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        @endforeach
+                    </div><div class="relative z-20 flex-1">
+                        @php $cat_ids = [3] @endphp
+                        @foreach($cat_ids as $cat_id)
+                            @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp
+                            @if($cat->therapies->count())
+                                <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
+                                    {{ $cat->title }}
+                                </h4>
+                                <ul>
+                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
+                                        <li>
+                                            <a
+                                                href="{{ route('therapies.show', $therapy->id) }}"
+                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
+                                                {{ $therapy->title }}
+                                            </a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -136,13 +159,15 @@
                         @endforeach
                     </div>
                     <div class="relative z-20 flex-1">
-                        @foreach(App\Models\TherapieCategorie::all()->sortByDesc('id')->take('2') as $cat)
-                            @if($cat->therapies)
+                        @php $cat_ids = [1,4,5] @endphp
+                        @foreach($cat_ids as $cat_id)
+                            @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp
+                            @if($cat->therapies->count())
                                 <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
                                     {{ $cat->title }}
                                 </h4>
                                 <ul>
-                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
+                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
