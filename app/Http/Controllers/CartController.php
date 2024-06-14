@@ -23,14 +23,14 @@ class CartController extends Controller
     public function cart() // ID of the yoga course
     {
         if(request('modele')){
-            $id = request('modele');
+            $event = request('modele');
             if (request('start') && request('end')){
                 //Capturing all the parameters
                 $start = request('start');
                 $end = request('end');
-                $this->repo->storeSlot($id, $start, $end);
+                $this->repo->storeSlot($event, $start, $end);
             } else {
-                $this->repo->store($id);
+                $this->repo->store($event);
             }
         }
         if(request('go_to_cart')) {
@@ -103,7 +103,7 @@ class CartController extends Controller
                 ]);
             }
         } catch (\Exception $e){
-            return redirect()->route('history')->with('error', __('Could\'nt make the payment'));
+            return redirect()->back()->with('error', __('Could\'nt make the payment'));
         }
     }
 
@@ -121,7 +121,8 @@ class CartController extends Controller
                     'has_participated' => 0,
                     'student_id' => $cart->user_id
                 ]);
-                //Change cart state from new -> delivered
+
+                //Remove one the sessions_left
                 $bookletCard = UserBooklet::find(request('booklet'));
                 if ($bookletCard){
                     $bookletCard->update([
@@ -137,7 +138,7 @@ class CartController extends Controller
 
                 ]);
 
-                //Remove one the sessions_left
+                //Change cart state from new -> delivered
                 $cart->update([
                     'status' => 'delivered'
                 ]);
@@ -146,7 +147,7 @@ class CartController extends Controller
         } catch (\Exception $e){
             return back()->with('error', __('Could\'nt make the reservation'));
         }
-        return back()->with('message', __('The event has been successfully booked'));
+        return redirect()->route('dashboard.history')->with('message', __('The event has been successfully booked'));
     }
 
     public function destroy(Cart $cart){

@@ -138,9 +138,20 @@ class DashboardController extends Controller
     {
         try {
             $this->repo->destroyReservation($reservation->id);
-            $reservation->update([
-                'deleted_at' => now(),
-            ]);
+            if ($reservation->discipline_type != 'therapie'){
+                // Remove a vacant place for another potential attendee
+                $reservation->update([
+                    'participants' => $reservation->participants - 1,
+                ]);
+                // Update cart into cancel
+                $cart = Cart::where('event_id', $reservation->id)->where('user_id', auth()->user()->id)->where('status', '=', 'delivered')->first();
+                $cart->update(['status' => 'cancel']);
+
+            } else{
+                $this->repo->reattachSlot($reservation);
+                if ($reservation->discipline_type == 'therapie') $reservation->update(['deleted_at' => now()]);
+            }
+
         } catch (\Exception $e){
             return back()->with('error', $e);
         }

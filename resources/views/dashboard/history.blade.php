@@ -45,6 +45,9 @@
                                 </div>
                             </div>
                             @foreach(auth()->user()->reservations->sortByDesc('start') as $reservation)
+                                @if(!(\App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->first()))
+                                    @continue
+                                @endif
                                 <div
                                     class="mb-3 flex flex-col items-center justify-between rounded bg-white px-4 py-5 shadow sm:flex-row sm:py-4"
                                 >

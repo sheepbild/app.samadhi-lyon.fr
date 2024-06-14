@@ -30,7 +30,7 @@ class CartRepository {
     {
         try {
             // Get the event, slot type to update
-            $slotEvent = Event::find($id);
+            $slot = Event::find($id);
             $user = auth()->user();
             // Create a new event for the therapy
             $start_timestamp = $start/1000-21600;
@@ -38,8 +38,8 @@ class CartRepository {
             //Js timestamps are milliseconds, php are seconds, divide by 1000 to get the real time
             // TODO: Set the timezone to france, for know i just subtracted the difference between timezones
             $event = Event::create([
-                'place_id' => $slotEvent->place_id,
-                'discipline_id' => $slotEvent->discipline_id,
+                'place_id' => $slot->place_id,
+                'discipline_id' => $slot->discipline_id,
                 'discipline_type' => 'therapie',
                 'date' => date('Y-m-d', $start_timestamp),
                 'start' => date('Y-m-d H:i:s', $start_timestamp),
@@ -50,62 +50,132 @@ class CartRepository {
                 'presents' => 0,
                 'participants_max' => 1
             ]);
+            // Handle the separation of slots events in another method
+            $this->separateSlot($slot, $start_timestamp, $end_timestamp);
 
-            // Separate the slot
-            // If there's only one hour interval
-            if ($slotEvent->start == date('Y-m-d H:i:s', $start_timestamp) && $slotEvent->end == date('Y-m-d H:i:s', $end_timestamp)){
-                $slotEvent->delete();
-            }
-            // If the first slot is picked
-            if ($slotEvent->start == date('Y-m-d H:i:s', $start_timestamp)){
-                // Updating
-                $slotEvent->update([
-                    'start' => date('Y-m-d H:i:s', $end_timestamp) ,
-                    'start_time' => date('H:i:s', $end_timestamp)
-                ]);
-            }
-            // If the last slot is picked
-            else if ($slotEvent->end == date('Y-m-d H:i:s', $end_timestamp)){
-                // Updating
-                $slotEvent->update([
-                    'end' => date('Y-m-d H:i:s', $start_timestamp) ,
-                    'end_time' => date('H:i:s', $start_timestamp)
-                ]);
-            }
-            // If an intermediate slot is picked
-            else {
-                //Creating other half
-                Event::create([
-                    'place_id' => $slotEvent->place_id,
-                    'discipline_id' => $slotEvent->discipline_id,
-                    'discipline_type' => 'slot',
-                    'date' => $slotEvent->date,
-                    'start_time' => date('H:i:s', $end_timestamp),
-                    'end_time' => $slotEvent->end_time,
-                    'start' => date('Y-m-d H:i:s', $end_timestamp) ,
-                    'end' => $slotEvent->end,
-                    'participants' => 1,
-                    'presents' => 0,
-                    'participants_max' => 1
-                ]);
-
-                // Updating
-                $slotEvent->update([
-                    'end' => date('Y-m-d H:i:s', $start_timestamp) ,
-                    'end_time' => date('H:i:s', $start_timestamp)
-                ]);
-            }
         } catch (\Exception $e){
             return back()->with('error', __('Could\'nt make the reservation'));
         }
 
         //make the reservation
-        $this->reservationSlot($user, $event);
+        $this->reservationTherapie($user, $event);
         return redirect()->route('dashboard.history')->with('message', __('The event has been successfully booked'));
 
     }
 
-    public function reservationSlot(User $user, Event $event){
+    /**
+     *  separateSlot method handles the separation of 'slot' events, when making a reservation for a therapy session
+     *  takes into consideration 4 cases:
+     *  > Selecting the first interval of time of a slot collection
+     *  > Selecting the last interval of time if a slot collection
+     *  > Selecting an interval somewhere in the middle of slot the collection
+     *  > Selecting the only interval of the slot collection
+     *  @param Event $event, the event of the selected time interval
+     *  @param int $start_timestamp, the start of the slot collection
+     *  @param int $end_timestamp, the end of the slot collection
+     */
+    public function separateSlot(Event $event, int $start_timestamp, int $end_timestamp){
+        // Separate the slot
+
+        // If there's only one time interval
+        if ($event->start == date('Y-m-d H:i:s', $start_timestamp) && $event->end == date('Y-m-d H:i:s', $end_timestamp)){
+            $event->delete();
+        }
+
+        // If the first slot is picked
+        if ($event->start == date('Y-m-d H:i:s', $start_timestamp)){
+            // Updating
+            $event->update([
+                'start' => date('Y-m-d H:i:s', $end_timestamp) ,
+                'start_time' => date('H:i:s', $end_timestamp)
+            ]);
+        }
+        // If the last slot is picked
+        else if ($event->end == date('Y-m-d H:i:s', $end_timestamp)){
+            // Updating
+            $event->update([
+                'end' => date('Y-m-d H:i:s', $start_timestamp) ,
+                'end_time' => date('H:i:s', $start_timestamp)
+            ]);
+        }
+        // If an intermediate slot is picked
+        else {
+            //Creating other half
+            Event::create([
+                'place_id' => $event->place_id,
+                'discipline_id' => $event->discipline_id,
+                'discipline_type' => 'slot',
+                'date' => $event->date,
+                'start_time' => date('H:i:s', $end_timestamp),
+                'end_time' => $event->end_time,
+                'start' => date('Y-m-d H:i:s', $end_timestamp) ,
+                'end' => $event->end,
+                'participants' => 1,
+                'presents' => 0,
+                'participants_max' => 1
+            ]);
+
+            // Updating
+            $event->update([
+                'end' => date('Y-m-d H:i:s', $start_timestamp) ,
+                'end_time' => date('H:i:s', $start_timestamp)
+            ]);
+        }
+    }
+
+
+    /**
+     *  reattachSlot method handles the reattachment of 'slot' events, when cancelling a reservation for a therapy session
+     *  takes into consideration 4 cases:
+     *  > Selecting the first interval of time of a slot collection
+     *  > Selecting the last interval of time if a slot collection
+     *  > Selecting an interval somewhere in the middle of slot the collection
+     *  > Selecting the only interval of the slot collection
+     *  @param Event $event, the event of the selected time interval
+     */
+    public function reattachSlot(Event $event){
+        //search for the slot before and after the event
+        $beforeSlot = Event::where('discipline_id', $event->discipline_id)->where('discipline_type', 'slot')->where('end', $event->start)->first();
+        $afterSlot = Event::where('discipline_id', $event->discipline_id)->where('discipline_type','=', 'slot')->where('start', '=' ,$event->end)->first();
+
+        // If there's only one time interval
+        if(!$beforeSlot && !$afterSlot){
+            $event->update([
+                'discipline_type' => 'slot'
+            ]);
+        }
+
+        // If the first slot is picked
+        if(!$beforeSlot && $afterSlot){
+            $afterSlot->update([
+                'start' => $event->start,
+                'start_time' => $event->start_time
+            ]);
+
+        }
+
+        // If the last slot is picked
+        else if(!$afterSlot && $beforeSlot){
+            $beforeSlot->update([
+                'end' => $event->end,
+                'end_time' => $event->end_time
+            ]);
+        }
+
+        // If an intermediate slot is picked
+        else{
+            $beforeSlot->update([
+                'end' => $afterSlot->end,
+                'end_time' => $afterSlot->end_time
+            ]);
+            $afterSlot->update([
+                'deleted_at' => now()
+            ]);
+        }
+
+    }
+
+    public function reservationTherapie(User $user, Event $event){
         try {
             $user->reservation()->create([
                 'discipline_id' => $event->discipline_id,
@@ -122,20 +192,15 @@ class CartRepository {
     public function destroyReservation(int $event){
         try{
             $reservation = Reservation::where('event_id', $event)->where('student_id', auth()->user()->id)->first();
-            $currentEvent = Event::find($event);
-
             $reservation->update([
                 'cancelled_at' => now(),
+                'deleted_at' => now(),
                 'cancelled_by' => auth()->user()->id
             ]);
-
-            if ($reservation->discipline_type == 'yoga' || $reservation->discipline_type == 'workshop' || $reservation->discipline_type == 'training') {
-                // Update the event  to add the vacant place
+            // TODO: change to therapie when database is updated
+            if ($reservation->discipline_type != "therapy") {
                 // Update the user booklet to add the booklet spent on the reservation
                 $user_booklet = UserBooklet::find($reservation->user_booklet_id);
-                $currentEvent->update([
-                    'participants' => $event->participants - 1,
-                ]);
                 $user_booklet->update([
                     'sessions_used' => $user_booklet->sessions_used - 1,
                     'sessions_left' => $user_booklet->sessions_left + 1

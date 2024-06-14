@@ -166,7 +166,7 @@
                                 const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
                                 const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
                                 // Redirecting to the cart page with modelId
-                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp + '&go_to_cart=1' , "_blank")
+                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
                             }
                         });
                     }
