@@ -35,7 +35,8 @@ class HomeController extends Controller
     public function loadEvents(){
         $dt = new DateTime();
         $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
-        $allEvents = Event::all()->where('start', '>=', $date);
+        $allEvents = Event::all()->where('start', '>=', $date)
+            ->whereNotIn('discipline_type',['therapie','slot']);
 
         $events = EventRepository::generate_calendar($allEvents);
 

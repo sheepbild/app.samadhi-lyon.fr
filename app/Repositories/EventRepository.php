@@ -13,12 +13,12 @@ class EventRepository {
             $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
 
             //If there's no one logged in then the reservation is null (Therapie)
-//            if ($event->discipline_type == 'therapie'){
-//                $reservation = (auth()->user()) ? auth()->user()->reservation->where('student_id', $event->id)->first() : null;
-//                if ($reservation == null) continue;
-//            }
+            if ($event->discipline_type == 'therapie'){
+                $reservation = (auth()->user()) ? auth()->user()->reservation->where('event_id', $event->id)->first() : null;
+                if ($reservation == null) continue;
+            }
 
-            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || $cart  || $places < 1);
+            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || ($cart && $cart->status != 'cancel')  || $places < 1);
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);

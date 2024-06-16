@@ -100,7 +100,7 @@
                         html: `
                             <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
                             font-family: 'Inter', sans-serif;">
-                            <div> <strong>${info.event.title}</strong> </div>
+                            <div> <strong> {{ __('Available: ') }} </strong> </div>
                             <div>${info.event.start.toLocaleDateString(
                             "{{ session('calendar-locale') }}",
                             {

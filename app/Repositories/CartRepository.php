@@ -29,7 +29,7 @@ class CartRepository {
     public function storeSlot(int $id, string $start, string $end)
     {
         try {
-            // Get the event, slot type to update
+            // /Get the event, slot type to update
             $slot = Event::find($id);
             $user = auth()->user();
             // Create a new event for the therapy
@@ -40,6 +40,7 @@ class CartRepository {
             $event = Event::create([
                 'place_id' => $slot->place_id,
                 'discipline_id' => $slot->discipline_id,
+                'user_id' => $slot->user_id,
                 'discipline_type' => 'therapie',
                 'date' => date('Y-m-d', $start_timestamp),
                 'start' => date('Y-m-d H:i:s', $start_timestamp),
@@ -48,7 +49,7 @@ class CartRepository {
                 'end_time' => date('H:i:s', $end_timestamp),
                 'participants' => 1,
                 'presents' => 0,
-                'participants_max' => 1
+                'participants_max' => 1,
             ]);
             // Handle the separation of slots events in another method
             $this->separateSlot($slot, $start_timestamp, $end_timestamp);
@@ -104,6 +105,7 @@ class CartRepository {
             Event::create([
                 'place_id' => $event->place_id,
                 'discipline_id' => $event->discipline_id,
+                'user_id' => $event->user_id,
                 'discipline_type' => 'slot',
                 'date' => $event->date,
                 'start_time' => date('H:i:s', $end_timestamp),
@@ -112,7 +114,7 @@ class CartRepository {
                 'end' => $event->end,
                 'participants' => 1,
                 'presents' => 0,
-                'participants_max' => 1
+                'participants_max' => 1,
             ]);
 
             // Updating
@@ -179,7 +181,7 @@ class CartRepository {
         try {
             $user->reservation()->create([
                 'discipline_id' => $event->discipline_id,
-                'discipline_type' => 'therapy',
+                'discipline_type' => 'therapie',
                 'event_id' => $event->id,
                 'has_participated' => 0,
                 'student_id' => $user->id
@@ -197,8 +199,7 @@ class CartRepository {
                 'deleted_at' => now(),
                 'cancelled_by' => auth()->user()->id
             ]);
-            // TODO: change to therapie when database is updated
-            if ($reservation->discipline_type != "therapy") {
+            if ($reservation->discipline_type != "therapie") {
                 // Update the user booklet to add the booklet spent on the reservation
                 $user_booklet = UserBooklet::find($reservation->user_booklet_id);
                 $user_booklet->update([
@@ -211,6 +212,5 @@ class CartRepository {
             return back()->with('error', $e);
         }
     }
-
 
 }
