@@ -33,6 +33,7 @@ class EventRepository {
                 'end' => $event->end,
                 'end_datetime' => $event->end,
                 'duration_class' => ($event->discipline_type == 'yoga') ? optional($event->discipline)->duration : optional($event->discipline)->duree_seance,
+                'pause' => ($event->discipline_type == 'yoga') ? null : optional($event->discipline)->pause,
                 'participants_max' => $event->participants_max,
                 'participants' => $event->participants,
                 'places' => $places,
