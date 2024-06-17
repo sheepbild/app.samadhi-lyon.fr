@@ -5,11 +5,12 @@
     <script type="module">
         document.addEventListener('DOMContentLoaded', function (){
             //Generate slots options
-            function generateSlots(startTime, endTime, duration) {
+            function generateSlots(startTime, endTime, duration, pause) {
                 //Converts into js datetime type
                 const start = new Date(startTime);
                 const end = new Date(endTime);
                 const [durationHours, durationMinutes] = duration.split(':').map(Number);
+                const [pauseHours, pauseMinutes] = pause.split(':').map(Number);
                 //create the slots array
                 const slots = [];
                 //aux variable that contains the current hour
@@ -19,10 +20,21 @@
                     //create a next time so it keeps progressing
                     const next = new Date(current);
                     //Adding the hours and minutes if needed
-                    next.setHours(next.getHours() + durationHours);
-                    next.setMinutes(next.getMinutes() + durationMinutes);
+                    next.setHours(next.getHours() + durationHours + pauseHours);
+                    next.setMinutes(next.getMinutes() + durationMinutes + pauseMinutes);
                     let currentTimeStamp = current.getTime();
                     let nextTimeStamp = next.getTime();
+                    // Check if the current/next slot is between 12:00 PM and 12:59 PM
+                    if (current.getHours() === 12 || next.getHours() === 12) {
+                        current.setHours(13);  // Skip to 1:00 PM
+                        current.setMinutes(0);
+                        continue;  // Skip the rest of the loop and start next iteration
+                    }
+                    // Check if the next slot is between 6:00 pm
+                    if  ((current.getHours() >= 18 && current.getMinutes() > 0) || (next.getHours() >= 18 && next.getMinutes() > 0)){
+                        break; // Exit the loop if the next slot goes beyond 6:00 PM
+                    }
+
                     //Goes and changes the format for readability
                     slots.push({
                         time: `${formatTime(current)} - ${formatTime(next)}`,
@@ -100,7 +112,7 @@
                         html: `
                             <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
                             font-family: 'Inter', sans-serif;">
-                            <div> <strong>${info.event.title}</strong> </div>
+                            <div> <strong> {{ __('Available: ') }} </strong> </div>
                             <div>${info.event.start.toLocaleDateString(
                             "{{ session('calendar-locale') }}",
                             {
@@ -139,13 +151,13 @@
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
                     // Getting the slots
-                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.duration_class);
+                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.duration_class, info.event.extendedProps.pause);
                     // Extract the time attribute from slotTimes
                     const inputOptions = slotTimes.reduce((options, slot) => {
                         options[slot.time] = slot.time;
                         return options;
                     }, {});
-                    if(info.event.extendedProps.discipline_type === 'slot'){
+                    if(info.event.extendedProps.discipline_type === 'slot' && info.event.extendedProps.start_time !== '12:00:00'){
                         //Calendar with inputs
                         Swal.fire({
                             title: "{{ __('Do you want to make a reservation?') }}",
@@ -166,7 +178,7 @@
                                 const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
                                 const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
                                 // Redirecting to the cart page with modelId
-                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp + '&go_to_cart=1' , "_blank")
+                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
                             }
                         });
                     }
