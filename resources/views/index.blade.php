@@ -124,7 +124,7 @@
             </div>
 
             <div class="pb-20 md:pb-24 lg:pb-32">
-                <div class="mb-12 flex flex-col items-center justify-between sm:mb-10 sm:flex-row sm:pb-4 lg:pb-0">
+                <div class="mb-12 flex flex-col items-center justify-between sm:mb-6 sm:flex-row sm:pb-4 lg:pb-0">
                     <div class="text-center sm:text-left">
                         <h2
                             class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl"

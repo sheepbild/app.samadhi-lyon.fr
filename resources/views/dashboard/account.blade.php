@@ -13,7 +13,7 @@
                         <h1 class="font-hkbold mb-12 text-2xl text-secondary sm:text-left">
                             {{ __('General')  }}
                         </h1>
-                        <form action="{{ route('dashboard.account.update') }}" method="POST">
+                        <form action="{{ route('dashboard.account.update') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">

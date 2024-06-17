@@ -27,7 +27,7 @@
 
                 <button
                     @click="mobileSearch = !mobileSearch"
-                    class="group ml-2 block cursor-pointer rounded-full border-2 border-transparent p-2 transition-colors hover:border-primary focus:outline-none sm:ml-3 sm:p-4 md:ml-5 lg:mr-8 lg:hidden"
+                    class="hidden group ml-2 block cursor-pointer rounded-full border-2 border-transparent p-2 transition-colors hover:border-primary focus:outline-none sm:ml-3 sm:p-4 md:ml-5 lg:mr-8 lg:hidden"
                 >
                     <img
                         src="/assets/img/icons/icon-search.svg"
@@ -41,7 +41,7 @@
                     />
                 </button>
 
-                <div class="sm:col-span-3">
+                <div class="sm:col-span-3 {{ optional(auth()->user())->hasRole('Administrateur') ? '' : 'hidden' }}">
                     <form class="mt-2" method="POST" action="{{ route('lang.switch') }}">
                         @csrf
                         <select onchange="this.form.submit()" id="lang" name="lang" autocomplete="country-name" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6">

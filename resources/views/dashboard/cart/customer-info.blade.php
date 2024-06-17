@@ -3,7 +3,7 @@
 @section('content')
     <div class="container border-t border-grey-dark">
         <div class="flex flex-col items-center justify-between pt-10 pb-16 sm:pt-12 sm:pb-20 lg:flex-row lg:pb-24">
-            <div class="lg:w-2/3 lg:pr-16 xl:pr-20">
+            <form action="{{ route('cart.update_customer_info') }}" class="lg:w-2/3 lg:pr-16 xl:pr-20">
                 <x-dashboard.cart-breadcrumb />
                 <div class="pt-10 md:pt-12">
                     <div class="flex flex-col-reverse items-center justify-between sm:flex-row">
@@ -20,7 +20,9 @@
                             type="email"
                             placeholder="{{ __('Enter your email address') }}"
                             value="{{ auth()->user()->email }}"
-                            class="form-input"
+                            name="email"
+                            class="form-input bg-grey"
+                            disabled
                             id="email"
                         />
 {{--                            <div class="flex items-center pt-4">--}}
@@ -41,60 +43,53 @@
                                 type="text"
                                 placeholder="{{ __('First Name') }}"
                                 value="{{ auth()->user()->first_name }}"
-                                class="form-input mb-4 mr-2 sm:mb-5"
+                                class="form-input mb-4 mr-2 sm:mb-5 bg-grey"
+                                disabled
                                 id="first_name"
                             />
                             <input
                                 type="text"
                                 placeholder="{{ __('Last Name') }}"
                                 value="{{ auth()->user()->last_name }}"
-                                class="form-input mb-4 ml-1 sm:mb-5"
+                                class="form-input mb-4 ml-1 sm:mb-5 bg-grey"
+                                disabled
                                 id="last_name"
                             />
                         </div>
                         <input
                             type="text"
-                            placeholder="{{ __('You address') }}"
-                            value="{{ auth()->user()->adresse_rue }},{{ auth()->user()->adresse_ville }}, {{ auth()->user()->adresse_cp }} {{ auth()->user()->adresse_pays }}"
+                            placeholder="{{ __('Address') }}"
+                            name="street"
+                            value="{{ auth()->user()->street }}"
                             class="form-input mb-4 sm:mb-5"
                             id="address"
                         />
                         <input
                             type="text"
-                            placeholder="{{ __('Apartment, Suite, etc') }}"
-                            value="{{ auth()->user()->adresse_rue }}"
-                            class="form-input mb-4 sm:mb-5"
-                            id="address2"
-                        />
-                        <input
-                            type="text"
                             placeholder="{{ __('City') }}"
-                            value="{{ auth()->user()->adresse_ville }}"
+                            value="{{ auth()->user()->city }}"
                             class="form-input mb-4 sm:mb-5"
+                            name="city"
                             id="city"
                         />
                         <div class="flex justify-between">
                             <input
                                 type="text"
-                                placeholder="{{ __('Country/Region') }}"
-                                value="{{ auth()->user()->adresse_pays }}"
+                                placeholder="{{ __('Country') }}"
+                                value="{{ auth()->user()->country }}"
                                 class="form-input mb-4 sm:mb-5"
+                                name="country"
                                 id="country"
                             />
                             <input
                                 type="number"
-                                placeholder="{{ __('Post code') }}"
-                                value="{{ auth()->user()->adresse_cp }}"
+                                placeholder="{{ __('Zip Code') }}"
+                                value="{{ auth()->user()->zip_code }}"
                                 class="form-input mb-4 ml-1 sm:mb-5"
-                                id="post_code"
+                                name="zip_code"
+                                id="zip_code"
                             />
                         </div>
-{{--                            <div class="flex items-center pt-2">--}}
-{{--                                <input type="checkbox" class="form-checkbox" id="save_info" />--}}
-{{--                                <p class="pl-3 font-hk text-sm text-secondary">--}}
-{{--                                    Save this information for next time--}}
-{{--                                </p>--}}
-{{--                            </div>--}}
                     </div>
                     <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
                         <a
@@ -104,12 +99,12 @@
                             <i class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary"></i>
                             {{ __('Return to Cart') }}
                         </a>
-                        <a href="/cart/chose-booklet" class="btn btn-primary">
-                            {{ __('Continue to shipping method') }}
-                        </a>
+                        <button class="btn btn-primary">
+                            {{ __('Continue to payment') }}
+                        </button>
                     </div>
                 </div>
-            </div>
+            </form>
                 {{--  Here is the items info--}}
             <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts "/>
         </div>

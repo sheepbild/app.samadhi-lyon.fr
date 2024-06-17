@@ -49,6 +49,9 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/customer-info', [CartController::class, 'customer'])
         ->name('cart.customer');
 
+    Route::get('/cart/update_customer_info', [CartController::class, 'update_customer'])
+        ->name('cart.update_customer_info');
+
     Route::get('/cart/chose-booklet', [CartController::class, 'booklet'])
         ->name('cart.info');
 

@@ -93,21 +93,32 @@ class DashboardController extends Controller
                 ]
             ]);
 
-            if(request()->photo) {
-                $fichier = time() .'_'. request()->photo->getClientOriginalName();
-                $chemin = request()->file('photo')->storeAs('', $fichier, 'public');
+            if (request()->hasFile('photo')) {
+                // Validate the file
+                request()->validate([
+                    'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+                ]);
 
+                // Generate a unique file name
+                $fileName = time() . '_' . preg_replace('/\s+/', '_', request()->photo->getClientOriginalName());
+
+                // Define the target path
+                $targetPath = '/var/www/html/manager.samadhi-lyon.fr/prod/public/storage/' . $fileName;
+
+                // Move the file to the target directory
+                request()->file('photo')->move('/var/www/html/manager.samadhi-lyon.fr/prod/public/storage', $fileName);
+
+                // Update the user's avatar_url
                 $user->update([
-                    'avatar_url' => $fichier
+                    'avatar_url' => $fileName
                 ]);
             }
-
             $user->update([
                 'account_status' => $attributes['account_status'],
                 'first_name' => $attributes['first_name'],
                 'last_name' => $attributes['last_name'],
                 'tel' => $attributes['tel'],
-                'email' => $attributes['email'],
+                //'email' => $attributes['email'],
                 'website' => $attributes['website'],
                 'birth_date' => $attributes['birth_date'],
                 'sexe' => $attributes['sexe'],

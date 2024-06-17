@@ -67,6 +67,10 @@
                 background: var(--fc-non-business-color);
                 display: none !important;
             }
+            .fc .fc-toolbar-title {
+                font-size:1em;
+                margin-left:2px;
+            }
         </style>
 
         <!-- jQuery script-->

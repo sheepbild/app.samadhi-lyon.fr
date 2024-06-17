@@ -8,171 +8,224 @@
         <a
             href="/"
             class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >Home
+        >
+            {{ __('Home') }}
         </a>
         <a
-            href="/account/wishlist.html"
+            href="{{ route('about') }}"
             class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >Wishlist
+        >
+            {{ __('Discover the place') }}
         </a>
         <div
             class="block w-full border-b border-grey-dark py-3"
             x-data="{
-                isParentAccordionOpen: false
+                isParentAccordion1Open: false
             }"
         >
             <div
                 class="flex items-center justify-between"
-                @click="isParentAccordionOpen = !isParentAccordionOpen"
+                @click="isParentAccordion1Open = !isParentAccordion1Open"
             >
-        <span
-            class="block font-hk font-medium transition-colors"
-            :class="isParentAccordionOpen ? 'text-primary' : 'text-secondary'"
-        >Collections</span
-        >
+                <span
+                    class="block font-hk font-medium transition-colors"
+                    :class="isParentAccordion1Open ? 'text-primary' : 'text-secondary'"
+                >
+                    Yoga & Pilates
+                </span>
                 <i
                     class="bx text-xl text-secondary"
-                    :class="isParentAccordionOpen ? 'bx-chevron-down' : 'bx-chevron-left'"
+                    :class="isParentAccordion1Open ? 'bx-chevron-down' : 'bx-chevron-left'"
                 ></i>
             </div>
             <div
                 class="transition-all"
-                :class="isParentAccordionOpen ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
+                :class="isParentAccordion1Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
             >
                 <div
                     x-data="{
-                    isAccordionOpen: false
+                    isAccordion1Open: false
                 }"
                 >
                     <div
                         class="flex items-center pt-3"
-                        @click="isAccordionOpen = !isAccordionOpen"
+                        @click="isAccordion1Open = !isAccordion1Open"
                     >
                         <i
                             class="bx pr-3 text-xl transition-colors"
-                            :class="isAccordionOpen ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
+                            :class="isAccordion1Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
                         ></i>
                         <a
-                            href="/collection-grid.html"
+                            href="{{ route('yoga_classes.index') }}"
                             class="font-hk font-medium transition-colors"
-                            :class="isAccordionOpen ? 'text-primary' : 'text-grey-darkest'"
-                        >Men's Fashion</a
+                            :class="isAccordion1Open ? 'text-primary' : 'text-grey-darkest'"
+                        >{{ __('Current Classes') }}</a
                         >
                     </div>
                     <div
                         class="pl-12 transition-all"
-                        :class="isAccordionOpen ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
+                        :class="isAccordion1Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                     >
-                        <a
-                            href="/collection-grid.html"
-                            class="mt-2 block font-hk font-medium text-secondary"
-                        >T-Shirts</a
-                        >
-                        <a
-                            href="/collection-grid.html"
-                            class="mt-2 block font-hk font-medium text-secondary"
-                        >Shirts</a
-                        >
-                        <a
-                            href="/collection-grid.html"
-                            class="mt-2 block font-hk font-medium text-secondary"
-                        >Men’s Bags</a
-                        >
-                        <a
-                            href="/collection-grid.html"
-                            class="mt-2 block font-hk font-medium text-secondary"
-                        >Travel Essentials</a
-                        >
+                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('6') as $yoga)
+                            <a
+                                href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                class="mt-2 block font-hk font-medium text-secondary"
+                            >
+                                {{ $yoga->title }}
+                                @if($yoga->auto_following_events)
+                                    <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                        {{ $yoga->auto_following_events }}
+                                    </span>
+                                @endif
+                            </a>
+                        @endforeach
                     </div>
                 </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Women's Fashion</a
+                <div
+                    x-data="{
+                    isAccordion2Open: false
+                }"
+                >
+                    <div
+                        class="flex items-center pt-3"
+                        @click="isAccordion2Open = !isAccordion2Open"
                     >
-                </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Baggage</a
+                        <i
+                            class="bx pr-3 text-xl transition-colors"
+                            :class="isAccordion2Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
+                        ></i>
+                        <a
+                            href="{{ route('yoga_classes.index') }}"
+                            class="font-hk font-medium transition-colors"
+                            :class="isAccordion2Open ? 'text-primary' : 'text-grey-darkest'"
+                        >{{ __('Most Popular') }}</a
+                        >
+                    </div>
+                    <div
+                        class="pl-12 transition-all"
+                        :class="isAccordion2Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                     >
-                </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Camp</a
-                    >
-                </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Personal Care</a
-                    >
-                </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Backpacks</a
-                    >
-                </div>
-                <div class="flex items-center pt-3">
-                    <i class="bx bx-chevron-right pr-3 text-xl text-grey-darkest"></i>
-                    <a
-                        href="/collection-grid.html"
-                        class="font-hk font-medium text-grey-darkest"
-                    >Pullovers</a
-                    >
+                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
+                            <a
+                                href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                class="mt-2 block font-hk font-medium text-secondary"
+                            >
+                                {{ $yoga->title }}
+                                @if($yoga->auto_following_participants)
+                                    <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                        {{ $yoga->auto_following_participants }}
+                                    </span>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
+
+
+        <div
+            class="block w-full border-b border-grey-dark py-3"
+            x-data="{
+                isParentAccordion2Open: false
+            }"
+        >
+            <div
+                class="flex items-center justify-between"
+                @click="isParentAccordion2Open = !isParentAccordion2Open"
+            >
+        <span
+            class="block font-hk font-medium transition-colors"
+            :class="isParentAccordion2Open ? 'text-primary' : 'text-secondary'"
+        >
+            Thérapies
+        </span
+        >
+                <i
+                    class="bx text-xl text-secondary"
+                    :class="isParentAccordion2Open ? 'bx-chevron-down' : 'bx-chevron-left'"
+                ></i>
+            </div>
+            <div
+                class="transition-all"
+                :class="isParentAccordion2Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
+            >
+                @foreach(App\Models\TherapieCategorie::all() as $cat)
+                    @if($cat->therapies->count())
+                        <div
+                            x-data="{
+                            isAccordion{{ $cat->id }}Open: false
+                        }"
+                        >
+                            <div
+                                class="flex items-center pt-3"
+                                @click="isAccordion{{ $cat->id }}Open = !isAccordion{{ $cat->id }}Open"
+                            >
+                                <i
+                                    class="bx pr-3 text-xl transition-colors"
+                                    :class="isAccordion{{ $cat->id }}Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
+                                ></i>
+                                <a
+                                    href="{{ route('yoga_classes.index') }}"
+                                    class="font-hk font-medium transition-colors"
+                                    :class="isAccordion{{ $cat->id }}Open ? 'text-primary' : 'text-grey-darkest'"
+                                >{{ $cat->title }}</a
+                                >
+                            </div>
+                            <div
+                                class="pl-12 transition-all"
+                                :class="isAccordion{{ $cat->id }}Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
+                            >
+                                @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
+                                    <a
+                                        href="{{ route('therapies.show', $therapy->id) }}"
+                                        class="mt-2 block font-hk font-medium text-secondary"
+                                    >
+                                        {{ $therapy->title }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        </div>
         <a
-            href="/about.html"
+            href="{{ route('trainings.index') }}"
+            class="block border-b-2 @if(session()->get('link') == 'trainings') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+        ></a
+        >
+        <a
+            href="{{ route('trainings.index') }}"
             class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >About
+        >
+            {{ __('Trainings') }}
         </a>
         <a
-            href="/contact#faq"
+            href="{{ route('workshops.index') }}"
             class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >FAQ
-        </a>
-        <a
-            href="/blog.html"
-            class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >Blog
-        </a>
-        <a
-            href="/contact.html"
-            class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >Contact
+        >
+            {{ __('Workshops') }}
         </a>
         <div class="my-8">
             <a
                 href="/login"
                 class="btn btn-primary mb-4 w-full"
                 aria-label="Login button"
-            >Login Account</a
+            >{{ __('Login Account') }}</a
             >
 
             <a
                 href="/register"
                 class="block pl-3 text-center font-hk text-secondary underline md:text-lg"
-            >Create your account</a
             >
+                {{ __('Create a new account') }}
+            </a>
         </div>
     </div>
 </div>
 
-<div
+{{--<div
     class="pointer-events-none absolute inset-x-0 top-20 z-50 opacity-0 lg:top-28"
     :class="{ 'opacity-100 pointer-events-auto': mobileSearch }"
 >
@@ -196,7 +249,7 @@
             </form>
         </div>
     </div>
-</div>
+</div>--}}
 
 <div
     class="pointer-events-none absolute inset-x-0 z-50 opacity-0"

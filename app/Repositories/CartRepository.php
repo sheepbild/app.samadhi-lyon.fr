@@ -11,6 +11,11 @@ use App\Models\User;
 use App\Models\UserBooklet;
 
 class CartRepository {
+    public static function getCartBookletNeeded() {
+        $booklets['yoga'] = auth()->user()->pendingCarts->count();
+
+        return $booklets;
+    }
 
     public function store(int $id){
         $cart = Cart::where('event_id', $id)->first();

@@ -45,7 +45,7 @@
                             {{ __('Current Classes') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('6') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('7') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
@@ -74,9 +74,9 @@
                                         class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }}
-                                        @if($yoga->following_events->count())
+                                        @if($yoga->auto_following_participants)
                                             <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                                {{ $yoga->following_events->count() }}
+                                                {{ $yoga->auto_following_participants }}
                                             </span>
                                         @endif
                                     </a>
@@ -108,35 +108,13 @@
                 ></i>
             </div>
             <div
-                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-2/3 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-3/4 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             >
                 <div
-                    class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
+                    class="relative flex rounded-b bg-white p-4 shadow-lg transition-all"
                 >
                     <div class="relative z-20 flex-1">
-                        @php $cat_ids = [3] @endphp
-                        @foreach($cat_ids as $cat_id)
-                            @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp
-                            @if($cat->therapies->count())
-                                <h4 class="font-hkbold mb-2 text-base text-secondary mt-2">
-                                    {{ $cat->title }}
-                                </h4>
-                                <ul>
-                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
-                                        <li>
-                                            <a
-                                                href="{{ route('therapies.show', $therapy->id) }}"
-                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
-                                            >
-                                                {{ $therapy->title }}
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
-                        @endforeach
-                    </div><div class="relative z-20 flex-1">
-                        @php $cat_ids = [3] @endphp
+                        @php $cat_ids = [2,3] @endphp
                         @foreach($cat_ids as $cat_id)
                             @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp
                             @if($cat->therapies->count())

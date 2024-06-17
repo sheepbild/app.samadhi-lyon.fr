@@ -138,55 +138,18 @@
                         >
                             {{ __('Cart Total') }}
                         </h4>
-                        <div>
-                            {{--<p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Note') }}</p>
-                            <p class="pb-4 font-hk text-sm text-secondary">
-                                {{ __('Special instructions for us') }}.
-                            </p>
-                            <label for="cart_note" class="relative block h-0 w-0 overflow-hidden">
-                                {{ __('Cart Note') }}
-                            </label>
-                            <textarea
-                                rows="5"
-                                placeholder="{{ __('Enter your text') }}"
-                                class="form-textarea"
-                                id="cart_note"
-                            ></textarea>--}}
-                        </div>
-                        <div class="pt-4">
-{{--                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>--}}
-{{--                            <div class="flex justify-between">--}}
-{{--                                <label--}}
-{{--                                    for="discount_code"--}}
-{{--                                    class="relative block h-0 w-0 overflow-hidden"--}}
-{{--                                >{{ __('Discount Code') }}</label--}}
-{{--                                >--}}
-{{--                                <input--}}
-{{--                                    type="text"--}}
-{{--                                    placeholder="{{ __('Discount Code') }}"--}}
-{{--                                    class="form-input w-3/5 xl:w-2/3"--}}
-{{--                                    id="discount_code"--}}
-{{--                                />--}}
-{{--                                <button--}}
-{{--                                    class="btn btn-outline btn-sm ml-4 w-2/5 lg:ml-2 xl:ml-4 xl:w-1/3"--}}
-{{--                                    aria-label="Apply button"--}}
-{{--                                >--}}
-{{--                                    {{ __('Apply') }}--}}
-{{--                                </button>--}}
-{{--                            </div>--}}
-                        </div>
                         <div class="mb-12 pt-4">
                             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
                             <div class="flex justify-between border-b border-grey-darker pb-1">
                                 <span class="font-hk text-secondary">{{ __('Subtotal') }}</span>
-                                <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
                             </div>
                             @if(isset($coupon))
                                 <div
                                     class="flex justify-between border-b border-grey-darker pt-2 pb-1"
                                 >
                                     <span class="font-hk text-secondary">{{ __('Coupon applied') }}</span>
-                                    <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                    <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
                                 </div>
                             @endif
                             {{--
@@ -199,7 +162,7 @@
                             --}}
                             <div class="flex justify-between pt-3">
                                 <span class="font-hkbold text-secondary">Total</span>
-                                <span class="font-hkbold text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                <span class="font-hkbold text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
                             </div>
                         </div>
                         @if(auth()->user()->pendingCarts->count())

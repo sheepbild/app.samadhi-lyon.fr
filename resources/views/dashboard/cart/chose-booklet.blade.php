@@ -30,7 +30,7 @@
                                 <p class="font-hk text-secondary">{{ __('Billing address') }}</p>
                             </div>
                             <div class="w-3/5">
-                                <p class="font-hk text-secondary">{{ auth()->user()->adresse_rue }}, {{ auth()->user()->adresse_ville }} {{ auth()->user()->adresse_cp }} {{ auth()->user()->adresse_pays }}</p>
+                                <p class="font-hk text-secondary">{{ auth()->user()->street }}, {{ auth()->user()->city }} {{ auth()->user()->zip_code }} {{ auth()->user()->country }}</p>
                             </div>
                             <div class="w-1/5 text-right">
                                 <a href="/cart/customer-info" class="font-hk text-primary underline">
@@ -56,9 +56,9 @@
                                                 id="buy_booklets"
                                                 value="pay"
                                             />
-                                            <p class="ml-3 font-hk text-secondary">
+                                            <label for="buy_booklets" class="ml-3 font-hk text-secondary">
                                                 {{ __('Purchase new booklets') }}
-                                            </p>
+                                            </label>
                                         </div>
                                     </div>
                                     @if(auth()->user()->booklets()->first())

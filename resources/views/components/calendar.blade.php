@@ -10,33 +10,27 @@
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
-                initialView: 'timeGridWeek',
+                initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
                 minTime: '08:00:00',
                 maxTime: '21:00:00',
                 headerToolbar: {
                     left: 'prev,next',
                     center: 'title',
-                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
+                    right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
+                },
+                // responsive
+                windowResize: function(view) {
+                    if ($(window).width() < 765){
+                        $('#calendar').fullCalendar( 'changeView', 'timeGridDay' );
+                    } else {
+                        $('#calendar').fullCalendar( 'changeView', 'timeGridWeek' );
+                    }
                 },
                 contentHeight: 680,
                 businessHours: {
                     daysOfWeek: [1,2,3,4,5,6,7],
                     startTime: '08:00', // a start time (10am in this example)
                     endTime: '21:00', // an end time (6pm in this example)
-                },
-                view:{
-                    dayGrid: {
-                        // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
-                    },
-                    timeGrid: {
-                        // options apply to timeGridWeek and timeGridDay views
-                    },
-                    week: {
-                        // options apply to dayGridWeek and timeGridWeek views
-                    },
-                    day: {
-                        // options apply to dayGridDay and timeGridDay views
-                    }
                 },
                 events: @json($events),
                 viewDidMount: function(event, element) {

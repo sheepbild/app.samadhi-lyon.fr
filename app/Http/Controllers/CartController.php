@@ -42,6 +42,37 @@ class CartController extends Controller
         return view('dashboard.cart.cart');
     }
 
+    public function update_customer()
+    {
+        $attributes = request()->validate([
+            'street' => [
+                'string',
+                'nullable'
+            ],
+            'city' => [
+                'string',
+                'nullable'
+            ],
+            'country' => [
+                'string',
+                'nullable'
+            ],
+            'zip_code' => [
+                'string',
+                'nullable'
+            ],
+        ]);
+
+        auth()->user()->update([
+            'street' => $attributes['street'],
+            'city' => $attributes['city'],
+            'country' => $attributes['country'],
+            'zip_code' => $attributes['zip_code'],
+        ]);
+
+        return redirect()->route('cart.info');
+    }
+
     public  function customer()
     {
         return view('dashboard.cart.customer-info');

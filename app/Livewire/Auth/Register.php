@@ -39,7 +39,7 @@ class Register extends Component
             'last_name' => ['required'],
             'phone' => ['required'],
             'is_newsletter' => ['nullable'],
-            'email' => ['required', 'email', 'unique:users'],
+            'email' => ['required', 'email', 'unique:objects.users'],
             'password' => ['required', 'min:8', 'same:passwordConfirmation'],
         ]);
 
@@ -51,7 +51,7 @@ class Register extends Component
             'last_name' => $this->last_name,
             'is_newsletter' => $this->is_newsletter,
             'password' => Hash::make($this->password),
-            'source' => 'app.samadhi',
+            'source_creation' => 'app.samadhi',
         ]);
 
         event(new Registered($user));
