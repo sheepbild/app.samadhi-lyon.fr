@@ -22,24 +22,13 @@ class CartController extends Controller
     }
     public function cart() // ID of the yoga course
     {
-        if(request('modele')){
-            $event = request('modele');
-            if (request('start') && request('end')){
-                //Capturing all the parameters
-                $start = request('start');
-                $end = request('end');
-                $this->repo->storeSlot($event, $start, $end);
-            } else {
-                $this->repo->store($event);
-            }
-        }
-        if(request('go_to_cart')) {
-            return view('dashboard.cart.cart');
-        } elseif(request('add_to_cart')) {
-            return redirect()->back()->with('success', __('Item successfully added to your cart!'));
-        }
+        $this->repo->add_to_cart();
 
-        return view('dashboard.cart.cart');
+        if(request('go_back')) {
+            return redirect()->back()->with('success', __('Item successfully added to your cart!'));
+        } else {
+            return view('dashboard.cart.cart');
+        }
     }
 
     public function update_customer()
@@ -83,14 +72,17 @@ class CartController extends Controller
         return view('dashboard.cart.chose-booklet');
     }
     public function showPayment(){
+        $booklets_calculated = $this->repo->getCartBookletSelection();
         if (request()->session()->get('option') == 'use'){
             session()->keep(['option']);
             return view('dashboard.cart.payment-method', [
                 'booklets' => auth()->user()->getBooklets(),
+                'booklets_calculated' => $booklets_calculated,
                 'paymentMode' => null,
             ]);
         } else {
             return view('dashboard.cart.payment-method', [
+                'booklets_calculated' => $booklets_calculated,
                 'booklets' => null,
                 'paymentMode' => PaymentMode::all(),
             ]);

@@ -165,7 +165,7 @@
                             input: 'select',
                             inputOptions: inputOptions,
                             inputPlaceholder: "{{ __('Select an available hour slot') }}",
-                            confirmButtonColor: "#3085d6",
+                            confirmButtonColor: "#5D7074",
                             confirmButtonText: "{{ __('Make a reservation') }}",
                         }).then((result) => {
                             if (result.isConfirmed) { //Book

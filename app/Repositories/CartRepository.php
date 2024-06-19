@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 
+use App\Models\Booklet;
 use App\Models\Cart;
 use App\Models\Event;
 use App\Models\Reservation;
@@ -11,10 +12,74 @@ use App\Models\User;
 use App\Models\UserBooklet;
 
 class CartRepository {
+    protected $num;
+
+    public function add_to_cart() {
+        if(request('modele')){
+            $event = request('modele');
+            if (request('start') && request('end')){
+                //Capturing all the parameters
+                $start = request('start');
+                $end = request('end');
+                $this->storeSlot($event, $start, $end);
+            } else {
+                $this->store($event);
+            }
+        }
+    }
+
     public static function getCartBookletNeeded() {
         $booklets['yoga'] = auth()->user()->pendingCarts->count();
 
         return $booklets;
+    }
+
+    public function getCartBookletSelection() {
+        $yogas = self::getCartBookletNeeded()['yoga'];
+        $this->num = $yogas;
+        $booklets['yoga'] = Booklet::where('object_type', 'yoga')
+            ->where('type', 'collective')
+            ->orderByDesc('sessions_nb')->get()
+            ->mapWithKeys(function ($booklet) {
+
+            $divisor = $booklet->sessions_nb;
+            $count = intdiv($this->num, $divisor);
+            $this->num -= $count * $divisor;
+
+            return [$booklet->id => [
+                'id' => $booklet->id,
+                'title' => $booklet->title,
+                'object_type' => $booklet->object_type,
+                'price_ttc' => $booklet->price_ttc,
+                'tva_percent' => $booklet->tva_percent,
+                'sessions_nb' => $booklet->sessions_nb,
+                'count' => $count,
+                'using_nb' => $booklet->using_nb
+            ]];
+        });
+
+        return $booklets;
+    }
+
+    private function computeOutput($num)
+    {
+        $tens = intdiv($num, 10);
+        $ones = $num % 10;
+
+        $output = '';
+
+        if ($tens > 0) {
+            $output .= "{$tens}*10";
+        }
+
+        if ($ones > 0) {
+            if ($tens > 0) {
+                $output .= " + ";
+            }
+            $output .= "{$ones}*1";
+        }
+
+        return $output;
     }
 
     public function store(int $id){

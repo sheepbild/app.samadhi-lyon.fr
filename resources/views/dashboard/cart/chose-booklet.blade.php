@@ -41,7 +41,7 @@
                     </div>
                     <div class="pt-8 md:pt-10">
                         <h1 class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl">
-                            {{ __('Chose a booklet') }}
+                            {{ __('Choose a booklet') }}
                         </h1>
                         <form method="POST" action="/cart/payment-method">
                             @csrf
@@ -55,6 +55,7 @@
                                                 name="option"
                                                 id="buy_booklets"
                                                 value="pay"
+                                                checked
                                             />
                                             <label for="buy_booklets" class="ml-3 font-hk text-secondary">
                                                 {{ __('Purchase new booklets') }}
@@ -87,7 +88,7 @@
                                     <i
                                         class="bx bx-chevron-left pr-2 text-xl text-secondary transition-colors group-hover:text-primary"
                                     ></i>
-                                    Return to Cart
+                                    {{ __('Return to Cart') }}
                                 </a>
                                 <button type="submit"  class="btn btn-primary mb-3 sm:mb-0">{{ __('Select') }}</button>
                             </div>

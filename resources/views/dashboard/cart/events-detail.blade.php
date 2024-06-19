@@ -90,7 +90,7 @@
                             <i
                                 class="bx bx-chevron-left pr-2 text-xl text-secondary transition-colors group-hover:text-primary"
                             ></i>
-                            Return to Cart
+                            {{ __('Return to Cart') }}
                         </a>
                         <a href="/cart/payment-method" class="btn btn-primary mb-3 sm:mb-0"
                         >Continue to payment method</a

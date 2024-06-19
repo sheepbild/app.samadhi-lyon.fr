@@ -55,17 +55,17 @@
                             } else {
                                 phrase = "{{ __('Already booked') }}"
                             }
-                            booked_str = `<div style="background-color:white; padding:3px; border-radius:5px; width:50%; margin:3px;">
-                                        <svg style="vertical-align: middle; display: inline;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
+                            booked_str = `<div style="background-color:rgb(255,255,255); padding:1px; border-radius:5px; width:min-content; display:inline;">
+                                        <svg style="vertical-align: middle; display: inline; width:13px; height:13px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                        </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">`+ phrase +`</span>
+                                        </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3da147">`+ phrase +`</span>
                                         </div>`;
                             break;
                         case 'new':
-                            booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:50%; margin:3px;">
-                            <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
+                            booked_str = `<div style="background-color:rgb(255,255,255); padding:1px; border-radius:5px; width:min-content; display:inline;">
+                            <svg style="vertical-align: middle; display: inline-block; width:13px; height:13px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#B57467">
                               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                            </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
+                            </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#B57467; font-size:0.8em;">{{ __('Pending on Cart') }}</span>
                             </div>`;
                             break
                         default :
@@ -73,9 +73,15 @@
                             break;
                     }
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
+                    let second_str = '';
+                    if(info.event.start < date) {
+                        second_str = "{{ __('Finished') }}"
+                    } else {
+                        second_str = `{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants}`
+                    }
                     return {
                         html: `
-                            <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
+                            <div style="font-size: 12px; position: relative; cursor: `+ cursor +`;
                             font-family: 'Inter', sans-serif;">
                             <div> <strong>${info.event.title}</strong> </div>
                             <div>${info.event.start.toLocaleDateString(
@@ -94,8 +100,8 @@
                                 }
                             )}
                             </div>
-                            <div style="width:100%; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
-                            <div>{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants} </div>
+                            <div style="margin-bottom:3px;">`+ second_str +`</div>
+                            ${booked_str}
                             </div>
                         `
                     }
@@ -110,23 +116,20 @@
                          ${places}`,
                              showCancelButton: true,
                              showDenyButton: true,
-                             confirmButtonColor: "#3085d6",
-                             denyButtonColor: "#3085d6",
-                             cancelButtonColor: "#d33",
+                             confirmButtonColor: "#5D7074",
+                             denyButtonColor: "#5D7074",
+                             cancelButtonColor: "#B57467",
                              confirmButtonText: "{{ __('Yes, book and pay') }}",
-                             denyButtonText: "{{ __('Yes, add to cart') }}"
+                             denyButtonText: "{{ __('Yes, add to cart') }}",
+                             cancelButtonText: "{{ __('Cancel') }}"
                          }).then((result) => {
                              if (result.isConfirmed) { //Book and pay
-                                 // Accessing the properties of the `info` variable
-                                 console.log(info.event._def);
                                  // If you want to access the model : info.event.extendedProps;
                                  const modelId = info.event._def.publicId;
                                  // Redirecting to the cart page with modelId
-                                 window.open('/cart?modele=' + modelId +'&go_to_cart=1', "_blank")
+                                 window.open('/cart?modele=' + modelId +'&go_back=1', "_blank")
                              }
                              if (result.isDenied){ //Add to cart
-                                 // Accessing the properties of the `info` variable
-                                 console.log(info.event._def);
                                  // If you want to access the model : info.event.extendedProps;
                                  const modelId = info.event._def.publicId;
                                  // Redirecting to the cart page with modelId

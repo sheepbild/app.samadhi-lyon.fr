@@ -16,7 +16,7 @@
                     right: 50,
                 },
                 breakpoints: {
-                    1024: {
+                    1300: {
                         perPage: 3,
                         padding: {
                             left: 20,

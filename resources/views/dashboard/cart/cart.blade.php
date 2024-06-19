@@ -23,7 +23,7 @@
                                         >{{ __('Product Name') }}</span
                                         >
                                         </div>
-                                        <div
+                                        {{--<div
                                             class="w-1/4 pb-2 text-right sm:mr-2 sm:w-1/6 md:mr-18 lg:mr-12 lg:w-1/5 xl:mr-18 xl:w-1/4"
                                         >
                     <span class="font-hkbold text-sm uppercase text-secondary"
@@ -34,7 +34,7 @@
                                         <span class="font-hkbold text-sm uppercase text-secondary"
                                         >{{ __('Price') }}</span
                                         >
-                                        </div>
+                                        </div>--}}
                                     </div>
                                 </div>
 
@@ -79,7 +79,7 @@
                                         </span
                                         >
                                         </div>
-                                        <div
+                                        {{--<div
                                             class="w-full border-b-0 border-grey-dark pb-0 text-center sm:w-1/5 xl:w-1/4"
                                         >
                                             <small>Vous souhaitez inviter des amis ?</small>
@@ -113,7 +113,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>--}}
                                         <div class="w-1/4 pr-10 py-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
                                             <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
                                         </div>
@@ -141,46 +141,6 @@
                         >
                             {{ __('Cart Total') }}
                         </h4>
-<<<<<<< HEAD
-=======
-                        <div>
-                            {{--<p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Note') }}</p>
-                            <p class="pb-4 font-hk text-sm text-secondary">
-                                {{ __('Special instructions for us') }}.
-                            </p>
-                            <label for="cart_note" class="relative block h-0 w-0 overflow-hidden">
-                                {{ __('Cart Note') }}
-                            </label>
-                            <textarea
-                                rows="5"
-                                placeholder="{{ __('Enter your text') }}"
-                                class="form-textarea"
-                                id="cart_note"
-                            ></textarea>--}}
-                        </div>
-                        <div class="pt-4">
-                            {{--                            <p class="font-hkbold pt-1 pb-4 text-secondary">{{ __('Add Coupon') }}</p>--}}
-                            {{--                            <div class="flex justify-between">--}}
-                            {{--                                <label--}}
-                            {{--                                    for="discount_code"--}}
-                            {{--                                    class="relative block h-0 w-0 overflow-hidden"--}}
-                            {{--                                >{{ __('Discount Code') }}</label--}}
-                            {{--                                >--}}
-                            {{--                                <input--}}
-                            {{--                                    type="text"--}}
-                            {{--                                    placeholder="{{ __('Discount Code') }}"--}}
-                            {{--                                    class="form-input w-3/5 xl:w-2/3"--}}
-                            {{--                                    id="discount_code"--}}
-                            {{--                                />--}}
-                            {{--                                <button--}}
-                            {{--                                    class="btn btn-outline btn-sm ml-4 w-2/5 lg:ml-2 xl:ml-4 xl:w-1/3"--}}
-                            {{--                                    aria-label="Apply button"--}}
-                            {{--                                >--}}
-                            {{--                                    {{ __('Apply') }}--}}
-                            {{--                                </button>--}}
-                            {{--                            </div>--}}
-                        </div>
->>>>>>> 612810e76967dd8a1a1ccccdf0947a3afcd7471c
                         <div class="mb-12 pt-4">
                             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
                             <div class="flex justify-between border-b border-grey-darker pb-1">

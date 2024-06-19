@@ -19,7 +19,7 @@
                             />
                         </div>
                     </div>
-                    <p class="font-hk text-lg text-secondary">{{ $item->event->discipline->title }} ({{ $item->event->date }})</p>
+                    <p class="font-hk text-lg text-secondary">{{ $item->event->discipline->title }} ({{ Illuminate\Support\Carbon::parse($item->event->date)->format('d/m/Y') }})</p>
                 </div>
              @endforeach
         </div>
@@ -27,7 +27,7 @@
             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
             <div class="flex justify-between border-b border-grey-darker pb-1">
                 <span class="font-hk text-secondary">{{ __('Subtotal') }}</span>
-                <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                <span class="font-hk text-secondary">{{ App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
             </div>
             @if(isset($coupon))
                 <div

@@ -1,6 +1,6 @@
 @props(['discipline'])
 @if(count($discipline->reviews) == 0)
-    <span>{{ __('No reviews, yet') }}</span>
+    <span>{{ __('No reviews') }}</span>
 @else
     <div class="flex items-center">
         @for($i = 0; $i < 5; $i++)

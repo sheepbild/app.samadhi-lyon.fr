@@ -30,7 +30,7 @@
             <i
                 class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary">
             </i>
-            Return to Cart
+            {{ __('Return to Cart') }}
         </a>
         <button type="submit" class="btn btn-primary">{{ __('Select') }}</button>
     </div>

@@ -71,6 +71,16 @@
                 font-size:1em;
                 margin-left:2px;
             }
+            .form-quantity::-webkit-outer-spin-button,
+            .form-quantity::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            /* Firefox */
+            .form-quantity[type=number] {
+                -moz-appearance: textfield;
+            }
         </style>
 
         <!-- jQuery script-->

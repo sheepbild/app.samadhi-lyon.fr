@@ -101,7 +101,7 @@
                     href="{{ route('therapies.index') }}"
                     class="@if(session()->get('link') == 'therapies') font-bold text-primary @else border-white text-secondary @endif cursor-pointer px-2 font-hk text-lg transition-all group-hover:font-bold group-hover:text-primary"
                 >
-                    {{ __('Therapies') }}
+                    {{ __('Thérapies douces et bien-être') }}
                 </a>
                 <i
                     class="bx bx-chevron-down px-2 pl-2 text-secondary transition-colors group-hover:text-primary"
