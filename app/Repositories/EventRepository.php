@@ -18,7 +18,7 @@ class EventRepository {
                 if ($reservation == null) continue;
             }
 
-            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || ($cart && $cart->status != 'cancel')  || $places < 1);
+            $is_active = !(($cart && $cart->status != 'cancel')  || $places < 1 || self::time_difference($event->start) < 3 );
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
@@ -47,7 +47,21 @@ class EventRepository {
                 'backgroundColor' => $bg_color
             ];
         }
-
         return $events;
+    }
+
+    public static function time_difference(string $eventStart){
+        // Check the difference in date between the start of an event and the current time
+        $start = date_create($eventStart);
+        $now =  date_create();
+        // Calculate the time difference
+        $timeDifference = date_diff($now,$start);
+        // Turn the difference into hours
+        $differenceHours =  $timeDifference->days * 24 + $timeDifference->h + ($timeDifference->i / 60);
+        // if the event has past then make it negative
+        if($start < $now){
+            $differenceHours = - $differenceHours;
+        }
+        return $differenceHours;
     }
 }

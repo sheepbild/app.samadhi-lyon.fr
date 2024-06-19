@@ -11,11 +11,6 @@ use App\Models\User;
 use App\Models\UserBooklet;
 
 class CartRepository {
-    public static function getCartBookletNeeded() {
-        $booklets['yoga'] = auth()->user()->pendingCarts->count();
-
-        return $booklets;
-    }
 
     public function store(int $id){
         $cart = Cart::where('event_id', $id)->first();
@@ -117,7 +112,7 @@ class CartRepository {
                 'end_time' => $event->end_time,
                 'start' => date('Y-m-d H:i:s', $end_timestamp) ,
                 'end' => $event->end,
-                'participants' => 1,
+                'participants' => 0,
                 'presents' => 0,
                 'participants_max' => 1,
             ]);
@@ -217,5 +212,6 @@ class CartRepository {
             return back()->with('error', $e);
         }
     }
+
 
 }

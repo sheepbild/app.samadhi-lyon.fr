@@ -52,7 +52,7 @@ class User extends Authenticatable
 
     public function pendingCarts() {
         return $this->hasMany(Cart::class, 'user_id')
-            ->where('status', '!=' , 'delivered');
+            ->whereNotIn('status',  ['delivered', 'cancel']);
     }
 
     public function allCarts(){

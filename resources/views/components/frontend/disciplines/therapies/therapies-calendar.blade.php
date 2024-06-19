@@ -4,80 +4,12 @@
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', function (){
-            //Generate slots options
-            function generateSlots(startTime, endTime, duration, pause) {
-                //Converts into js datetime type
-                const start = new Date(startTime);
-                const end = new Date(endTime);
-                const [durationHours, durationMinutes] = duration.split(':').map(Number);
-                const [pauseHours, pauseMinutes] = pause.split(':').map(Number);
-                //create the slots array
-                const slots = [];
-                //aux variable that contains the current hour
-                let current = start;
-                //Separates into each different time interval depending on the duration of each therapy
-                while (current < end) {
-                    //create a next time so it keeps progressing
-                    const next = new Date(current);
-                    //Adding the hours and minutes if needed
-                    next.setHours(next.getHours() + durationHours + pauseHours);
-                    next.setMinutes(next.getMinutes() + durationMinutes + pauseMinutes);
-                    let currentTimeStamp = current.getTime();
-                    let nextTimeStamp = next.getTime();
-                    // Check if the current/next slot is between 12:00 PM and 12:59 PM
-                    if (current.getHours() === 12 || next.getHours() === 12) {
-                        current.setHours(13);  // Skip to 1:00 PM
-                        current.setMinutes(0);
-                        continue;  // Skip the rest of the loop and start next iteration
-                    }
-                    // Check if the next slot is between 6:00 pm
-                    if  ((current.getHours() >= 18 && current.getMinutes() > 0) || (next.getHours() >= 18 && next.getMinutes() > 0)){
-                        break; // Exit the loop if the next slot goes beyond 6:00 PM
-                    }
-
-                    //Goes and changes the format for readability
-                    slots.push({
-                        time: `${formatTime(current)} - ${formatTime(next)}`,
-                        startTimeStamp: currentTimeStamp,
-                        endTimeStamp: nextTimeStamp
-                    });
-                    //changes the current time so it progresses
-                    current = next;
-                }
-                //at the end it has a collection of all the different times for the class
-                return slots;
-            }
-
-            // Change the format for the view page
-            function formatTime(date) {
-                const hours = date.getHours();
-                const minutes = date.getMinutes();
-                const period = hours < 12 ? 'AM' : 'PM';
-                const formattedHours = hours % 12 || 12; // Convert 0 to 12 for 12 AM and 12 PM
-                const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-                return `${formattedHours}:${formattedMinutes} ${period}`;
-            }
-
             const calendarEl = document.getElementById('calendar');
             //get current date
             const date = new Date();
             const calendar = new FullCalendar.Calendar(calendarEl, {
-                schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
-                initialView: 'timeGridWeek',
-                minTime: '08:00:00',
-                maxTime: '21:00:00',
-                headerToolbar: {
-                    left: 'prev,next',
-                    center: 'title',
-                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
-                },
-                contentHeight: 680,
-                businessHours: {
-                    daysOfWeek: [1,2,3,4,5,6,7],
-                    startTime: '08:00', // a start time (10am in this example)
-                    endTime: '21:00', // an end time (6pm in this example)
-                },
+                initialView: 'dayGridMonth',
                 view:{
                     dayGrid: {
                         // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
@@ -93,26 +25,39 @@
                     }
                 },
                 events: @json($events),
-                viewDidMount: function(event, element) {
-                    $('td[data-time]').each(function() {
-                        var time = $(this).attr("data-time");
-                        if(time < "08:00:00"){
-                            $(this).parent().remove();
-                        }
-                        if(time > "21:00:00"){
-                            $(this).parent().remove();
-                        }
-                        // console.log($(this).parent());
-                    });
-                },
                 eventContent: function(info){
-                    console.log(info.event);
+                    let booked_str = '';
+                    switch (info.event.extendedProps.status){
+                        case 'delivered':
+                            let phrase = '';
+                            if(info.event.start < date) {
+                                phrase = "{{ __('You were present') }}"
+                            } else {
+                                phrase = "{{ __('Already booked') }}"
+                            }
+                            booked_str = `<div style="background-color:white; padding:3px; border-radius:5px; width:min-content; margin:3px;">
+                                        <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#3DA147" class="w-5 h-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg><span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#3DA147">`+ phrase +`</span>
+                                        </div>`;
+                            break;
+                        case 'new':
+                            booked_str = `<div style="background-color:white; padding:2px; border-radius:5px; width:min-content; margin:3px;">
+                            <svg style="vertical-align: middle; display: inline-block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#C2B829" class="h-5 w-5">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg> <span style="vertical-align: middle; display: inline-block; font-weight:bold; color:#C2B829;">{{ __('Pending on Cart') }}</span>
+                            </div>`;
+                            break
+                        default :
+                            booked_str = '';
+                            break;
+                    }
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
                             <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
                             font-family: 'Inter', sans-serif;">
-                            <div> <strong> {{ __('Available: ') }} </strong> </div>
+                            <div> <strong>${info.event.title}</strong> </div>
                             <div>${info.event.start.toLocaleDateString(
                             "{{ session('calendar-locale') }}",
                             {
@@ -129,56 +74,43 @@
                             }
                         )}
                             </div>
-                            <div>${info.event.end.toLocaleDateString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                month: "long",
-                                day: "numeric",
-                                year: "numeric"
-                            }
-                        )} {{ __('at') }}
-                        ${info.event.end.toLocaleTimeString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                hour: "numeric",
-                                minute: "numeric",
-                            }
-                        )}
+                            <div style="color:forestgreen; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
+                            <div>{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants} </div>
                             </div>
                         `
                     }
                 },
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
-                    // Getting the slots
-                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.duration_class, info.event.extendedProps.pause);
-                    // Extract the time attribute from slotTimes
-                    const inputOptions = slotTimes.reduce((options, slot) => {
-                        options[slot.time] = slot.time;
-                        return options;
-                    }, {});
-                    if(info.event.extendedProps.discipline_type === 'slot' && info.event.extendedProps.start_time !== '12:00:00'){
-                        //Calendar with inputs
+                    if (info.event.extendedProps.is_active){
                         Swal.fire({
                             title: "{{ __('Do you want to make a reservation?') }}",
-                            html:`{{ __('You will be prompted to connect and confirm!') }}`,
-                            input: 'select',
-                            inputOptions: inputOptions,
-                            inputPlaceholder: "{{ __('Select an available hour slot') }}",
+                            html:`{{ __('You will be prompted to connect and confirm!') }}
+                            <br> {{ __('Free Places') }}:
+                         ${places}`,
+                            showCancelButton: true,
+                            showDenyButton: true,
                             confirmButtonColor: "#3085d6",
-                            confirmButtonText: "{{ __('Make a reservation') }}",
+                            denyButtonColor: "#3085d6",
+                            cancelButtonColor: "#d33",
+                            confirmButtonText: "{{ __('Yes, book and pay') }}",
+                            denyButtonText: "{{ __('Yes, add to cart') }}"
                         }).then((result) => {
-                            if (result.isConfirmed) { //Book
+                            if (result.isConfirmed) { //Book and pay
                                 // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
                                 // If you want to access the model : info.event.extendedProps;
-                                // Get the parameters to send
                                 const modelId = info.event._def.publicId;
-                                // Get the selected object and extract the time stamps
-                                const selectedSlot = slotTimes.find(slot => slot.time === result.value);
-                                const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
-                                const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
                                 // Redirecting to the cart page with modelId
-                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
+                                window.open('/cart?modele=' + modelId +'&go_to_cart=1', "_blank")
+                            }
+                            if (result.isDenied){ //Add to cart
+                                // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
+                                // If you want to access the model : info.event.extendedProps;
+                                const modelId = info.event._def.publicId;
+                                // Redirecting to the cart page with modelId
+                                window.open('/cart?modele=' + modelId)
                             }
                         });
                     }
