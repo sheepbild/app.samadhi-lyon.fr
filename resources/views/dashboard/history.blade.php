@@ -111,17 +111,19 @@
                                 </div>
                                 @if($reservation->start > now())
                                     {{--Create dropdown's options--}}
-                                    <form method="POST" action="/dashboard/{{ $reservation->id }}/cancel">
-                                        @csrf
-                                        <input
-                                            type="hidden"
-                                            name="reservation_id"
-                                            value="{{$reservation->id}}"
-                                        />
-                                        <button type="submit">
-                                            {{__('Cancel Reservation')}}
-                                        </button>
-                                    </form>
+                                    @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24)
+                                        <form method="POST" action="/dashboard/{{ $reservation->id }}/cancel">
+                                            @csrf
+                                            <input
+                                                type="hidden"
+                                                name="reservation_id"
+                                                value="{{$reservation->id}}"
+                                            />
+                                            <button type="submit">
+                                                {{__('Cancel Reservation')}}
+                                            </button>
+                                        </form>
+                                    @endif
                                     <a id="dropdown-toggle" title="{{ __('Voir plus') }}" class="mt-2 font-hk text-secondary" target="_blank">
                                         <img
                                             src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
