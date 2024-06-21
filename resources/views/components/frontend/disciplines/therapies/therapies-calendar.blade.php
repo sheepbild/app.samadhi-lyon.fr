@@ -185,11 +185,21 @@
                             {{__('Hour class')}}`,
                             input: 'select',
                             inputOptions: inputOptions,
+                            showDenyButton: true,
                             inputPlaceholder: "{{ __('Select an available hour slot') }}",
                             confirmButtonColor: "#3085d6",
-                            confirmButtonText: "{{ __('Make a reservation') }}",
+                            denyButtonColor: "#3085d6",
+                            confirmButtonText: "{{ __('See class details') }}",
+                            denyButtonText: "{{ __('Make a reservation') }}",
                         }).then((result) => {
-                            if (result.isConfirmed) { //Book
+                            if (result.isConfirmed) { //Show the class
+                                // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
+                                // Create an url to go to their respective class using php
+                                // Redirecting to the cart page with modelId
+                                window.open(info.event.extendedProps.class_url + "_blank")
+                            }
+                            if (result.isDenied) { //Book
                                 // Get the parameters to send
                                 const modelId = info.event._def.publicId;
                                 // Get the selected object and extract the time stamps

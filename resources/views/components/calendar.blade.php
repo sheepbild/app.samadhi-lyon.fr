@@ -10,27 +10,33 @@
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
-                initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                initialView: 'timeGridWeek',
                 minTime: '08:00:00',
                 maxTime: '21:00:00',
                 headerToolbar: {
                     left: 'prev,next',
                     center: 'title',
-                    right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
-                },
-                // responsive
-                windowResize: function(view) {
-                    if ($(window).width() < 765){
-                        $('#calendar').fullCalendar( 'changeView', 'timeGridDay' );
-                    } else {
-                        $('#calendar').fullCalendar( 'changeView', 'timeGridWeek' );
-                    }
+                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
                 },
                 contentHeight: 680,
                 businessHours: {
                     daysOfWeek: [1,2,3,4,5,6,7],
                     startTime: '08:00', // a start time (10am in this example)
                     endTime: '21:00', // an end time (6pm in this example)
+                },
+                view:{
+                    dayGrid: {
+                        // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
+                    },
+                    timeGrid: {
+                        // options apply to timeGridWeek and timeGridDay views
+                    },
+                    week: {
+                        // options apply to dayGridWeek and timeGridWeek views
+                    },
+                    day: {
+                        // options apply to dayGridDay and timeGridDay views
+                    }
                 },
                 events: @json($events),
                 viewDidMount: function(event, element) {
@@ -79,20 +85,20 @@
                             font-family: 'Inter', sans-serif;">
                             <div> <strong>${info.event.title}</strong> </div>
                             <div>${info.event.start.toLocaleDateString(
-                                        "{{ session('calendar-locale') }}",
-                                        {
-                                            month: "long",
-                                            day: "numeric",
-                                            year: "numeric"
-                                        }
-                                    )} {{ __('at') }}
-                            ${info.event.start.toLocaleTimeString(
-                                "{{ session('calendar-locale') }}",
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                }
-                            )}
+                            "{{ session('calendar-locale') }}",
+                            {
+                                month: "long",
+                                day: "numeric",
+                                year: "numeric"
+                            }
+                        )} {{ __('at') }}
+                        ${info.event.start.toLocaleTimeString(
+                            "{{ session('calendar-locale') }}",
+                            {
+                                hour: "numeric",
+                                minute: "numeric",
+                            }
+                        )}
                             </div>
                             <div style="width:100%; display:inline; text-overflow:clip !important; overflow:hidden !important;">${booked_str}</div>
                             <div>{{ __('Free Places') }}: ${info.event.extendedProps.participants_max-info.event.extendedProps.participants} </div>
@@ -102,41 +108,41 @@
                 },
                 eventClick: function(info) {
                     let places = info.event.extendedProps.places;
-                     if (info.event.extendedProps.is_active){
-                         Swal.fire({
-                             title: "{{ __('Do you want to make a reservation?') }}",
-                             html:`{{ __('You will be prompted to connect and confirm!') }}
-                             <br> {{ __('Free Places') }}:
+                    if (info.event.extendedProps.is_active){
+                        Swal.fire({
+                            title: "{{ __('Do you want to make a reservation?') }}",
+                            html:` {{ __('Class name: ') }} ${info.event.title}
+                             <br> {{ __('You are about to book a') }} ${info.event.extendedProps.duration_class} {{ __('hour class') }}
+                            <br> {{ __('Free Places') }}:
                          ${places}`,
-                             showCancelButton: true,
-                             showDenyButton: true,
-                             confirmButtonColor: "#3085d6",
-                             denyButtonColor: "#3085d6",
-                             cancelButtonColor: "#d33",
-                             confirmButtonText: "{{ __('Yes, book and pay') }}",
-                             denyButtonText: "{{ __('Yes, add to cart') }}"
-                         }).then((result) => {
-                             if (result.isConfirmed) { //Book and pay
-                                 // Accessing the properties of the `info` variable
-                                 console.log(info.event._def);
-                                 // If you want to access the model : info.event.extendedProps;
-                                 const modelId = info.event._def.publicId;
-                                 // Redirecting to the cart page with modelId
-                                 window.open('/cart?modele=' + modelId +'&go_to_cart=1', "_blank")
-                             }
-                             if (result.isDenied){ //Add to cart
-                                 // Accessing the properties of the `info` variable
-                                 console.log(info.event._def);
-                                 // If you want to access the model : info.event.extendedProps;
-                                 const modelId = info.event._def.publicId;
-                                 // Redirecting to the cart page with modelId
-                                 window.open('/cart?modele=' + modelId)
-                             }
-                         });
-                     }
-                     else {
-                         return false;
-                     }
+                            showCancelButton: true,
+                            showDenyButton: true,
+                            confirmButtonColor: "#3085d6",
+                            denyButtonColor: "#3085d6",
+                            cancelButtonColor: "#d33",
+                            confirmButtonText: "{{ __('See class details') }}",
+                            denyButtonText: "{{ __('Yes, add to cart') }}"
+                        }).then((result) => {
+                            if (result.isConfirmed) { //Show the class
+                                // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
+                                // Create an url to go to their respective class using php
+                                // Redirecting to the cart page with modelId
+                                window.open(info.event.extendedProps.class_url + "_blank")
+                            }
+                            if (result.isDenied){ //Add to cart
+                                // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
+                                // If you want to access the model : info.event.extendedProps;
+                                const modelId = info.event._def.publicId;
+                                // Redirecting to the cart page with modelId
+                                window.open('/cart?modele=' + modelId)
+                            }
+                        });
+                    }
+                    else {
+                        return false;
+                    }
                 }
             });
             calendar.render();

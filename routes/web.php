@@ -49,9 +49,6 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/customer-info', [CartController::class, 'customer'])
         ->name('cart.customer');
 
-    Route::get('/cart/update_customer_info', [CartController::class, 'update_customer'])
-        ->name('cart.update_customer_info');
-
     Route::get('/cart/chose-booklet', [CartController::class, 'booklet'])
         ->name('cart.info');
 
@@ -85,6 +82,8 @@ Route::get('about', [HomeController::class, 'about'])->name('about');
 
 Route::get('professionnels/{user:id}', [ProfessionnelController::class, 'show'])->name('professionnels.show');
 
+Route::get('events/{event:id}', [EventController::class, 'show'])->name('event.show');
+
 Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
 Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
 
@@ -99,6 +98,7 @@ Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name
 
 Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
 Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
 
 /******* CALENDAR ROUTES *******/
 Route::get('calendar/{yoga_class:id}', [EventController::class, 'index'])->name('calendar');

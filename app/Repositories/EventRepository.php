@@ -8,6 +8,7 @@ class EventRepository {
         $events = [];
         foreach ($allEvents as $event){
             $places = $event->participants_max-$event->participants;
+            $url = '';
 
             //If there's no one logged in, then the cart is null (Yoga)
             $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
@@ -16,6 +17,22 @@ class EventRepository {
             if ($event->discipline_type == 'therapie'){
                 $reservation = (auth()->user()) ? auth()->user()->reservation->where('event_id', $event->id)->first() : null;
                 if ($reservation == null) continue;
+            }
+
+            //Create a url to access the event
+            switch($event->discipline_type){
+                case 'yoga':
+                    $url = '/yoga_classes/' . $event->discipline_id;
+                    break;
+                case 'training':
+                    $url = '/trainings/' . $event->discipline_id;
+                    break;
+                case 'workshop':
+                    $url = '/workshops/' . $event->discipline_id;
+                    break;
+                default: //this is for therapies or slots
+                    $url = '/therapies/' . $event->discipline_id;
+                    break;
             }
 
             $is_active = !(($cart && $cart->status != 'cancel')  || $places < 1 || self::time_difference($event->start) < 3 );
@@ -43,6 +60,7 @@ class EventRepository {
                 'status' => $status,
                 'is_active' => $is_active,
                 'text_color' => optional($event->discipline)->text_color,
+                'class_url' => $url,
                 'borderColor' => $bg_color,
                 'backgroundColor' => $bg_color
             ];
