@@ -22,7 +22,10 @@ class EventRepository {
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
-            $bg_color = $is_grey ? optional($event->discipline)->light_color : optional($event->discipline)->color;
+            $color = random_int(0, 1) == 1 ? '#855d55' : '#BAC5C7';
+            $light_color = random_int(0, 1) == 1 ? '#D1E3E6' : '#E3CCC8';
+
+            $bg_color = $is_grey ? $light_color : $color;
 
             $events[] = [
                 'id' => $event->id,

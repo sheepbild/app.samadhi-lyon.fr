@@ -16,6 +16,14 @@ class Booklet extends Model
     protected $connection = 'objects';
     protected $table = 'booklets';
 
+    public function getDiscountAttribute() {
+        if($bd = BookletDiscount::where('discipline_type', $this->object_type)->first()) {
+            return $bd;
+        } else {
+            return null;
+        }
+    }
+
     public function users() {
         return $this->belongsToMany(
             User::class,

@@ -2,7 +2,7 @@
 <form method="POST" action="/cart/{{auth()->user()->id}}/checkout" id="form">
     @csrf
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
-        <h1 class="text-primary py-2 text-lg">{{ __('Select a Booklet collection') }}</h1>
+        <h1 class="text-primary py-2 text-lg">Recommandés</h1>
         @foreach($booklets['yoga'] as $booklet)
             <div class="flex justify-between border-t border-grey-dark py-2 booklet-item">
                 <div class="flex items-center">
@@ -45,6 +45,11 @@
                     </div>
                     <label class="ml-3 font-hk text-secondary" for="{{$booklet['id']}}">
                         {{ $booklet['title'] }} ({{ $booklet['object_type'] }})
+                        @if($booklet['discount'])
+                            <span class="ml-2 inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                {{ $booklet['discount'] }} % OFFERTS !
+                            </span>
+                        @endif
                     </label>
                 </div>
                 <div class="flex items-center">
@@ -68,7 +73,7 @@
         </div>
     </div>
     <!--/ Card Payment -->
-    <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
+    {{--<div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <p class="font-hkbold text-primary py-2 text-lg">{{ __('Credit card info') }}</p>
         <!-- STRIPE -->
         <input id="payment_method" name="payment_method" type="hidden">
@@ -80,7 +85,7 @@
         <p class="mt-2">
             <small>Votre paiement est pris en charge par Stripe. Nous n'enregistrons aucune carte bleue sur le site samadhi-lyon.fr</small>
         </p>
-    </div>
+    </div>--}}
     <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
         <a href="/cart" class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0">
             <i

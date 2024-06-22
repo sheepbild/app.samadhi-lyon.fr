@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('All Therapies'))
+@section('title', __('All Yoga'))
 
 @section('content')
     <div><!-- unibeautify:enable -->

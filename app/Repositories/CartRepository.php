@@ -38,6 +38,7 @@ class CartRepository {
         $yogas = self::getCartBookletNeeded()['yoga'];
         $this->num = $yogas;
         $booklets['yoga'] = Booklet::where('object_type', 'yoga')
+            ->whereNull('desactivated_at')
             ->where('type', 'collective')
             ->orderByDesc('sessions_nb')->get()
             ->mapWithKeys(function ($booklet) {
@@ -53,6 +54,7 @@ class CartRepository {
                 'price_ttc' => $booklet->price_ttc,
                 'tva_percent' => $booklet->tva_percent,
                 'sessions_nb' => $booklet->sessions_nb,
+                'discount' => optional($booklet->discount)->discount_percent,
                 'count' => $count,
                 'using_nb' => $booklet->using_nb
             ]];
@@ -83,15 +85,20 @@ class CartRepository {
     }
 
     public function store(int $id){
-        $cart = Cart::where('event_id', $id)->first();
-        if (!$cart){
+        if($cart = Cart::where('event_id', $id)->first()) {
+            if($cart->status == 'cancel') {
+                $cart->update([
+                    'status' => 'new'
+                ]);
+            } else {
+                return redirect()->route('cart')->with('error', __('This item has already been added'));
+            }
+        } else {
             Cart::create([
                 'event_id' => request('modele'),
                 'user_id' => auth()->id(),
                 'status' => 'new',
             ]);
-        } else{
-            return redirect()->route('cart')->with('error', 'This item has already been added');
         }
         return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }

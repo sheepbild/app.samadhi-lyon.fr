@@ -1,6 +1,6 @@
 <div class="w-full">
     <div
-        class="shadow-none rounde group flex flex-col items-center border border-grey-dark transition-shadow hover:shadow-lg sm:flex-row"
+        class="relative shadow-none rounde group flex flex-col items-center border border-grey-dark transition-shadow hover:shadow-lg sm:flex-row"
     >
         <div class="relative w-full sm:w-2/5 lg:w-5/11">
             <div class="relative rounded-l">
@@ -99,7 +99,7 @@
                 @endif
                 "
             >
-                <h3 class="font-hk text-xl text-grey-darkest xl:text-2xl">
+                <h3 class="font-hk text-xl text-grey-darkest xl:text-xl">
                     {{ $object->title }}
                 </h3>
             </a>
@@ -111,10 +111,10 @@
                     {{ $object->following_events->count() .' '. __('courses coming') }}
                 </span>
             @endif
-            <div class="pt-2 font-hk text-sm text-grey-darkest xl:text-base" style="height:173px; overflow:hidden;">
+            <div class="pt-2 font-hk text-sm text-grey-darkest xl:text-base" style="max-height:155px; overflow:hidden;">
                 {!! $object->short_description !!}
             </div>
-            <div class="flex items-center pt-3 xl:pt-5">
+            <div class="flex items-center py-2 bg-white w-1/2" style="bottom:0px; position:absolute;">
                 <x-frontend.disciplines.discipline-rating :discipline="$object"/>
             </div>
         </div>

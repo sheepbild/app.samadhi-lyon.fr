@@ -2,6 +2,10 @@
     border-color:#5D7074;
 }
 
+.mr-auto {
+    margin-right:auto;
+}
+
 /* purgecss start ignore */
 /* ! tailwindcss v3.0.23 | MIT License | https://tailwindcss.com */
 /*

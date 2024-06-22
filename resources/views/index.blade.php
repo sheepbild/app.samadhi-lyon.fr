@@ -8,7 +8,7 @@
             <div
                 class="hero-slider relative"
                 x-data
-                x-init="new Splide('.hero-slider', { type: 'loop', arrows: false, pagination: true, autoplay: true, interval: 3000, perMove: 1}).mount()"
+                x-init="new Splide('.hero-slider', { type: 'loop', arrows: false, pagination: true, autoplay: true, interval: 5000, perMove: 1}).mount()"
             >
                 <div class="splide__track">
                     <ul class="splide__list">

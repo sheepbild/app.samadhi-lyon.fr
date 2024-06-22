@@ -58,6 +58,11 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/payment-process', [CartController::class, 'showPayment'])
         ->name('cart.payment.method');
 
+    Route::get('/cart/payment/success', [CartController::class, 'payment_success'])
+        ->name('cart.payment.success');
+    Route::get('/cart/payment/cancel', [CartController::class, 'payment_cancel'])
+        ->name('cart.payment.cancel');
+
     Route::post('/cart/{user:id}/checkout', [CartController::class, 'checkout'])
         ->name('cart.checkout');
 

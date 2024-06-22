@@ -10,33 +10,27 @@ class ReviewsController extends Controller
     public function store(Yoga $yoga_class, Therapie $therapie)
     {
         request()->validate([
-            'name' => 'required',
             'message' => 'required',
             'rating' => 'required'
         ]);
 
         try{
+            $arr = [
+                'user_id' => auth()->user()->id,
+                'nom' => auth()->user()->name,
+                'discipline' => request('discipline'),
+                'message' => request('message'),
+                'is_active' => 0,
+                'rating' => request('rating')
+            ];
             if (request('discipline') == 'yoga') {
-                $yoga_class->reviews()->create([
-                    'nom' => request('name'),
-                    'discipline' => request('discipline'),
-                    'message' => request('message'),
-                    'is_active' => 1,
-                    'rating' => request('rating')
-                ]);
-
+                $yoga_class->reviews()->create($arr);
             } else {
-                $therapie->reviews()->create([
-                    'nom' => request('name'),
-                    'discipline' => request('discipline'),
-                    'message' => request('message'),
-                    'is_active' => 1,
-                    'rating' => request('rating')
-                ]);
+                $therapie->reviews()->create($arr);
             }
         } catch(\Exception $e) {
-            return back()->with('error', 'unable to add review');
+            return back()->with('error', 'Impossible d\'ajouter un avis');
         }
-        return back()->with('message', 'Review has been added successfully!');
+        return back()->with('message', 'Avis ajouté avec succès');
     }
 }

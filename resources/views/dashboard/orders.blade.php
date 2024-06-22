@@ -10,12 +10,22 @@
 
                 <div class="mt-12 lg:mt-0 lg:w-3/4">
                     <div class="bg-grey-light py-8 px-5 md:px-8">
-                        <h1
-                            class="font-hkbold pb-6 text-center text-2xl text-secondary sm:text-left"
-                        >
-                            {{ __('My Booklets') }}
-                        </h1>
-
+                        <div class="flex justify-between mb-6">
+                            <h1
+                                class="font-hkbold pb-6 text-center text-2xl text-secondary sm:text-left"
+                            >
+                                {{ __('My Booklets') }}
+                            </h1>
+                            <div class="mt-3">
+                                <a
+                                    class="tab-item cursor-pointer border-t-2 border-transparent bg-primary px-5 py-4 text-center font-hk font-bold text-white transition-colors sm:text-left"
+                                    href="{{ route('cart.payment.method') }}"
+                                    target="_blank"
+                                >
+                                    Acheter un nouveau carnet d'offre
+                                </a>
+                            </div>
+                        </div>
                         <div class="hidden sm:block">
                             <div class="flex justify-between pb-3">
                                 <div class="w-1/5 pl-4">

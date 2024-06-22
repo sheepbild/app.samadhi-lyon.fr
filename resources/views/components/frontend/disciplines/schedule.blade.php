@@ -2,7 +2,7 @@
 <div
     class="w-5/6 mx-auto border-b border-grey-darker pb-8 text-center sm:text-left"
 >
-    {{ $discipline->auto_following_events }} séances à venir
+    {{ number_format($discipline->auto_following_events, 0, ',') }} séances à venir
     <div id="calendar" style="max-width: 100%;">
         {{--  Adds the title of the current event to each event  --}}
         @if(get_class($discipline) == 'App\Models\Therapie')

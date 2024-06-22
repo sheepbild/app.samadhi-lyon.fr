@@ -21,7 +21,7 @@
     </p>
     <div class="flex items-center justify-center pt-3 sm:justify-start">
         <p class="font-hk text-sm text-grey-darkest">
-            <span>{{ __('By') }}</span> {{ $review->first_name }}
+            <span>{{ __('By') }}</span> {{ optional($review->user)->name }}
         </p>
         <span class="block px-4 font-hk text-sm text-grey-darkest">•</span>
         <p class="font-hk text-sm text-grey-darkest">{{ __('Published') }} {{ $review->created_at->diffForHumans() }}</p>

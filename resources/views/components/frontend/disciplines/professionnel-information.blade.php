@@ -1,7 +1,7 @@
 @props(['prof'])
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-20 px-6 lg:px-8 xl:grid-cols-5">
         <div class="max-w-2xl xl:col-span-2">
-            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Professionnel Information</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{{ __('Professionnel Information') }}</h2>
         </div>
         <ul role="list" class="-mt-12 space-y-12 divide-y divide-gray-200 xl:col-span-3">
             <li class="flex flex-col gap-10 pt-12 sm:flex-row">
@@ -51,10 +51,6 @@
                     <p class="mt-6 text-base leading-7 text-gray-600">
                         @if($prof->description)
                             {!! $prof->description !!}
-                        @else
-                            Je m'engage à devenir professeur de yoga pour partager les bienfaits transformateurs de cette pratique avec les autres. Enseigner
-                            le yoga me permettra d'aider les gens à trouver l'harmonie entre leur corps, leur esprit et leur souffle, favorisant ainsi leur
-                            bien-être global.
                         @endif
                     </p>
                 </div>

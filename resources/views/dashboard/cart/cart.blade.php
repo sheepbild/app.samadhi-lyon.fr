@@ -65,8 +65,12 @@
                                                 <div class="flex h-20 items-center justify-center rounded">
                                                     <div class="aspect-w-1 aspect-h-1 w-full">
                                                         <img
-                                                            src="https://manager.samadhi-lyon.fr/storage/{{ $cart->event->discipline->image }}"
-                                                            alt="product image"
+                                                            @if($cart->event->discipline)
+                                                                src="https://manager.samadhi-lyon.fr/storage/{{ $cart->event->discipline->image }}"
+                                                            @else
+                                                                src="/assets/img/banner-8.jpg"
+                                                            @endif
+                                                            alt="Aucune image"
                                                             class="object-cover"
                                                         />
                                                     </div>

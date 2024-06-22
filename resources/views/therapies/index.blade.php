@@ -32,6 +32,7 @@
                     </div>
                 </div>
             </div>
+            {{--
             <div class="flex flex-col justify-between py-10 sm:flex-row">
                 <div class="flex items-center justify-start">
                     <i class="bx bxs-filter-alt text-xl text-primary"></i>
@@ -63,9 +64,10 @@
                     </select>
                 </div>
             </div>
+            --}}
 
 
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10">
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10 py-10">
                 @foreach($therapies as $object)
                     <x-frontend.disciplines.collection-list.element :object="$object"></x-frontend.disciplines.collection-list.element>
                 @endforeach

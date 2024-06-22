@@ -11,7 +11,9 @@
                 <input
                     type="text"
                     placeholder="{{ __('Enter your name') }}"
-                    class="form-input"
+                    value="{{ auth()->user()->name }}"
+                    disabled
+                    class="form-input bg-grey"
                     required
                     name="name"
                 />

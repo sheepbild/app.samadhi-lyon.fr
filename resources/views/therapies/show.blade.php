@@ -99,7 +99,7 @@
                         </div>
                     </div>
                     <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
+                        <p class="font-hk text-secondary">{{ __('Thérapeute:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
                             <a href="{{ route('professionnels.show', $therapie->prof->id) }}" target="_blank">
                                 {{ $therapie->prof->name }}
@@ -128,17 +128,6 @@
                                 </p>
                             </div>
                         @endif
-                        <div class="flex pb-5">
-                            <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
-                            <p class="font-hkbold pl-3 text-primary">
-                                @if($event)
-                                    {{ \App\Repositories\Utils::formatDateTime($event->start) }}
-                                    ({{ \App\Repositories\Utils::delay($event->start) }})
-                                @else
-                                    {{ __('No next course') }}
-                                @endif
-                            </p>
-                        </div>
                     @else
                         <div class="flex pb-5">
                             <p class="font-hk text-secondary">{{ __('Prendre rendez-vous sur doctolib:') }}</p>
@@ -164,12 +153,12 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        @if(optional($therapie->prof)->has_therapist_subscription))
+                        @if(optional($therapie->prof)->has_therapist_subscription)
                             <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         @elseif($therapie->doctolib_link)
                             <a class="btn btn-primary mr-4 md:mr-6" href="$therapie->doctolib_link">{{ __('DOCTOLIB') }}</a>
                         @endif
-                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('THéRAPEUTE') }}</button>
                         <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
                     {{--<div class="flex pb-8">

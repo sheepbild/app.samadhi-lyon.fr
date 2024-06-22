@@ -12,6 +12,10 @@ class Review extends Model
     protected $guarded = [];
     protected $connection = 'objects';
 
+    public function user(){
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function yoga(){
         return $this->belongsTo(Yoga::class, 'discipline_id')->where('discipline', 'yoga');
     }

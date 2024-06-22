@@ -17,8 +17,7 @@
                 class="block border-b-2 @if(session()->get('link') == 'about') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
             >
                 {{ __('Discover the place') }}
-            </a
-            >
+            </a>
         </li>
 
         <li class="group mr-10 hidden lg:block">

@@ -51,11 +51,21 @@
             // Change the format for the view page
             function formatTime(date) {
                 const hours = date.getHours();
-                const minutes = date.getMinutes();
+                let minutes = date.getMinutes();
+                /* English way :
                 const period = hours < 12 ? 'AM' : 'PM';
                 const formattedHours = hours % 12 || 12; // Convert 0 to 12 for 12 AM and 12 PM
                 const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-                return `${formattedHours}:${formattedMinutes} ${period}`;
+
+                return `${formattedHours}:${formattedMinutes} ${period}`;*/
+
+                // Add leading zero to minutes if necessary
+
+                if (minutes < 10) {
+                    minutes = '0' + minutes;
+                }
+
+                return `${hours}h${minutes}`;
             }
 
             const calendarEl = document.getElementById('calendar');
@@ -64,13 +74,21 @@
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                 locale: '{{ session('lang') }}',
-                initialView: 'timeGridWeek',
+                initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
                 minTime: '08:00:00',
                 maxTime: '21:00:00',
                 headerToolbar: {
                     left: 'prev,next',
                     center: 'title',
-                    right: 'timeGridWeek,dayGridMonth' // user can switch between the two
+                    right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
+                },
+                // responsive
+                windowResize: function(view) {
+                    if ($(window).width() < 765){
+                        $('#calendar').fullCalendar( 'changeView', 'timeGridDay' );
+                    } else {
+                        $('#calendar').fullCalendar( 'changeView', 'timeGridWeek' );
+                    }
                 },
                 contentHeight: 680,
                 businessHours: {

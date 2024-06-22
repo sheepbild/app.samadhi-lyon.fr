@@ -49,7 +49,7 @@
                         <h1
                             class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
                         >
-                            {{ __('Payment method') }}
+                            {{ __('Select one or multiple booklet collections') }}
                         </h1>
                         <p class="pt-2 font-hk text-secondary">
                             {{ __('All transactions are secure and encrypted') }}
@@ -72,12 +72,10 @@
     <script>
         const stripe = Stripe(" {{ env('STRIPE_KEY') }} ");
 
-        const elements = stripe.elements();
-        const cardElement = elements.create('card', {
-            classes: {
-                base: 'StripeElement stripeStyle'
-            }
-        })
+        const appearance = { /* appearance */ };
+        const options = { /* options */ };
+        const elements = stripe.elements(options, appearance);
+        const cardElement = elements.create('card', elements)
 
         cardElement.mount('#card-element');
 
@@ -89,7 +87,8 @@
             const { paymentMethod, error } = await stripe.createPaymentMethod('card', cardElement);
 
             if(error) {
-                alert(error)
+                console.log(error);
+                alert('erreur', error);
             } else {
                 document.getElementById('payment_method').value = paymentMethod.id
             }
