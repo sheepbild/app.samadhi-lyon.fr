@@ -10,23 +10,18 @@ use App\Models\Reservation;
 use App\Models\Slot;
 use App\Models\User;
 use App\Models\UserBooklet;
+use Illuminate\Support\Carbon;
 
 class CartRepository {
 
     protected $num;
 
-    public function add_to_cart() {
-        if(request('modele')){
-            $event = request('modele');
-            if (request('start') && request('end')){
-                //Capturing all the parameters
-                $start = request('start');
-                $end = request('end');
-                $this->storeSlot($event, $start, $end);
-            } else {
-                $this->store($event);
-            }
-        }
+    public function add_slot_to_cart($event_id, $timestamp) {
+        $this->storeSlot($event_id, $timestamp);
+    }
+
+    public function add_to_cart($event_id, $timestamp) {
+        $this->store($event);
     }
 
     public static function getCartBookletNeeded() {
@@ -104,115 +99,105 @@ class CartRepository {
         return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
     }
 
-    public function storeSlot(int $id, string $start, string $end)
+    public function storeSlot($slot_id, $timestamp)
     {
-        try {
-            // /Get the event, slot type to update
-            $slot = Event::find($id);
-            $user = auth()->user();
-            // Create a new event for the therapy
-            $start_timestamp = $start/1000-21600;
-            $end_timestamp = $end/1000-21600;
-            //Js timestamps are milliseconds, php are seconds, divide by 1000 to get the real time
-            // TODO: Set the timezone to france, for know i just subtracted the difference between timezones
-            $event = Event::create([
-                'place_id' => $slot->place_id,
-                'discipline_id' => $slot->discipline_id,
-                'user_id' => $slot->user_id,
-                'discipline_type' => 'therapie',
-                'date' => date('Y-m-d', $start_timestamp),
-                'start' => date('Y-m-d H:i:s', $start_timestamp),
-                'end' => date('Y-m-d H:i:s', $end_timestamp),
-                'start_time' => date('H:i:s', $start_timestamp),
-                'end_time' => date('H:i:s', $end_timestamp),
-                'participants' => 1,
-                'presents' => 0,
-                'participants_max' => 1,
-            ]);
-            // Handle the separation of slots events in another method
-            $this->separateSlot($slot, $start_timestamp, $end_timestamp);
+        $slot = Event::find($slot_id);
 
-        } catch (\Exception $e){
-            return back()->with('error', __('Could\'nt make the reservation'));
-        }
+        $start = Carbon::parse($timestamp);
+        $end = clone $start;
+        list($hours, $minutes) = explode(':', $slot->discipline->duree_seance);
+        $end->addHours($hours)->addMinutes($minutes);
 
-        //make the reservation
-        $this->reservationTherapie($user, $event);
-        return redirect()->route('dashboard.history')->with('message', __('The event has been successfully booked'));
+        $event = Event::create([
+            'place_id' => $slot->place_id,
+            'discipline_id' => $slot->discipline_id,
+            'user_id' => $slot->user_id,
+            'discipline_type' => 'therapie',
+            'date' => $start->format('Y-m-d'),
+            'start' => $start->format('Y-m-d H:i:s'),
+            'end' => $end->format('Y-m-d H:i:s'),
+            'start_time' => $start->format('H:i:s'),
+            'end_time' => $end->format('H:i:s'),
+            'participants' => 1,
+            'presents' => 0,
+            'participants_max' => 1,
+        ]);
 
+        // Handle the separation of slots events in another method
+        $this->separateSlot($slot, $start, $end);
+
+        $this->reservationTherapie($event);
     }
 
-    /**
-     *  separateSlot method handles the separation of 'slot' events, when making a reservation for a therapy session
-     *  takes into consideration 4 cases:
-     *  > Selecting the first interval of time of a slot collection
-     *  > Selecting the last interval of time if a slot collection
-     *  > Selecting an interval somewhere in the middle of slot the collection
-     *  > Selecting the only interval of the slot collection
-     *  @param Event $event, the event of the selected time interval
-     *  @param int $start_timestamp, the start of the slot collection
-     *  @param int $end_timestamp, the end of the slot collection
-     */
-    public function separateSlot(Event $event, int $start_timestamp, int $end_timestamp){
+    public function separateSlot(Event $event, $start, $end){
         // Separate the slot
 
         // If there's only one time interval
-        if ($event->start == date('Y-m-d H:i:s', $start_timestamp) && $event->end == date('Y-m-d H:i:s', $end_timestamp)){
+        if ($event->start == $start->format('Y-m-d H:i:s') && $event->end == $end->format('Y-m-d H:i:s')){
             $event->delete();
         }
 
+        list($hours, $minutes) = explode(':', $event->discipline->duree_seance);
+        $end_extended = clone $end;
+        $end_extended->addHours($hours)->addMinutes($minutes);
+        $start_extended = clone $start;
+        $start_extended->subHours($hours)->subMinutes($minutes);
+
         // If the first slot is picked
-        if ($event->start == date('Y-m-d H:i:s', $start_timestamp)){
+        if ($event->start == $start->format('Y-m-d H:i:s')){
             // Updating
-            $event->update([
-                'start' => date('Y-m-d H:i:s', $end_timestamp) ,
-                'start_time' => date('H:i:s', $end_timestamp)
-            ]);
+            if($end_extended > $event->end) {
+                $event->delete();
+            } else {
+                $event->update([
+                    'start' => $end->format('Y-m-d H:i:s'),
+                    'start_time' => $end->format('H:i:s')
+                ]);
+            }
         }
         // If the last slot is picked
-        else if ($event->end == date('Y-m-d H:i:s', $end_timestamp)){
+        else if ($event->end == $end->format('Y-m-d H:i:s')){
             // Updating
-            $event->update([
-                'end' => date('Y-m-d H:i:s', $start_timestamp) ,
-                'end_time' => date('H:i:s', $start_timestamp)
-            ]);
-        }
-        // If an intermediate slot is picked
-        else {
+            if($start_extended < $event->start) {
+                $event->delete();
+            } else {
+                $event->update([
+                    'end' => $start->format('Y-m-d H:i:s'),
+                    'end_time' => $start->format('H:i:s')
+                ]);
+            }
+        } else { // If an intermediate slot is picked
             //Creating other half
-            Event::create([
-                'place_id' => $event->place_id,
-                'discipline_id' => $event->discipline_id,
-                'user_id' => $event->user_id,
-                'discipline_type' => 'slot',
-                'date' => $event->date,
-                'start_time' => date('H:i:s', $end_timestamp),
-                'end_time' => $event->end_time,
-                'start' => date('Y-m-d H:i:s', $end_timestamp) ,
-                'end' => $event->end,
-                'participants' => 0,
-                'presents' => 0,
-                'participants_max' => 1,
-            ]);
+            if($end_extended > $event->end) {
+                $event->delete();
+            } else {
+                Event::create([
+                    'place_id' => $event->place_id,
+                    'discipline_id' => $event->discipline_id,
+                    'user_id' => $event->user_id,
+                    'discipline_type' => 'slot',
+                    'date' => $event->date,
+                    'start_time' => $end->format('H:i:s'),
+                    'end_time' => $event->end_time,
+                    'start' => $end->format('Y-m-d H:i:s'),
+                    'end' => $event->end,
+                    'participants' => 0,
+                    'presents' => 0,
+                    'participants_max' => 1,
+                ]);
+            }
 
-            // Updating
-            $event->update([
-                'end' => date('Y-m-d H:i:s', $start_timestamp) ,
-                'end_time' => date('H:i:s', $start_timestamp)
-            ]);
+            if($start_extended < $event->start) {
+                $event->delete();
+            } else {
+                $event->update([
+                    'end' => $start->format('Y-m-d H:i:s'),
+                    'end_time' => $start->format('H:i:s')
+                ]);
+            }
         }
     }
 
-
-    /**
-     *  reattachSlot method handles the reattachment of 'slot' events, when cancelling a reservation for a therapy session
-     *  takes into consideration 4 cases:
-     *  > Selecting the first interval of time of a slot collection
-     *  > Selecting the last interval of time if a slot collection
-     *  > Selecting an interval somewhere in the middle of slot the collection
-     *  > Selecting the only interval of the slot collection
-     *  @param Event $event, the event of the selected time interval
-     */
     public function reattachSlot(Event $event){
         //search for the slot before and after the event
         $beforeSlot = Event::where('discipline_id', $event->discipline_id)->where('discipline_type', 'slot')->where('end', $event->start)->first();
@@ -255,14 +240,14 @@ class CartRepository {
 
     }
 
-    public function reservationTherapie(User $user, Event $event){
+    public function reservationTherapie(Event $event){
         try {
-            $user->reservation()->create([
+            auth()->user()->reservation()->create([
                 'discipline_id' => $event->discipline_id,
                 'discipline_type' => 'therapie',
                 'event_id' => $event->id,
                 'has_participated' => 0,
-                'student_id' => $user->id
+                'source' => 'frontend'
             ]);
         } catch (\Exception $e){
             return back()->with('error', __('Could\'nt make the reservation'));

@@ -1,50 +1,60 @@
-@props(['events'])
+@props(['discipline'])
 <div id="calendar"></div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', function (){
-            // Generate slots options
-            function generateSlots(startTime, endTime, duration, pause) {
-                //Converts into js datetime type
-                const start = new Date(startTime);
-                const end = new Date(endTime);
-                const [durationHours, durationMinutes] = duration.split(':').map(Number);
-                const [pauseHours, pauseMinutes] = pause.split(':').map(Number);
-                //create the slots array
-                const slots = [];
-                //aux variable that contains the current hour
-                let current = start;
-                //Separates into each different time interval depending on the duration of each therapy
-                while (current < end) {
-                    //create a next time so it keeps progressing
-                    const next = new Date(current);
-
-                    //Adding the hours and minutes if needed
-                    next.setHours(next.getHours() + durationHours + pauseHours);
-                    next.setMinutes(next.getMinutes() + durationMinutes + pauseMinutes);
-                    let currentTimeStamp = current.getTime();
-                    let nextTimeStamp = next.getTime();
-
-
-                    //Check if next session is within the duration + pause time
-                    if(next > end){
-                        //Stops
-                        break;
-                    }
-
-                    //Goes and changes the format for readability
-                    slots.push({
-                        time: `${formatTime(current)}`,
-                        startTimeStamp: currentTimeStamp,
-                        endTimeStamp: nextTimeStamp
+            function fetchEvents() {
+                return new Promise(function(resolve, reject) {
+                    $.ajax({
+                        url: '/therapies/get_events/{{ $discipline->id }}',  // Update this URL to match your route
+                        type: "POST",
+                        success: function(data) {
+                            resolve(data);
+                        },
+                        error: function(error) {
+                            reject(error);
+                        }
                     });
+                });
+            }
+            // Generate slots options
+            function generateSlots(slot_id) {
+                return new Promise(function(resolve, reject) {
+                    $.ajax({
+                        url: '/events/generate_slots/' + slot_id,
+                        type: "POST",
+                        success: function(data) {
+                            // Resolve the promise with the data
+                            resolve(data);
+                        },
+                        error: function(error) {
+                            // Reject the promise if there is an error
+                            reject(error);
+                        }
+                    });
+                });
+            }
 
-                    //changes the current time and adds 15 minutes
-                    current.setMinutes(current.getMinutes() + 30);
-                }
-                //at the end it has a collection of all the different times for the class
-                return slots;
+            function add_to_cart(slot_id, timestamp) {
+                return new Promise(function(resolve, reject) {
+                    $.ajax({
+                        url: '/events/add_slot_to_cart',
+                        data: {
+                            'slot_id': slot_id,
+                            'timestamp': timestamp
+                        },
+                        type: "POST",
+                        success: function(data) {
+                            // Resolve the promise with the data
+                            resolve(data);
+                        },
+                        error: function(error) {
+                            // Reject the promise if there is an error
+                            reject(error);
+                        }
+                    });
+                });
             }
 
             // Change the format for the view page
@@ -67,6 +77,18 @@
                 return `${hours}h${minutes}`;
             }
 
+            function formatDateTime(originalDate) {
+                let year = originalDate.getFullYear();
+                let month = ('0' + (originalDate.getMonth() + 1)).slice(-2); // Months are zero indexed, so we add 1
+                let day = ('0' + originalDate.getDate()).slice(-2);
+                let hour = ('0' + originalDate.getHours()).slice(-2);
+                let minute = ('0' + originalDate.getMinutes()).slice(-2);
+                let second = ('0' + originalDate.getSeconds()).slice(-2);
+
+                // Construct the formatted datetime string
+                return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
+            }
+
             // Just to add both duration of the class and the pause
             function fullDuration(duration, pause){
                 // Helper function to convert HH:MM to total minutes
@@ -86,155 +108,170 @@
                 return toTimeString(totalMinutes);
             }
 
+            function refreshEvents(calendar) {
+                fetchEvents().then(function(events) {
+                    calendar.removeAllEvents();
+                    calendar.addEventSource(events);
+                }).catch(function(error) {
+                    console.error('Error fetching events:', error);
+                });
+            }
+
             const calendarEl = document.getElementById('calendar');
             //get current date
             const date = new Date();
-            const calendar = new FullCalendar.Calendar(calendarEl, {
-                schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
-                locale: '{{ session('lang') }}',
-                initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
-                minTime: '08:00:00',
-                maxTime: '21:00:00',
-                headerToolbar: {
-                    left: 'prev,next',
-                    center: 'title',
-                    right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
-                },
-                // responsive
-                windowResize: function(view) {
-                    if ($(window).width() < 765){
-                        $('#calendar').fullCalendar( 'changeView', 'timeGridDay' );
-                    } else {
-                        $('#calendar').fullCalendar( 'changeView', 'timeGridWeek' );
-                    }
-                },
-                contentHeight: 680,
-                businessHours: {
-                    daysOfWeek: [1,2,3,4,5,6,7],
-                    startTime: '08:00', // a start time (10am in this example)
-                    endTime: '21:00', // an end time (6pm in this example)
-                },
-                view:{
-                    dayGrid: {
-                        // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
+            fetchEvents().then(function(events) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
+                    locale: '{{ session('lang') }}',
+                    initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    minTime: '08:00:00',
+                    maxTime: '21:00:00',
+                    headerToolbar: {
+                        left: 'prev,next',
+                        center: 'title',
+                        right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
                     },
-                    timeGrid: {
-                        // options apply to timeGridWeek and timeGridDay views
-                    },
-                    week: {
-                        // options apply to dayGridWeek and timeGridWeek views
-                    },
-                    day: {
-                        // options apply to dayGridDay and timeGridDay views
-                    }
-                },
-                events: @json($events),
-                viewDidMount: function(event, element) {
-                    $('td[data-time]').each(function() {
-                        var time = $(this).attr("data-time");
-                        if(time < "08:00:00"){
-                            $(this).parent().remove();
+                    // responsive
+                    windowResize: function (view) {
+                        if ($('#calendar').length) {
+                            if ($(window).width() < 765) {
+                                $('#calendar').fullCalendar('changeView', 'timeGridDay');
+                            } else {
+                                $('#calendar').fullCalendar('changeView', 'timeGridWeek');
+                            }
                         }
-                        if(time > "21:00:00"){
-                            $(this).parent().remove();
+                    },
+                    contentHeight: 680,
+                    businessHours: {
+                        daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
+                        startTime: '08:00', // a start time (10am in this example)
+                        endTime: '21:00', // an end time (6pm in this example)
+                    },
+                    view: {
+                        dayGrid: {
+                            // options apply to dayGridMonth, dayGridWeek, and dayGridDay views
+                        },
+                        timeGrid: {
+                            // options apply to timeGridWeek and timeGridDay views
+                        },
+                        week: {
+                            // options apply to dayGridWeek and timeGridWeek views
+                        },
+                        day: {
+                            // options apply to dayGridDay and timeGridDay views
                         }
-                        // console.log($(this).parent());
-                    });
-                },
-                eventContent: function(info){
-                    var end = info.event.end;
-                    console.log(end);
-                    let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
-                    return {
-                        html: `
-                            <div style="overflow: hidden; font-size: 12px; position: relative; cursor: `+ cursor +`;
-                            font-family: 'Inter', sans-serif;">
-                            <div> <strong> {{ __('Available: ') }} </strong> </div>
-                            <div>${info.event.start.toLocaleDateString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                month: "long",
-                                day: "numeric",
-                                year: "numeric"
+                    },
+                    events: events,
+                    viewDidMount: function (event, element) {
+                        $('td[data-time]').each(function () {
+                            var time = $(this).attr("data-time");
+                            if (time < "08:00:00") {
+                                $(this).parent().remove();
                             }
-                        )} {{ __('at') }}
-                        ${info.event.start.toLocaleTimeString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                hour: "numeric",
-                                minute: "numeric",
+                            if (time > "21:00:00") {
+                                $(this).parent().remove();
                             }
-                        )}
-                            </div>
-                            <div>${end.toLocaleDateString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                month: "long",
-                                day: "numeric",
-                                year: "numeric"
-                            }
-                        )} {{ __('at') }}
-                        ${info.event.end.toLocaleTimeString(
-                            "{{ session('calendar-locale') }}",
-                            {
-                                hour: "numeric",
-                                minute: "numeric",
-                            }
-                        )}
-                            </div>
-                        `
-                    }
-                },
-                eventClick: function(info) {
-                    let places = info.event.extendedProps.places;
-                    // Getting the slots
-                    let slotTimes = generateSlots(info.event.start, info.event.end, info.event.extendedProps.duration_class, info.event.extendedProps.pause);
-                    // Extract the time attribute from slotTimes
-                    const inputOptions = slotTimes.reduce((options, slot) => {
-                        options[slot.time] = slot.time;
-                        return options;
-                    }, {});
-                    if(info.event.extendedProps.is_active && info.event.extendedProps.discipline_type === 'slot'){
-                        //Calendar with inputs
-                        Swal.fire({
-                            title: "{{ __('Do you want to make a reservation?') }}",
-                            html:`${info.event.title}
-                            <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}`,
-                            input: 'select',
-                            inputOptions: inputOptions,
-                            showDenyButton: true,
-                            inputPlaceholder: "{{ __('Select an available hour slot') }}",
-                            denyButtonColor : "#5D7074",
-                            confirmButtonColor: "#B57467",
-                            denyButtonText: "{{ __('See class details') }}",
-                            confirmButtonText: "{{ __('Make a reservation') }}",
-                        }).then((result) => {
-                            if (result.isConfirmed) { //Show the class
-                                // Get the parameters to send
-                                const modelId = info.event._def.publicId;
-                                // Get the selected object and extract the time stamps
-                                const selectedSlot = slotTimes.find(slot => slot.time === result.value);
-                                const startTimeStamp = selectedSlot ? selectedSlot.startTimeStamp : '';
-                                const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
-                                // Redirecting to the cart page with modelId
-                                window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
-                            }
-                            if (result.isDenied) { //Book
-                                // Accessing the properties of the `info` variable
-                                console.log(info.event._def);
-                                // Create an url to go to their respective class using php
-                                // Redirecting to the cart page with modelId
-                                window.open(info.event.extendedProps.class_url + "_blank")
-                            }
+                            // console.log($(this).parent());
                         });
+                    },
+                    eventContent: function (info) {
+                        let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
+                        let title = '';
+                        if (info.event.extendedProps.discipline_type === 'slot') {
+                            title = '{{ __('Available slot:') }}';
+                        } else {
+                            title = 'Votre séance :';
+                        }
+
+                        return {
+                            html: `
+                                <div style="overflow: hidden; font-size: 12px; position: relative; cursor: ` + cursor + `;
+                                font-family: 'Inter', sans-serif;">
+                                <div> <strong>${title}</strong> </div>
+                                <div>${info.event.start.toLocaleDateString(
+                                "{{ session('calendar-locale') }}",
+                                {
+                                    month: "long",
+                                    day: "numeric",
+                                    year: "numeric"
+                                }
+                            )} {{ __('from') }}
+                            ${info.event.start.toLocaleTimeString(
+                                "{{ session('calendar-locale') }}",
+                                {
+                                    hour: "numeric",
+                                    minute: "numeric",
+                                }
+                            )}
+                            {{ __('to') }}
+                            ${info.event.end.toLocaleTimeString(
+                                "{{ session('calendar-locale') }}",
+                                {
+                                    hour: "numeric",
+                                    minute: "numeric",
+                                }
+                            )}
+                                </div>
+                            `
+                        }
+                    },
+                    eventClick: function (info) {
+                        let places = info.event.extendedProps.places;
+                        // Getting the slots
+                        generateSlots(info.event.id)
+                            .then(function (slots) {
+                                let slotTimes = slots; // Handle the slots data here
+                                // Extract the time attribute from slotTimes
+                                const inputOptions = slots;
+                                if (info.event.extendedProps.is_active && info.event.extendedProps.discipline_type === 'slot') {
+                                    //Calendar with inputs
+                                    Swal.fire({
+                                        title: "{{ __('Do you want to make a reservation?') }}",
+                                        html: `${info.event.title}
+                                <br>{{ __('Duration:') }}
+                                        ${info.event.extendedProps.duration_class}`,
+                                        input: 'select',
+                                        inputOptions: inputOptions,
+                                        showDenyButton: true,
+                                        inputPlaceholder: "{{ __('Select an available hour slot') }}",
+                                        denyButtonColor: "#5D7074",
+                                        confirmButtonColor: "#B57467",
+                                        denyButtonText: "{{ __('See class details') }}",
+                                        confirmButtonText: "{{ __('Make a reservation') }}",
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            add_to_cart(info.event._def.publicId, result.value)
+                                                .then(function (slots) {
+                                                    toastr.success("Réservation effectuée avec succès !", "Succès !", {
+                                                        timeOut: "3000", closeButton: !0
+                                                    });
+                                                    refreshEvents(calendar);
+                                                })
+                                                .catch(function (error) {
+                                                    console.error('Error fetching slots:', error);
+                                                });
+                                            //window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
+                                        }
+                                        if (result.isDenied) { //Book
+                                            // Accessing the properties of the `info` variable
+                                            console.log(info.event._def);
+                                            // Create an url to go to their respective class using php
+                                            // Redirecting to the cart page with modelId
+                                            window.open(info.event.extendedProps.class_url + "_blank")
+                                        }
+                                    });
+                                } else {
+                                    return false;
+                                }
+                            })
+                            .catch(function (error) {
+                                console.error('Error fetching slots:', error);
+                            });
                     }
-                    else {
-                        return false;
-                    }
-                }
+                });
+                calendar.render();
             });
-            calendar.render();
         });
     </script>
 @endpush

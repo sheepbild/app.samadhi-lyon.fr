@@ -117,8 +117,9 @@
                     if (info.event.extendedProps.is_active) {
                         Swal.fire({
                             title: "{{ __('Do you want to make a reservation?') }}",
-                            html: ` {{ __('Class name: ') }} ${info.event.title}
-                             <br> {{ __('You are about to book a') }} ${info.event.extendedProps.duration_class} {{ __('hour class') }}
+                            html: `${info.event.title}
+                            <br>{{ __('Duration:') }}
+                            ${info.event.extendedProps.duration_class}
                             <br> {{ __('Free Places') }}:
                          ${places}`,
                             showCancelButton: true,
@@ -138,12 +139,13 @@
                                 window.open(info.event.extendedProps.class_url + "_blank")
                             }
                             if (result.isDenied) { //Add to cart
-                                // Accessing the properties of the `info` variable
-                                console.log(info.event._def);
-                                // If you want to access the model : info.event.extendedProps;
-                                const modelId = info.event._def.publicId;
-                                // Redirecting to the cart page with modelId
-                                window.open('/cart?modele=' + modelId)
+                                add_to_cart(info.event._def.publicId)
+                                    .then(function(slots) {
+                                        calendar.fullCalendar('refetchEvents');
+                                    })
+                                    .catch(function(error) {
+                                        console.error('Error fetching slots:', error);
+                                    });
                             }
                         });
                     } else {

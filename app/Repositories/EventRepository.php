@@ -3,6 +3,10 @@
 namespace App\Repositories;
 
 
+use App\Models\Event;
+use DateTime;
+use Illuminate\Support\Carbon;
+
 class EventRepository {
     public static function generate_calendar($allEvents) {
         $events = [];
@@ -39,8 +43,13 @@ class EventRepository {
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
-            $color = random_int(0, 1) == 1 ? '#855d55' : '#BAC5C7';
-            $light_color = random_int(0, 1) == 1 ? '#D1E3E6' : '#E3CCC8';
+            if($event->discipline_type == 'slot') {
+                $color = '#D3D3D3';
+                $light_color = '#D3D3D3';
+            } else {
+                $color = random_int(0, 1) == 1 ? '#855d55' : '#BAC5C7';
+                $light_color = random_int(0, 1) == 1 ? '#D1E3E6' : '#E3CCC8';
+            }
 
             $bg_color = $is_grey ? $light_color : $color;
 
@@ -69,6 +78,32 @@ class EventRepository {
             ];
         }
         return $events;
+    }
+
+    function generateSlots($event_id) {
+        // Convert to PHP DateTime objects
+        $event = Event::find($event_id);
+
+        $timeSlots = [];
+
+        $currentDateTime = Carbon::parse($event->start);
+        $endDateTime = Carbon::parse($event->end);
+        list($hours, $minutes) = explode(':', $event->discipline->duree_seance);
+        $endDateTime->subHours($hours)->subMinutes($minutes);
+
+        while ($currentDateTime <= $endDateTime) {
+            $formattedDateTime = $currentDateTime->toDateTimeString(); // Datetime format for index
+            $endSessionDateTime = clone $currentDateTime;
+            $endSessionDateTime->addHours($hours)->addMinutes($minutes);
+            $formattedEndTime = $endSessionDateTime->format('H:i');
+            $formattedTime = $currentDateTime->format('H:i'); // French time format for value (e.g., 09:00)
+
+            $timeSlots[$formattedDateTime] = 'de '. $formattedTime .' à '. $formattedEndTime;
+
+            $currentDateTime->addMinutes(30); // Move to next 30-minute interval
+        }
+
+        return $timeSlots;
     }
 
     public static function time_difference(string $eventStart){

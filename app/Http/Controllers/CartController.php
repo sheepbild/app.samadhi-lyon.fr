@@ -25,15 +25,21 @@ class CartController extends Controller
         $this->repo = new CartRepository();
     }
 
+    public function add_slot_to_cart() {
+        $event_id = request()->input('slot_id');
+        $timestamp = request()->input('timestamp');
+        $this->repo->add_slot_to_cart($event_id, $timestamp);
+    }
+
+    public function add_to_cart() {
+        $event_id = request()->input('slot_id');
+        $timestamp = request()->input('timestamp');
+        $this->repo->add_to_cart($event_id, $timestamp);
+    }
+
     public function cart()
     {
-        $this->repo->add_to_cart();
-
-        if (request('go_back')) {
-            return redirect()->back()->with('success', __('Item successfully added to your cart!'));
-        } else {
-            return view('dashboard.cart.cart');
-        }
+        return view('dashboard.cart.cart');
     }
 
     public function payment_success()

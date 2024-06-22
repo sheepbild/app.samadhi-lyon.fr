@@ -111,8 +111,9 @@
                     if (info.event.extendedProps.is_active){
                         Swal.fire({
                             title: "{{ __('Do you want to make a reservation?') }}",
-                            html:` {{ __('Class name: ') }} ${info.event.title}
-                             <br> {{ __('You are about to book a') }} ${info.event.extendedProps.duration_class} {{ __('hour class') }}
+                            html:`${info.event.title}
+                            <br>{{ __('Duration:') }}
+                            ${info.event.extendedProps.duration_class}
                             <br> {{ __('Free Places') }}:
                          ${places}`,
                             showCancelButton: true,

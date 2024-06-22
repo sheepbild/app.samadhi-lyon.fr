@@ -10,7 +10,7 @@
     <div id="calendar" style="max-width: 100%;">
         {{--  Adds the title of the current event to each event  --}}
         @if(get_class($discipline) == 'App\Models\Therapie')
-            <x-frontend.disciplines.therapies.therapies-calendar :events="$events"/>
+            <x-frontend.disciplines.therapies.therapies-calendar :discipline="$discipline"/>
         @else
             <x-calendar :events="$events"/>
         @endif

@@ -268,7 +268,7 @@
                 <div class="mx-0 flex h-20 w-20 items-center justify-center rounded">
                     <div
                         class="mx-auto h-16 w-16 bg-cover bg-center bg-no-repeat"
-                        style="background-image: url(/assets/img/unlicensed/backpack-1.png)"
+                        {{--style="background-image: url(/assets/img/unlicensed/backpack-1.png)"--}}
                     ></div>
                 </div>
                 <div class="pl-2">
@@ -300,7 +300,7 @@
                 <div class="mx-0 flex h-20 w-20 items-center justify-center rounded">
                     <div
                         class="mx-auto h-16 w-16 bg-cover bg-center bg-no-repeat"
-                        style="background-image: url(/assets/img/unlicensed/backpack-1.png)"
+                        {{--style="background-image: url(/assets/img/unlicensed/backpack-1.png)"--}}
                     ></div>
                 </div>
                 <div class="pl-2">
