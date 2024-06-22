@@ -4,7 +4,7 @@
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', function (){
-            //Generate slots options
+            // Generate slots options
             function generateSlots(startTime, endTime, duration, pause) {
                 //Converts into js datetime type
                 const start = new Date(startTime);
@@ -19,30 +19,29 @@
                 while (current < end) {
                     //create a next time so it keeps progressing
                     const next = new Date(current);
+
                     //Adding the hours and minutes if needed
                     next.setHours(next.getHours() + durationHours + pauseHours);
                     next.setMinutes(next.getMinutes() + durationMinutes + pauseMinutes);
                     let currentTimeStamp = current.getTime();
                     let nextTimeStamp = next.getTime();
-                    // Check if the current/next slot is between 12:00 PM and 12:59 PM
-                    if (current.getHours() === 12 || next.getHours() === 12) {
-                        current.setHours(13);  // Skip to 1:00 PM
-                        current.setMinutes(0);
-                        continue;  // Skip the rest of the loop and start next iteration
-                    }
-                    // Check if the next slot is between 6:00 pm
-                    if  ((current.getHours() >= 18 && current.getMinutes() > 0) || (next.getHours() >= 18 && next.getMinutes() > 0)){
-                        break; // Exit the loop if the next slot goes beyond 6:00 PM
+
+
+                    //Check if next session is within the duration + pause time
+                    if(next > end){
+                        //Stops
+                        break;
                     }
 
                     //Goes and changes the format for readability
                     slots.push({
-                        time: `${formatTime(current)} - ${formatTime(next)}`,
+                        time: `${formatTime(current)}`,
                         startTimeStamp: currentTimeStamp,
                         endTimeStamp: nextTimeStamp
                     });
-                    //changes the current time so it progresses
-                    current = next;
+
+                    //changes the current time and adds 15 minutes
+                    current.setMinutes(current.getMinutes() + 30);
                 }
                 //at the end it has a collection of all the different times for the class
                 return slots;
@@ -66,6 +65,25 @@
                 }
 
                 return `${hours}h${minutes}`;
+            }
+
+            // Just to add both duration of the class and the pause
+            function fullDuration(duration, pause){
+                // Helper function to convert HH:MM to total minutes
+                function toMinutes(timeStr) {
+                    const [hours, minutes] = timeStr.split(':').map(Number);
+                    return hours * 60 + minutes;
+                }
+
+                // Helper function to convert total minutes back to HH:MM
+                function toTimeString(totalMinutes) {
+                    const hours = Math.floor(totalMinutes / 60).toString().padStart(2, '0');
+                    const minutes = (totalMinutes % 60).toString().padStart(2, '0');
+                    return `${hours}:${minutes}`;
+                }
+
+                const totalMinutes = toMinutes(duration) + toMinutes(pause);
+                return toTimeString(totalMinutes);
             }
 
             const calendarEl = document.getElementById('calendar');
@@ -124,7 +142,8 @@
                     });
                 },
                 eventContent: function(info){
-                    console.log(info.event);
+                    var end = info.event.end;
+                    console.log(end);
                     let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
                     return {
                         html: `
@@ -147,7 +166,7 @@
                             }
                         )}
                             </div>
-                            <div>${info.event.end.toLocaleDateString(
+                            <div>${end.toLocaleDateString(
                             "{{ session('calendar-locale') }}",
                             {
                                 month: "long",
@@ -175,20 +194,23 @@
                         options[slot.time] = slot.time;
                         return options;
                     }, {});
-                    if(info.event.extendedProps.discipline_type === 'slot' && info.event.extendedProps.start_time !== '12:00:00'){
+                    if(info.event.extendedProps.is_active && info.event.extendedProps.discipline_type === 'slot'){
                         //Calendar with inputs
                         Swal.fire({
                             title: "{{ __('Do you want to make a reservation?') }}",
-                            html:`{{ __('You will be prompted to connect and confirm!') }}`,
+                            html:`${info.event.title}
+                            <br>{{ __('Duration:') }}
+                            ${info.event.extendedProps.duration_class}`,
                             input: 'select',
                             inputOptions: inputOptions,
+                            showDenyButton: true,
                             inputPlaceholder: "{{ __('Select an available hour slot') }}",
-                            confirmButtonColor: "#5D7074",
+                            denyButtonColor : "#5D7074",
+                            confirmButtonColor: "#B57467",
+                            denyButtonText: "{{ __('See class details') }}",
                             confirmButtonText: "{{ __('Make a reservation') }}",
                         }).then((result) => {
-                            if (result.isConfirmed) { //Book
-                                // Accessing the properties of the `info` variable
-                                // If you want to access the model : info.event.extendedProps;
+                            if (result.isConfirmed) { //Show the class
                                 // Get the parameters to send
                                 const modelId = info.event._def.publicId;
                                 // Get the selected object and extract the time stamps
@@ -197,6 +219,13 @@
                                 const endTimeStamp = selectedSlot ? selectedSlot.endTimeStamp : '';
                                 // Redirecting to the cart page with modelId
                                 window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
+                            }
+                            if (result.isDenied) { //Book
+                                // Accessing the properties of the `info` variable
+                                console.log(info.event._def);
+                                // Create an url to go to their respective class using php
+                                // Redirecting to the cart page with modelId
+                                window.open(info.event.extendedProps.class_url + "_blank")
                             }
                         });
                     }

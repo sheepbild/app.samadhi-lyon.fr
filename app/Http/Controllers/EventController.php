@@ -4,24 +4,35 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Therapie;
 use App\Models\Training;
 use App\Models\Workshop;
 use App\Models\Yoga;
 
 class EventController extends Controller
 {
-    public function index(Workshop $workshop, Yoga $yoga_class, Training $training){
+    public function index(Workshop $workshop, Yoga $yoga_class, Training $training, Therapie $therapie){
         if ($yoga_class){
             $discipline = $yoga_class;
         } else if ($workshop){
             $discipline = $workshop;
         } else if ($training){
             $discipline = $training;
+        } else if ($therapie){
+            $discipline = $therapie;
         } else{
             return back();
         }
         return view('calendar', [
-           'discipline' => $discipline
+            'discipline' => $discipline
+        ]);
+    }
+
+    public function show(Event $event){
+        session()->put('link', 'events');
+
+        return view('events.show', [
+            'event' => $event
         ]);
     }
 }

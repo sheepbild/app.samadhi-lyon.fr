@@ -52,8 +52,7 @@ class User extends Authenticatable
     }
 
     public function pendingCarts() {
-        return $this->hasMany(Cart::class, 'user_id')
-            ->where('status', 'new');
+        return $this->hasMany(Cart::class, 'user_id')->where('status', 'new');
     }
 
     public function allCarts(){

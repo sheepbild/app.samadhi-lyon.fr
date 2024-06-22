@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\UserBooklet;
 
 class CartRepository {
+
     protected $num;
 
     public function add_to_cart() {
@@ -189,7 +190,7 @@ class CartRepository {
                 'end_time' => $event->end_time,
                 'start' => date('Y-m-d H:i:s', $end_timestamp) ,
                 'end' => $event->end,
-                'participants' => 1,
+                'participants' => 0,
                 'presents' => 0,
                 'participants_max' => 1,
             ]);
@@ -289,5 +290,6 @@ class CartRepository {
             return back()->with('error', $e);
         }
     }
+
 
 }

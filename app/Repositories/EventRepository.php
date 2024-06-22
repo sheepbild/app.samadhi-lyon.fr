@@ -8,6 +8,7 @@ class EventRepository {
         $events = [];
         foreach ($allEvents as $event){
             $places = $event->participants_max-$event->participants;
+            $url = '';
 
             //If there's no one logged in, then the cart is null (Yoga)
             $cart = (auth()->user()) ? auth()->user()->allCarts->where('event_id', $event->id)->first() : null;
@@ -18,7 +19,23 @@ class EventRepository {
                 if ($reservation == null) continue;
             }
 
-            $is_active = !($event->start < now()->format('Y-m-d H:i:s') || ($cart && $cart->status != 'cancel')  || $places < 1);
+            //Create a url to access the event
+            switch($event->discipline_type){
+                case 'yoga':
+                    $url = '/yoga_classes/' . $event->discipline_id;
+                    break;
+                case 'training':
+                    $url = '/trainings/' . $event->discipline_id;
+                    break;
+                case 'workshop':
+                    $url = '/workshops/' . $event->discipline_id;
+                    break;
+                default: //this is for therapies or slots
+                    $url = '/therapies/' . $event->discipline_id;
+                    break;
+            }
+
+            $is_active = !(($cart && $cart->status != 'cancel') || $places < 1 || self::time_difference($event->start) < 3) || $event->discipline_type == 'slot';
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
@@ -46,11 +63,26 @@ class EventRepository {
                 'status' => $status,
                 'is_active' => $is_active,
                 'text_color' => optional($event->discipline)->text_color,
+                'class_url' => $url,
                 'borderColor' => $bg_color,
                 'backgroundColor' => $bg_color
             ];
         }
-
         return $events;
+    }
+
+    public static function time_difference(string $eventStart){
+        // Check the difference in date between the start of an event and the current time
+        $start = date_create($eventStart);
+        $now =  date_create();
+        // Calculate the time difference
+        $timeDifference = date_diff($now,$start);
+        // Turn the difference into hours
+        $differenceHours =  $timeDifference->days * 24 + $timeDifference->h + ($timeDifference->i / 60);
+        // if the event has past then make it negative
+        if($start < $now){
+            $differenceHours = - $differenceHours;
+        }
+        return $differenceHours;
     }
 }

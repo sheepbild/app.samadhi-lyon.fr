@@ -44,7 +44,7 @@
                             {{ __('Current Classes') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('7') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
@@ -121,7 +121,7 @@
                                     {{ $cat->title }}
                                 </h4>
                                 <ul>
-                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
+                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
@@ -144,7 +144,7 @@
                                     {{ $cat->title }}
                                 </h4>
                                 <ul>
-                                    @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
+                                    @foreach($cat->therapies->whereNull('desactivated_at') as $therapy)
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
