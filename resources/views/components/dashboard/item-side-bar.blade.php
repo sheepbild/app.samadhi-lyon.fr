@@ -19,7 +19,12 @@
                             />
                         </div>
                     </div>
-                    <p class="font-hk text-lg text-secondary">{{ $item->event->discipline->title }} ({{ Illuminate\Support\Carbon::parse($item->event->date)->format('d/m/Y') }})</p>
+                    <p class="font-hk text-secondary">
+                        {{ $item->event->discipline->title }}<br>
+                        le {{ Illuminate\Support\Carbon::parse($item->event->start)->format('d/m/Y') .' à '. Illuminate\Support\Carbon::parse($item->event->start)->format('H:i') }}
+                        ({{ Illuminate\Support\Carbon::parse($item->event->start)->since() }})<br>
+                        avec {{ $item->event->discipline->prof->name }}
+                    </p>
                 </div>
              @endforeach
         </div>

@@ -57,57 +57,6 @@
                 });
             }
 
-            // Change the format for the view page
-            function formatTime(date) {
-                const hours = date.getHours();
-                let minutes = date.getMinutes();
-                /* English way :
-                const period = hours < 12 ? 'AM' : 'PM';
-                const formattedHours = hours % 12 || 12; // Convert 0 to 12 for 12 AM and 12 PM
-                const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-
-                return `${formattedHours}:${formattedMinutes} ${period}`;*/
-
-                // Add leading zero to minutes if necessary
-
-                if (minutes < 10) {
-                    minutes = '0' + minutes;
-                }
-
-                return `${hours}h${minutes}`;
-            }
-
-            function formatDateTime(originalDate) {
-                let year = originalDate.getFullYear();
-                let month = ('0' + (originalDate.getMonth() + 1)).slice(-2); // Months are zero indexed, so we add 1
-                let day = ('0' + originalDate.getDate()).slice(-2);
-                let hour = ('0' + originalDate.getHours()).slice(-2);
-                let minute = ('0' + originalDate.getMinutes()).slice(-2);
-                let second = ('0' + originalDate.getSeconds()).slice(-2);
-
-                // Construct the formatted datetime string
-                return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
-            }
-
-            // Just to add both duration of the class and the pause
-            function fullDuration(duration, pause){
-                // Helper function to convert HH:MM to total minutes
-                function toMinutes(timeStr) {
-                    const [hours, minutes] = timeStr.split(':').map(Number);
-                    return hours * 60 + minutes;
-                }
-
-                // Helper function to convert total minutes back to HH:MM
-                function toTimeString(totalMinutes) {
-                    const hours = Math.floor(totalMinutes / 60).toString().padStart(2, '0');
-                    const minutes = (totalMinutes % 60).toString().padStart(2, '0');
-                    return `${hours}:${minutes}`;
-                }
-
-                const totalMinutes = toMinutes(duration) + toMinutes(pause);
-                return toTimeString(totalMinutes);
-            }
-
             function refreshEvents(calendar) {
                 fetchEvents().then(function(events) {
                     calendar.removeAllEvents();

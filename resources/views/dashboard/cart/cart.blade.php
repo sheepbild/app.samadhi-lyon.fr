@@ -18,9 +18,17 @@
                             <div class="pt-8">
                                 <div class="hidden sm:block">
                                     <div class="flex justify-between border-b border-grey-darker">
+                                        <div class="">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"></span>
+                                        </div>
                                         <div class="w-1/2 pl-8 pb-2 sm:pl-12 lg:w-3/5 xl:w-1/2">
                                         <span class="font-hkbold text-sm uppercase text-secondary"
                                         >{{ __('Product Name') }}</span
+                                        >
+                                        </div>
+                                        <div class="w-1/4 pl-8 pb-2 sm:pl-12 lg:w-3/5 xl:w-1/4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Carnet d\'offre') }}</span
                                         >
                                         </div>
                                         {{--<div

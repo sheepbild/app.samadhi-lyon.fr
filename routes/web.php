@@ -49,6 +49,9 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::get('/cart/customer-info', [CartController::class, 'customer'])
         ->name('cart.customer');
 
+    Route::post('/cart/update_customer_info', [CartController::class, 'update_customer'])
+        ->name('cart.update_customer_info');
+
     Route::get('/cart/chose-booklet', [CartController::class, 'booklet'])
         ->name('cart.info');
 
@@ -88,7 +91,9 @@ Route::get('about', [HomeController::class, 'about'])->name('about');
 Route::post('events/generate_slots/{event_id}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
 Route::post('events/add_to_cart', [CartController::class, 'add_to_cart'])->name('events.add_to_cart');
 Route::post('events/add_slot_to_cart', [CartController::class, 'add_slot_to_cart'])->name('events.add_slot_to_cart');
-Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('events.get_events');
+Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('therapies.get_events');
+Route::post('events/get_events', [EventController::class, 'get_events'])->name('events.get_events');
+Route::post('cart/update_pending_cart', [CartController::class, 'update_pending_cart'])->name('cart.update_pending_cart');
 
 Route::get('professionnels/{user:id}', [ProfessionnelController::class, 'show'])->name('professionnels.show');
 

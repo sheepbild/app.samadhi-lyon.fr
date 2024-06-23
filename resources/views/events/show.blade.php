@@ -116,8 +116,8 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'report'">{{ __('CLASS REPORT') }}</button>
-                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'report'">{{ __('CLASS REPORT') }}</button>
+                        <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
                     </div>
                 </div>
             </div>

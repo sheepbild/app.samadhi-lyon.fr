@@ -105,7 +105,7 @@
                 </p>
             </div>
             <div class="py-5 w-full mx-auto" id="cal_div">
-                <x-calendar :events="$events"/>
+                <x-calendar/>
             </div>
 
             <div class="text-center sm:text-left py-5">

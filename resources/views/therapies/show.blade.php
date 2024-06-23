@@ -154,12 +154,12 @@
                     </div>
                     <div class="group flex pb-8">
                         @if(optional($therapie->prof)->has_therapist_subscription)
-                            <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
+                            <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         @elseif($therapie->doctolib_link)
-                            <a class="btn btn-primary mr-4 md:mr-6" href="$therapie->doctolib_link">{{ __('DOCTOLIB') }}</a>
+                            <a class="btn btn-primary mr-4 md:mr-6" href="{{ $therapie->doctolib_link }}">{{ __('DOCTOLIB') }}</a>
                         @endif
-                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('THéRAPEUTE') }}</button>
-                        <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
+                        <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('THéRAPEUTE') }}</button>
+                        <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">

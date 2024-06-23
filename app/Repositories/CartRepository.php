@@ -20,8 +20,8 @@ class CartRepository {
         $this->storeSlot($event_id, $timestamp);
     }
 
-    public function add_to_cart($event_id, $timestamp) {
-        $this->store($event);
+    public function add_to_cart($event_id) {
+        $this->store($event_id);
     }
 
     public static function getCartBookletNeeded() {
@@ -80,23 +80,23 @@ class CartRepository {
         return $output;
     }
 
-    public function store(int $id){
-        if($cart = Cart::where('event_id', $id)->first()) {
+    public function store(int $event_id){
+        if($cart = Cart::where('event_id', $event_id)->first()) {
             if($cart->status == 'cancel') {
                 $cart->update([
                     'status' => 'new'
                 ]);
             } else {
-                return redirect()->route('cart')->with('error', __('This item has already been added'));
+                return __('This item has already been added');
             }
         } else {
             Cart::create([
-                'event_id' => request('modele'),
+                'event_id' => $event_id,
                 'user_id' => auth()->id(),
                 'status' => 'new',
             ]);
         }
-        return redirect()->route('cart')->with('message', __('Item successfully added to your cart!'));
+        return 1;
     }
 
     public function storeSlot($slot_id, $timestamp)

@@ -32,9 +32,14 @@ class CartController extends Controller
     }
 
     public function add_to_cart() {
-        $event_id = request()->input('slot_id');
-        $timestamp = request()->input('timestamp');
-        $this->repo->add_to_cart($event_id, $timestamp);
+        $event_id = request()->input('event_id');
+        $this->repo->add_to_cart($event_id);
+    }
+
+    public function update_pending_cart() {
+        if(auth()->user() && auth()->user()->pendingCarts->count()) {
+            return auth()->user()->pendingCarts->count();
+        }
     }
 
     public function cart()
@@ -138,20 +143,11 @@ class CartController extends Controller
     public function showPayment()
     {
         $booklets_calculated = $this->repo->getCartBookletSelection();
-        if (request()->session()->get('option') == 'use') {
-            session()->keep(['option']);
-            return view('dashboard.cart.payment-method', [
-                'booklets' => auth()->user()->getBooklets(),
-                'booklets_calculated' => $booklets_calculated,
-                'paymentMode' => null,
-            ]);
-        } else {
-            return view('dashboard.cart.payment-method', [
-                'booklets_calculated' => $booklets_calculated,
-                'booklets' => null,
-                'paymentMode' => PaymentMode::all(),
-            ]);
-        }
+        return view('dashboard.cart.payment-method', [
+            'booklets_calculated' => $booklets_calculated,
+            'booklets' => auth()->user()->getBooklets(),
+            'paymentMode' => PaymentMode::all(),
+        ]);
     }
 
     public function payment()

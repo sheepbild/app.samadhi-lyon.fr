@@ -1,4 +1,18 @@
 @props(['discipline', 'events'])
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            $('.anchor_button').on('click', function() {
+                console.log('brr');
+                $('html, body').animate({
+                    scrollTop: $('#tabs-more').offset().top
+                }, 1000); // 1000 milliseconds = 1 second
+            });
+        });
+    </script>
+@endpush
+
 <div class="pb-16 sm:pb-20 md:pb-24" id="tabs-more">
     <div class="tabs flex flex-col sm:flex-row" role="tablist">
         @if((get_class($discipline) == 'App\Models\Therapie' && optional($discipline->prof)->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')

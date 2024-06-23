@@ -54,11 +54,9 @@
                         <p class="pt-2 font-hk text-secondary">
                             {{ __('All transactions are secure and encrypted') }}
                         </p>
-                        @if(!$paymentMode)
-                            <x-dashboard.reservation-form :booklets="$booklets"/>
-                        @else
-                            <x-dashboard.payment-form :paymentMode="$paymentMode" :booklets="$booklets_calculated"/>
-                        @endif
+                        <x-dashboard.reservation-form :booklets="$booklets"/>
+
+                        <x-dashboard.payment-form :paymentMode="$paymentMode" :booklets="$booklets_calculated"/>
                     </div>
                 </div>
                 <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts"/>

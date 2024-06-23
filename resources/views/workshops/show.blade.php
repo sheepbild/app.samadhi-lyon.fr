@@ -146,9 +146,9 @@
                         </p>
                     </div>
                     <div class="group flex pb-8">
-                        <button class="btn btn-primary mr-4 md:mr-6" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
-                        <button class="btn btn-outline mr-4 md:mr-6" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
-                        <button class="btn btn-primary" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
+                        <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
+                        <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
+                        <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
                     {{--<div class="flex pb-8">
                         <div id="calendar" style="max-width: 100%;">

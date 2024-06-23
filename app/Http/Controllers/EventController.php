@@ -9,6 +9,7 @@ use App\Models\Training;
 use App\Models\Workshop;
 use App\Models\Yoga;
 use App\Repositories\EventRepository;
+use DateTime;
 
 class EventController extends Controller
 {
@@ -16,6 +17,17 @@ class EventController extends Controller
 
     public function __construct() {
         $this->repo = new EventRepository;
+    }
+
+    public function get_events() {
+        $dt = new DateTime();
+        $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
+        $allEvents = Event::all()->where('start', '>=', $date)
+            ->whereNotIn('discipline_type',['therapie','slot']);
+
+        $events = EventRepository::generate_calendar($allEvents);
+
+        return $events;
     }
 
     public function generate_slots($event_id) {

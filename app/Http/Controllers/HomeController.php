@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
+use App\Models\Setting;
 use App\Models\TherapieCategorie;
 use App\Models\Therapie;
 use App\Models\Yoga;
@@ -16,12 +17,10 @@ class HomeController extends Controller
     {
         session()->put('link', 'home');
 
-        $events = $this->loadEvents();
         return view('index', [
             'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
             'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
             'categories' => TherapieCategorie::all(),
-            'events' => $events
         ]);
     }
 
@@ -29,17 +28,10 @@ class HomeController extends Controller
     {
         session()->put('link', 'about');
 
-        return view('about');
-    }
+        $settings = Setting::first();
 
-    public function loadEvents(){
-        $dt = new DateTime();
-        $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
-        $allEvents = Event::all()->where('start', '>=', $date)
-            ->whereNotIn('discipline_type',['therapie','slot']);
-
-        $events = EventRepository::generate_calendar($allEvents);
-
-        return $events;
+        return view('about')->with([
+            'settings' => $settings
+        ]);
     }
 }

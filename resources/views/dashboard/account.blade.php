@@ -194,13 +194,13 @@
                                             <label for="street" class="mb-2 block font-hk text-secondary"
                                             >{{ __('Street') }}</label
                                             >
-                                            <input type="text" class="form-input" id="street" name="street" />
+                                            <input type="text" class="form-input" id="street" name="street" value="{{ auth()->user()->street }}"/>
                                         </div>
                                         <div class="w-full">
                                             <label for="zip_code" class="mb-2 block font-hk text-secondary"
                                             >{{ __('Zip Code') }}</label
                                             >
-                                            <input type="text" class="form-input" name="zip_code" id="zip_code" />
+                                            <input type="text" class="form-input" name="zip_code" id="zip_code" value="{{ auth()->user()->zip_code }}"/>
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -208,7 +208,7 @@
                                             <label for="city" class="mb-2 block font-hk text-secondary"
                                             >{{ __('City') }}</label
                                             >
-                                            <input type="text" class="form-input" name="city" id="city" />
+                                            <input type="text" class="form-input" name="city" id="city" value="{{ auth()->user()->city }}"/>
                                         </div>
                                         <div class="">
                                             <label for="country" class="mb-2 block font-hk text-secondary"
@@ -269,12 +269,6 @@
                                                    class="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                                 >
                                             </div>
-                                        </div>
-                                        <div class="">
-                                            <label for="bgroup" class="mb-2 block font-hk text-secondary">
-                                                {{ __('Group') }}
-                                            </label>
-                                            <input type="text" class="form-input" id="bgroup" disabled />
                                         </div>
                                     </div>
                                 </div>

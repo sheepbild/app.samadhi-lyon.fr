@@ -3,7 +3,8 @@
 @section('content')
     <div class="container border-t border-grey-dark">
         <div class="flex flex-col items-center justify-between pt-10 pb-16 sm:pt-12 sm:pb-20 lg:flex-row lg:pb-24">
-            <form action="{{ route('cart.update_customer_info') }}" class="lg:w-2/3 lg:pr-16 xl:pr-20">
+            <form action="{{ route('cart.update_customer_info') }}" method="POST" class="lg:w-2/3 lg:pr-16 xl:pr-20">
+                @csrf
                 <x-dashboard.cart-breadcrumb />
                 <div class="pt-10 md:pt-12">
                     <div class="flex flex-col-reverse items-center justify-between sm:flex-row">

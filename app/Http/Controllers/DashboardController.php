@@ -90,6 +90,18 @@ class DashboardController extends Controller
                 'country' => [
                     'string',
                     'nullable'
+                ],
+                'instagram_link' => [
+                    'string',
+                    'nullable'
+                ],
+                'linkedin_link' => [
+                    'string',
+                    'nullable'
+                ],
+                'facebook_link' => [
+                    'string',
+                    'nullable'
                 ]
             ]);
 
@@ -113,6 +125,7 @@ class DashboardController extends Controller
                     'avatar_url' => $fileName
                 ]);
             }
+
             $user->update([
                 'account_status' => $attributes['account_status'],
                 'first_name' => $attributes['first_name'],
@@ -126,6 +139,9 @@ class DashboardController extends Controller
                 'zip_code' => $attributes['zip_code'],
                 'city' => $attributes['city'],
                 'country' => $attributes['country'],
+                'instagram_link' => $attributes['instagram_link'],
+                'linkedin_link' => $attributes['linkedin_link'],
+                'facebook_link' => $attributes['facebook_link'],
             ]);
 
             return redirect()->back()->with([

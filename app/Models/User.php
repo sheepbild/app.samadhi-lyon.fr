@@ -63,6 +63,19 @@ class User extends Authenticatable
         return $this->hasMany(UserBooklet::class, 'user_id');
     }
 
+    public function getExpiredAtAttribute()
+    {
+        if($this->booklet->validity_period == 'years') {
+            return $this->paid_at->addYears($this->booklet->validity_numero);
+        } elseif($this->booklet->validity_period == 'months') {
+            return $this->paid_at->addMonths($this->booklet->validity_numero);
+        } elseif($this->booklet->validity_period == 'days') {
+            return $this->paid_at->addDays($this->booklet->validity_numero);
+        } elseif($this->booklet->validity_period == 'weeks') {
+            return $this->paid_at->addWeeks($this->booklet->validity_numero);
+        }
+    }
+
     public function reservation(){
         return $this->hasMany(Reservation::class, 'student_id');
     }

@@ -55,7 +55,7 @@
                                 </div>
                             </div>
                         </div>
-                        @foreach(auth()->user()->user_booklets as $user_booklet)
+                        @foreach(auth()->user()->user_booklets->whereNotNull('paid_at') as $user_booklet)
                             <div
                                 class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
                             >
