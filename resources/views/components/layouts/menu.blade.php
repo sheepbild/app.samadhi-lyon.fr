@@ -44,7 +44,7 @@
                             {{ __('Current Classes') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->get()->sortByDesc('auto_following_events') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
@@ -62,17 +62,22 @@
                         </ul>
                     </div>
                     <div class="relative z-20 flex-1" style="margin-right:150px;">
-                        <h4 class="font-hkbold mb-2 text-base text-secondary">
-                            {{ __('Most Popular') }}
+                        <h4 class="font-hkbold mb-2 text-base text-secondary inline-flex">
+                            <span style="color:#e5c74d;">
+                                @svg('tabler-crown')
+                            </span>&nbsp;
+                            {{ __('Pilates reformer') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'cp pilates')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
                                         class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
-                                        {{ $yoga->title }}
+                                        <span class="inline">
+                                            {{ $yoga->title }}
+                                        </span>
                                         @if($yoga->auto_following_participants)
                                             <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                                 {{ $yoga->auto_following_participants }}

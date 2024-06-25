@@ -105,9 +105,7 @@
                         alt="icon cart hover"
                     />
                     <span style="z-index:300;" id="pendingCartsCount" class="bg-white top-0 right-0 absolute inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">
-                        @if(auth()->user() && auth()->user()->pendingCarts->count())
-                            {{ auth()->user()->pendingCarts->count() }}
-                        @endif
+                        {{ optional(optional(auth()->user())->pendingCarts)->count() }}
                     </span>
                 </a>
 
@@ -118,7 +116,8 @@
                                 url: '/cart/update_pending_cart',  // Update this URL to match your route
                                 type: "POST",
                                 success: function(data) {
-                                    $('#pendingCartsCount').text(data)
+                                    let data1 = parseInt(data) ? parseInt(data) : 0
+                                    $('#pendingCartsCount').text(data1)
                                 },
                                 error: function(error) {
                                     reject(error);

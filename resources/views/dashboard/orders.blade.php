@@ -26,121 +26,125 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="hidden sm:block">
-                            <div class="flex justify-between pb-3">
-                                <div class="w-1/5 pl-4">
-                                    <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Product Name') }}</span
-                                    >
-                                </div>
-                                <div class="w-1/5 pl-4">
-                                    <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Payment method') }}</span
-                                    >
-                                </div>
-                                <div class="w-1/5 pl-4">
-                                    <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Price') }}</span
-                                    >
-                                </div>
-                                <div class="w-1/5 pl-4">
-                                    <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Restant') }}</span
-                                    >
-                                </div>
-                                <div class="w-1/5 pl-4">
-                                    <span class="font-hkbold text-sm uppercase text-secondary"
-                                    >{{ __('Facture') }}</span
-                                    >
+                        @if(auth()->user()->user_booklets->whereNotNull('paid_at')->count())
+                            <div class="hidden sm:block">
+                                <div class="flex justify-between pb-3">
+                                    <div class="w-1/5 pl-4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Product Name') }}</span
+                                        >
+                                    </div>
+                                    <div class="w-1/5 pl-4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Payment method') }}</span
+                                        >
+                                    </div>
+                                    <div class="w-1/5 pl-4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Price') }}</span
+                                        >
+                                    </div>
+                                    <div class="w-1/5 pl-4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Restant') }}</span
+                                        >
+                                    </div>
+                                    <div class="w-1/5 pl-4">
+                                        <span class="font-hkbold text-sm uppercase text-secondary"
+                                        >{{ __('Facture') }}</span
+                                        >
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        @foreach(auth()->user()->user_booklets->whereNotNull('paid_at') as $user_booklet)
-                            <div
-                                class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
-                            >
+                            @foreach(auth()->user()->user_booklets->whereNotNull('paid_at') as $user_booklet)
                                 <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
                                 >
-                                    <p
-                                        class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                    <div
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
-                                        {{ __('Product Name') }}
-                                    </p>
-                                    <span class="mt-2 font-hk text-base text-secondary"
-                                    >{{ $user_booklet->booklet->title }}</span
-                                    >
-                                </div>
-                                <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
-                                >
-                                    <p
-                                        class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
-                                    >
-                                        {{ __('Quantity') }}
-                                    </p>
-                                    <span class="mt-2 font-hk text-base text-secondary">
-                                        {{ $user_booklet->payment_mode->title }}
-                                    </span>
-                                </div>
-                                <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
-                                >
-                                    <p
-                                        class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
-                                    >
-                                        {{ __('Price') }}
-                                    </p>
-                                    <span class="mt-2 font-hk text-base text-secondary">
-                                        {{ number_format($user_booklet->price_ttc, 2, ',', ' ') }}€
-                                    </span>
-                                </div>
-                                <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
-                                >
-                                    <p
-                                        class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
-                                    >
-                                        {{ __('Status') }}
-                                    </p>
-                                    @if($user_booklet->sessions_left > 0)
-                                        <span
-                                            class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
+                                        <p
+                                            class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                         >
-                                            {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
-                                        </span>
-                                    @else
-                                        <span
-                                            class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
+                                            {{ __('Product Name') }}
+                                        </p>
+                                        <span class="mt-2 font-hk text-base text-secondary"
+                                        >{{ $user_booklet->booklet->title }}</span
                                         >
-                                            {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
-                                        </span>
-                                    @endif
-                                </div>
-                                <div
-                                    class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
-                                >
-                                    <p
-                                        class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                    </div>
+                                    <div
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
-                                        {{ __('Action') }}
-                                    </p>
-                                    @if($user_booklet->billing_link)
-                                        <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ 'https://manager.samadhi-lyon.fr/storage/billing/'. $user_booklet->billing_link }}">
-                                            <img
-                                                src="/assets/img/icons/hero-arrow-down-tray-o.svg"
-                                                class="h-6 w-6 mx-auto"
-                                                alt="{{ __('Invoice') }}"
-                                            />
-                                        </a>
-                                    @else
-                                        <span class="mt-2 font-hk text-secondary">
-                                            {{ __('Coming soon') }}
+                                        <p
+                                            class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                        >
+                                            {{ __('Quantity') }}
+                                        </p>
+                                        <span class="mt-2 font-hk text-base text-secondary">
+                                            {{ $user_booklet->payment_mode->title }}
                                         </span>
-                                    @endif
+                                    </div>
+                                    <div
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    >
+                                        <p
+                                            class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                        >
+                                            {{ __('Price') }}
+                                        </p>
+                                        <span class="mt-2 font-hk text-base text-secondary">
+                                            {{ number_format($user_booklet->price_ttc, 2, ',', ' ') }}€
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    >
+                                        <p
+                                            class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                        >
+                                            {{ __('Status') }}
+                                        </p>
+                                        @if($user_booklet->sessions_left > 0)
+                                            <span
+                                                class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
+                                            >
+                                                {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
+                                            </span>
+                                        @else
+                                            <span
+                                                class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
+                                            >
+                                                {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <div
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                    >
+                                        <p
+                                            class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
+                                        >
+                                            {{ __('Action') }}
+                                        </p>
+                                        @if($user_booklet->billing_link)
+                                            <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ 'https://manager.samadhi-lyon.fr/storage/billing/'. $user_booklet->billing_link }}">
+                                                <img
+                                                    src="/assets/img/icons/hero-arrow-down-tray-o.svg"
+                                                    class="h-6 w-6 mx-auto"
+                                                    alt="{{ __('Invoice') }}"
+                                                />
+                                            </a>
+                                        @else
+                                            <span class="mt-2 font-hk text-secondary">
+                                                {{ __('Coming soon') }}
+                                            </span>
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        @else
+                            <p>Aucun carnet d'offre.</p>
+                        @endif
                     </div>
                 </div>
             </div>

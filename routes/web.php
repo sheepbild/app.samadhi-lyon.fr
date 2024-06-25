@@ -18,6 +18,7 @@ use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
 use App\Livewire\Auth\Passwords\Reset;
+use App\Livewire\Auth\Passwords\Set;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\Verify;
 use Illuminate\Support\Facades\Route;
@@ -132,6 +133,9 @@ Route::middleware('guest')->group(function () {
 
 Route::get('password/reset', Email::class)
     ->name('password.request');
+
+Route::get('password/set/{token}', Set::class)
+    ->name('password.set');
 
 Route::get('password/reset/{token}', Reset::class)
     ->name('password.reset');
