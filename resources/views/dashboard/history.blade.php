@@ -12,7 +12,7 @@
                         <h1
                             class="font-hkbold pb-6 text-center text-2xl text-secondary sm:text-left"
                         >
-                            {{ __('My appointments') }}
+                            {{ __('Event History') }}
                         </h1>
                         @if(auth()->user()->reservations->count())
                             <div class="hidden sm:block">
@@ -43,76 +43,75 @@
                                 </div>
                             </div>
                             @foreach(auth()->user()->reservations->sortByDesc('start') as $reservation)
-                                @if(!(\App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->first()))
-                                    @continue
-                                @endif
+                            <div
+                                class="mb-3 flex flex-col items-center justify-between rounded bg-white px-4 py-5 shadow sm:flex-row sm:py-4"
+                            >
                                 <div
-                                    class="mb-3 flex flex-col items-center justify-between rounded bg-white px-4 py-5 shadow sm:flex-row sm:py-4"
+                                    class="flex w-full flex-col border-b border-grey-dark pb-4 text-center sm:w-1/3 sm:border-b-0 sm:pb-0 sm:text-left md:w-2/5 md:flex-row md:items-center"
                                 >
-                                    <div
-                                        class="flex w-full flex-col border-b border-grey-dark pb-4 text-center sm:w-1/3 sm:border-b-0 sm:pb-0 sm:text-left md:w-2/5 md:flex-row md:items-center"
+                                    <span
+                                        class="font-hkbold block pb-2 text-center text-sm uppercase text-secondary sm:hidden"
+                                    >{{ __('Product Name') }}</span
                                     >
-                                        <span
-                                            class="font-hkbold block pb-2 text-center text-sm uppercase text-secondary sm:hidden"
-                                        >{{ __('Product Name') }}</span
-                                        >
-                                        <div class="relative mx-auto w-20 sm:mx-0 sm:mr-3 sm:pr-0">
-                                            <div class="flex h-20 items-center justify-center rounded">
-                                                <div class="aspect-w-1 aspect-h-1 w-full">
-                                                    <img
-                                                        @if($reservation->discipline->image)
-                                                            src="https://manager.samadhi-lyon.fr/storage/{{ $reservation->discipline->image }}"
-                                                        @else
-                                                            src="/assets/img/banner-8.jpg"
-                                                        @endif
-                                                        alt="product image"
-                                                        class="object-cover"
-                                                    />
-                                                </div>
+                                    <div class="relative mx-auto w-20 sm:mx-0 sm:mr-3 sm:pr-0">
+                                        <div class="flex h-20 items-center justify-center rounded">
+                                            <div class="aspect-w-1 aspect-h-1 w-full">
+                                                <img
+                                                    @if($reservation->discipline->image)
+                                                        src="https://manager.samadhi-lyon.fr/storage/{{ $reservation->discipline->image }}"
+                                                    @else
+                                                        src="/assets/img/banner-8.jpg"
+                                                    @endif
+                                                    alt="product image"
+                                                    class="object-cover"
+                                                />
                                             </div>
                                         </div>
-                                        <span class="mt-2 font-hk text-base text-secondary"
-                                        >{{ $reservation->discipline->title }}</span
-                                        >
                                     </div>
-                                    <div
-                                        class="w-full border-b border-grey-dark pb-4 text-center sm:w-1/5 sm:border-b-0 sm:pb-0"
+                                    <span class="mt-2 font-hk text-base text-secondary"
+                                    >{{ $reservation->discipline->title }}</span
                                     >
+                                </div>
+                                <div
+                                    class="w-full border-b border-grey-dark pb-4 text-center sm:w-1/5 sm:border-b-0 sm:pb-0"
+                                >
+                                    <span
+                                        class="font-hkbold block pt-3 pb-2 text-center text-sm uppercase text-secondary sm:hidden"
+                                    >{{ __('Date') }}</span
+                                    >
+                                    <span class="font-hk text-secondary">{{ $reservation->date }}</span>
+                                </div>
+                                <div class="pt-3 sm:pt-0">
+                                    <p
+                                        class="font-hkbold block pb-2 text-center text-sm uppercase text-secondary sm:hidden"
+                                    >
+                                        {{ __('Status') }}
+                                    </p>
+                                    @if(!(\App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->whereNull('cancelled_at')->first()))
                                         <span
-                                            class="font-hkbold block pt-3 pb-2 text-center text-sm uppercase text-secondary sm:hidden"
-                                        >{{ __('Date') }}</span
+                                            class="bg-v-pink border border-v-red px-4 py-3 inline-block rounded font-hk text-v-red"
                                         >
-                                        <span class="font-hk text-secondary">{{ $reservation->date }}</span>
-                                    </div>
-                                    <div class="pt-3 sm:pt-0">
-                                        <p
-                                            class="font-hkbold block pb-2 text-center text-sm uppercase text-secondary sm:hidden"
+                                            {{ __('Cancelled') }}
+                                        </span>
+                                    @elseif($reservation->start > now())
+                                        <span
+                                            class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
                                         >
-                                            {{ __('Status') }}
-                                        </p>
-                                        @if($reservation->cancelled_at)
-                                            <span
-                                                class="bg-v-pink border border-v-red px-4 py-3 inline-block rounded font-hk text-v-red"
-                                            >{{ __('Cancelled') }}</span
-                                            >
-                                        @elseif($reservation->start > now())
-                                            <span
-                                                class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
-                                            >
-                                                {{ __('Coming soon') }}
-                                            </span
-                                            >
-                                        @else
-                                            <span
-                                                class="bg-v-green-light border border-v-green px-4 py-3 inline-block rounded font-hk text-v-green"
-                                            >
-                                                {{ __('Past') }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                    @if($reservation->start > now())
-                                        {{--Create dropdown's options--}}
-                                        @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24)
+                                            {{ __('Coming soon') }}
+                                        </span
+                                        >
+                                    @else
+                                        <span
+                                            class="bg-v-green-light border border-v-green px-4 py-3 inline-block rounded font-hk text-v-green"
+                                        >
+                                            {{ __('Past') }}
+                                        </span>
+                                    @endif
+                                </div>
+                                @if($reservation->start > now() && \App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->whereNull('cancelled_at')->first())
+                                    {{--Create dropdown's options--}}
+                                    @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24)
+                                        <div id="options" style="display:none">
                                             <form method="POST" action="/dashboard/{{ $reservation->id }}/cancel">
                                                 @csrf
                                                 <input
@@ -124,21 +123,22 @@
                                                     {{__('Cancel Reservation')}}
                                                 </button>
                                             </form>
-                                        @endif
-                                        <a id="dropdown-toggle" title="{{ __('Voir plus') }}" class="mt-2 font-hk text-secondary" target="_blank">
-                                            <img
-                                                src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
-                                                class="h-6 w-6 mx-auto"
-                                                alt="{{ __('Voir plus') }}"
-                                            />
-                                        </a>
-                                        {{--                                --}}{{--@else--}}
-                                        {{--                                    <a href="/collection-grid" class="btn btn-primary whitespace-nowrap">--}}
-                                        {{--                                        {{ __('') }}--}}
-                                        {{--                                    </a>--}}
+                                        </div>
                                     @endif
-                                </div>
-                            @endforeach
+                                    <a id="dropdown-toggle" title="{{ __('Voir plus') }}" class="mt-2 font-hk text-secondary" target="_blank">
+                                        <img
+                                            src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
+                                            class="h-6 w-6 mx-auto"
+                                            alt="{{ __('Voir plus') }}"
+                                        />
+                                    </a>
+                                    {{--                                --}}{{--@else--}}
+                                    {{--                                    <a href="/collection-grid" class="btn btn-primary whitespace-nowrap">--}}
+                                    {{--                                        {{ __('') }}--}}
+                                    {{--                                    </a>--}}
+                                @endif
+                            </div>
+                        @endforeach
                         @else
                             <p>Aucun rendez-vous passé ou à venir.</p>
                         @endif
@@ -148,5 +148,6 @@
         </div>
         <x-login-module></x-login-module>
     </div>
+
 @endsection
 
