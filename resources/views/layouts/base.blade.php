@@ -69,12 +69,15 @@
             }
             .fc .fc-toolbar-title {
                 font-size:1em;
-                margin-left:2px;
+                margin-left:4px;
             }
             .form-quantity::-webkit-outer-spin-button,
             .form-quantity::-webkit-inner-spin-button {
                 -webkit-appearance: none;
                 margin: 0;
+            }
+            .fc-event-future {
+                cursor:pointer;
             }
 
             /* Firefox */

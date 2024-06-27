@@ -1,10 +1,9 @@
-@props(['booklets'])
 <form method="POST" action="{{auth()->user()->id}}/reservation">
     @csrf
     <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5">
         <p class="font-hkbold text-lg text-secondary">{{ __('Booklets') }}</p>
         <div class="pt-4">
-            @foreach(auth()->user()->user_booklets as $ub)
+            @foreach(auth()->user()->active_user_booklets as $ub)
                 <div class="flex justify-between border-t border-grey-dark py-2">
                     <div class="flex items-center">
                         <input
@@ -14,12 +13,15 @@
                             name="booklet"
                             value="{{ $ub->id }}"
                         />
-                        <p class="ml-3 font-hk text-secondary">
+                        <label for="{{ $ub->id }}" class="ml-3 font-hk text-secondary">
                             {{ $ub->booklet->title }},
-                        </p>
-                        <p class="ml-3 font-hk text-primary">
-                            {{ __('Expiration') }} : {{ \Carbon\Carbon::parse($ub->expired_at)->since() }}
-                        </p>
+                        </label>
+                        <span class="ml-3 font-hk text-primary">
+                            {{ __('Expiration') }} : {{ \Carbon\Carbon::parse($ub->expired_at)->since() }},
+                        </span>
+                        <span class="ml-3 font-hk text-primary">
+                            {{ __('Quantité restante') }} : {{ $ub->sessions_left .'/'. $ub->sessions_total }}
+                        </span>
                     </div>
                 </div>
             @endforeach
@@ -30,7 +32,7 @@
             <i
                 class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary">
             </i>
-            Return to Cart
+            {{ __('Return to Cart') }}
         </a>
         <button type="submit" class="btn btn-primary">{{ __('Select') }}</button>
     </div>

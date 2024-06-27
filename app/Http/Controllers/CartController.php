@@ -42,9 +42,9 @@ class CartController extends Controller
         }
     }
 
-    public function cart()
+    public function step_1()
     {
-        return view('dashboard.cart.cart');
+        return view('dashboard.cart.step_1');
     }
 
     public function payment_success()
@@ -59,44 +59,55 @@ class CartController extends Controller
             ]);
         }
 
-        $carts = auth()->user()->pendingCarts;
-        foreach ($carts as $cart) {
-            //Create a reservation
+        if(session()->get('pay_cart') == true) {
+            $carts = auth()->user()->pendingCarts;
+            foreach ($carts as $cart) {
+                //Create a reservation
 
-            //Remove one the sessions_left
-            $bookletCard = UserBooklet::find(request('booklet'));
-            if ($bookletCard) {
-                $bookletCard->update([
-                    'sessions_left' => $bookletCard->sessions_left - 1,
-                    'sessions_used' => $bookletCard->sessions_used + 1
+                //Remove one the sessions_left
+                $bookletCard = UserBooklet::find(request('booklet'));
+                if ($bookletCard) {
+                    $bookletCard->update([
+                        'sessions_left' => $bookletCard->sessions_left - 1,
+                        'sessions_used' => $bookletCard->sessions_used + 1
+                    ]);
+                }
+
+                $event = Event::find($cart->event_id);
+                $event->update([
+                    'participants' => $event->participants + 1,
                 ]);
+
+                //Change cart state from new -> delivered
+                $cart->update([
+                    'status' => 'delivered'
+                ]);
+
+                auth()->user()->reservation()->create([
+                    'discipline_id' => $cart->event->discipline_id,
+                    'discipline_type' => $cart->event->discipline_type,
+                    'event_id' => $cart->event_id,
+                    'user_booklet_id' => request('booklet'),
+                    'session_id' => $session->id,
+                    'has_participated' => 0,
+                    'student_id' => $cart->user_id
+                ]);
+
             }
 
-            $event = Event::find($cart->event_id);
-            $event->update([
-                'participants' => $event->participants + 1,
-            ]);
+            session()->forget('pay_cart');
 
-            //Change cart state from new -> delivered
-            $cart->update([
-                'status' => 'delivered'
+            return view('dashboard.cart.payment-successful', [
+                'session_id' => $session->id
             ]);
+        } else {
+            session()->forget('pay_cart');
 
-            auth()->user()->reservation()->create([
-                'discipline_id' => $cart->event->discipline_id,
-                'discipline_type' => $cart->event->discipline_type,
-                'event_id' => $cart->event_id,
-                'user_booklet_id' => request('booklet'),
-                'session_id' => $session->id,
-                'has_participated' => 0,
-                'student_id' => $cart->user_id
+            return view('dashboard.cart.payment-successful', [
+                'session_id' => $session->id
             ]);
-
         }
 
-        return view('dashboard.cart.payment-successful', [
-            'session_id' => $session->id
-        ]);
     }
 
     public function update_customer()
@@ -127,42 +138,52 @@ class CartController extends Controller
             'zip_code' => $attributes['zip_code'],
         ]);
 
-        return redirect()->route('cart.info');
+        return redirect()->route('cart.step_3');
     }
 
-    public function customer()
+    public function step_2()
     {
-        return view('dashboard.cart.customer-info');
+        return view('dashboard.cart.step_2');
     }
 
-    public function booklet()
-    {
-        return view('dashboard.cart.chose-booklet');
-    }
-
-    public function showPayment()
+    public function step_3()
     {
         $booklets_calculated = $this->repo->getCartBookletSelection();
-        return view('dashboard.cart.payment-method', [
+        $booklets_active = $this->repo->getActiveUserBookletSelection();
+        $booklets_needed = CartRepository::getCartBookletNeeded();
+
+        session()->put('pay_cart', true);
+        return view('dashboard.cart.step_3', [
             'booklets_calculated' => $booklets_calculated,
-            'booklets' => auth()->user()->getBooklets(),
-            'paymentMode' => PaymentMode::all(),
+            'booklets_active' => $booklets_active,
+            'booklets_needed' => $booklets_needed,
         ]);
     }
 
-    public function payment()
+    public function buy_booklets($mode = 0)
     {
-        if (request('option') == 'use') {
-            return redirect()->route('cart.payment.method')->with(['option' => 'use']);
-        } else if (request('option') == 'pay') {
-            return redirect()->route('cart.payment.method')->with(['option' => 'pay']);
-        } else {
-            return back()->with('error', __('You didnt select a payment method'));
-        }
+        $booklets_calculated = $this->repo->getCartBookletSelection();
+        $user_booklets_active = $this->repo->getActiveUserBookletSelection();
+        $booklets_needed = CartRepository::getCartBookletNeeded();
+        $booklet_active = $this->repo->getActiveBooklet();
+
+        $pay_cart = request()->input('pay_cart');
+        return view('dashboard.cart.buy_booklets', [
+            'booklets_calculated' => $booklets_calculated,
+            'user_booklets_active' => $user_booklets_active,
+            'booklets_needed' => $booklets_needed,
+            'booklet_active' => $booklet_active,
+            'paymentMode' => PaymentMode::all(),
+            'pay_cart' => $pay_cart,
+            'mode' => $mode
+        ]);
     }
 
     public function checkout(Request $request, User $user)
     {
+        if(request()->input('pay_cart')) {
+            return redirect()->route('cart.buy_booklets', [1]);
+        }
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $totalPrice = 0;
 
@@ -211,6 +232,11 @@ class CartController extends Controller
                             'validity_period' => $booklet->validity_period,
                             'session_id' => $checkout_session->id,
                             'paid_at' => null,
+                            'source' => 'frontend',
+                        ]);
+
+                        $ub->update([
+                            'expired_at' => $ub->calculate_expired_at()
                         ]);
 
                         $i++;
@@ -274,7 +300,7 @@ class CartController extends Controller
         } catch (\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', __('Item successfully removed from your cart!'));
+        return redirect()->route('cart.step_1')->with('message', __('Item successfully removed from your cart!'));
     }
 
     public function cancel(Cart $cart)
@@ -286,6 +312,6 @@ class CartController extends Controller
         } catch (\Exception $e) {
             return back()->with('error', $e);
         }
-        return redirect()->route('cart')->with('message', __('Your order has been cancelled!'));
+        return redirect()->route('cart.step_1')->with('message', __('Your order has been cancelled!'));
     }
 }

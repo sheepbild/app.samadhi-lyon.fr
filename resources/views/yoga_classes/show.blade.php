@@ -156,11 +156,6 @@
                         <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
                         <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
-                    {{--<div class="flex pb-8">
-                        <div id="calendar" style="max-width: 100%;">
-                            <x-calendar :events="$yoga_class->events"/>
-                        </div>
-                    </div>--}}
                 </div>
             </div>
 

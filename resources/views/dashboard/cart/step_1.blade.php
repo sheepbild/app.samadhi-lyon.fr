@@ -73,7 +73,7 @@
                                                 <div class="flex h-20 items-center justify-center rounded">
                                                     <div class="aspect-w-1 aspect-h-1 w-full">
                                                         <img
-                                                            @if($cart->event->discipline)
+                                                            @if($cart->event->discipline && $cart->event->discipline->image)
                                                                 src="https://manager.samadhi-lyon.fr/storage/{{ $cart->event->discipline->image }}"
                                                             @else
                                                                 src="/assets/img/banner-8.jpg"
@@ -126,8 +126,14 @@
                                                 </div>
                                             </div>
                                         </div>--}}
-                                        <div class="w-1/4 pr-10 py-4 text-right lg:w-1/5 xl:w-1/4 xl:pr-10">
-                                            <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                        <div class="w-1/4 pr-5 py-4 text-right lg:w-1/5 xl:w-1/4">
+                                            @if($cart->event->discipline_type == 'yoga')
+                                                @if($cart->event->discipline->booklets->first())
+                                                    <span class="font-hk text-secondary">1 Carnet {{ $cart->event->discipline->title }}</span>
+                                                @else
+                                                    <span class="font-hk text-secondary">1 {{ __('Yoga Booklet') }}</span>
+                                                @endif
+                                            @endif
                                         </div>
                                     </div>
                                 @endforeach
@@ -143,6 +149,12 @@
                         class="flex flex-col pt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
                     >
                         <a href="/" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
+                        <a
+                            class="font-hk text-primary underline mt-5 sm:mt-0"
+                            href="{{ route('cart.buy_booklets') }}"
+                        >
+                            Acheter un nouveau carnet d'offre
+                        </a>
                         {{--<a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>--}}
                     </div>
                 </div>
@@ -157,14 +169,14 @@
                             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
                             <div class="flex justify-between border-b border-grey-darker pb-1">
                                 <span class="font-hk text-secondary">{{ __('Subtotal') }}</span>
-                                <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
+                                <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
                             </div>
                             @if(isset($coupon))
                                 <div
                                     class="flex justify-between border-b border-grey-darker pt-2 pb-1"
                                 >
                                     <span class="font-hk text-secondary">{{ __('Coupon applied') }}</span>
-                                    <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
+                                    <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
                                 </div>
                             @endif
                             {{--
@@ -177,11 +189,11 @@
                             --}}
                             <div class="flex justify-between pt-3">
                                 <span class="font-hkbold text-secondary">Total</span>
-                                <span class="font-hkbold text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()['yoga'] }} {{ __('Yoga Booklet') }}</span>
+                                <span class="font-hkbold text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
                             </div>
                         </div>
                         @if(auth()->user()->pendingCarts->count())
-                            <a href="/cart/customer-info" class="btn btn-primary w-full">
+                            <a href="/cart/step_2" class="btn btn-primary w-full">
                                 {{ __('Proceed to checkout') }}
                             </a>
                         @endif

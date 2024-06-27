@@ -23,7 +23,7 @@ class YogaController extends Controller
 
         $event = $yoga_class->getNextEventAttribute()->first();
 
-        $allEvents = Event::where('start', '>=', '2024-01-01 00:00:00')->where('discipline_type', 'yoga')->where('discipline_id', $yoga_class->id)->get();
+        $allEvents = Event::where('start', '>=', '2024-05-01 00:00:00')->where('discipline_type', 'yoga')->where('discipline_id', $yoga_class->id)->get();
 
         $events = EventRepository::generate_calendar($allEvents);
 

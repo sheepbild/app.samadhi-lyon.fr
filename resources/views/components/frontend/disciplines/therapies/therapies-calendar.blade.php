@@ -74,8 +74,8 @@
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
                     initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
-                    minTime: '08:00:00',
-                    maxTime: '21:00:00',
+                    minTime: '07:00:00',
+                    maxTime: '22:00:00',
                     headerToolbar: {
                         left: 'prev,next',
                         center: 'title',
@@ -94,8 +94,8 @@
                     contentHeight: 680,
                     businessHours: {
                         daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
-                        startTime: '08:00', // a start time (10am in this example)
-                        endTime: '21:00', // an end time (6pm in this example)
+                        startTime: '07:00', // a start time (10am in this example)
+                        endTime: '22:00', // an end time (6pm in this example)
                     },
                     view: {
                         dayGrid: {
@@ -115,10 +115,10 @@
                     viewDidMount: function (event, element) {
                         $('td[data-time]').each(function () {
                             var time = $(this).attr("data-time");
-                            if (time < "08:00:00") {
+                            if (time < "07:00:00") {
                                 $(this).parent().remove();
                             }
-                            if (time > "21:00:00") {
+                            if (time > "22:00:00") {
                                 $(this).parent().remove();
                             }
                             // console.log($(this).parent());

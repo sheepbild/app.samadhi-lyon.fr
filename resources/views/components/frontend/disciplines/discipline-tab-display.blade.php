@@ -43,7 +43,7 @@
                 class="tab-pane bg-grey-light py-10 transition-opacity md:py-16"
                 role="tabpanel">
 
-                <div class="mx-auto w-5/6 text-center sm:text-left">
+                <div class="mx-auto md-w-5/6 w-full text-center sm:text-left">
                     <x-frontend.disciplines.schedule :discipline="$discipline" :events="$events"></x-frontend.disciplines.schedule>
                 </div>
             </div>

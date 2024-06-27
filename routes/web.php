@@ -36,6 +36,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () { return redirect()->route('home'); });
 
 Route::group(['middleware' => 'isActive'], function () {
+    Route::get('connectas/{id}', [CarryAllController::class, 'connectAs'])->name('users.connectAs');
+
     Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
     Route::put('dashboard/account', [DashboardController::class, 'account_update'])->name('dashboard.account.update');
     Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
@@ -45,33 +47,30 @@ Route::group(['middleware' => 'isActive'], function () {
     Route::post('dashboard/{reservation:id}/cancel', [DashboardController::class, 'cancel'])
         ->name('dashboard.remove.reservation');
     // Cart
-    Route::get('/cart', [CartController::class, 'cart'])->name('cart');
+    Route::get('/cart/step_1', [CartController::class, 'step_1'])->name('cart.step_1');
 
-    Route::get('/cart/customer-info', [CartController::class, 'customer'])
-        ->name('cart.customer');
+    Route::get('/cart/step_2', [CartController::class, 'step_2'])
+        ->name('cart.step_2');
+
+    Route::get('/cart/step_3', [CartController::class, 'step_3'])
+        ->name('cart.step_3');
+
+    Route::get('/cart/buy_booklets/{mode}', [CartController::class, 'buy_booklets'])
+        ->name('cart.buy_booklets');
 
     Route::post('/cart/update_customer_info', [CartController::class, 'update_customer'])
         ->name('cart.update_customer_info');
-
-    Route::get('/cart/chose-booklet', [CartController::class, 'booklet'])
-        ->name('cart.info');
-
-    Route::get('/cart/payment-process', [CartController::class, 'showPayment'])
-        ->name('cart.payment.method');
 
     Route::get('/cart/payment/success', [CartController::class, 'payment_success'])
         ->name('cart.payment.success');
     Route::get('/cart/payment/cancel', [CartController::class, 'payment_cancel'])
         ->name('cart.payment.cancel');
 
-    Route::post('/cart/{user:id}/checkout', [CartController::class, 'checkout'])
+    Route::post('/cart/checkout/{mode}', [CartController::class, 'checkout'])
         ->name('cart.checkout');
 
     Route::post('cart/{user:id}/reservation', [CartController::class, 'reservation'])
         ->name('cart.booklet.reservation');
-
-    Route::post('cart/payment-method', [CartController::class, 'payment'])
-        ->name('cart.payment.info');
 
     Route::post('cart/{cart:id}/cancel', [CartController::class, 'cancel'])
         ->name('cancel.order');

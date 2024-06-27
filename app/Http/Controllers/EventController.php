@@ -24,6 +24,9 @@ class EventController extends Controller
         $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
         $allEvents = Event::all()->where('start', '>=', $date)
             ->whereNotIn('discipline_type',['therapie','slot']);
+        if($discipline_id = request()->input('discipline_id')) {
+            $allEvents = $allEvents->where('discipline_id', $discipline_id)->where('discipline_type', 'yoga');
+        }
 
         $events = EventRepository::generate_calendar($allEvents);
 

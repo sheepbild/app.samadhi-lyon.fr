@@ -20,20 +20,20 @@
                                 <p class="font-hk text-secondary">{{ auth()->user()->email }}</p>
                             </div>
                             <div class="w-1/5 text-right">
-                                <a href="/cart/customer-info" class="font-hk text-primary underline">
+                                <a href="/cart/step_2" class="font-hk text-primary underline">
                                     {{__('Change')}}
                                 </a>
                             </div>
                         </div>
                         <div class="flex border-b border-grey-dark pt-2 pb-2">
                             <div class="w-1/5">
-                                <p class="font-hk text-secondary">{{ __('Billing address') }}</p>
+                                <p class="font-hk text-secondary">{{ __('Address') }}</p>
                             </div>
                             <div class="w-3/5">
                                 <p class="font-hk text-secondary">{{ auth()->user()->street }}, {{ auth()->user()->city }} {{ auth()->user()->zip_code }} {{ auth()->user()->country }}</p>
                             </div>
                             <div class="w-1/5 text-right">
-                                <a href="/cart/customer-info" class="font-hk text-primary underline">
+                                <a href="/cart/step_2" class="font-hk text-primary underline">
                                     {{__('Change')}}
                                 </a>
                             </div>
@@ -54,7 +54,7 @@
                         <p class="pt-2 font-hk text-secondary">
                             {{ __('All transactions are secure and encrypted') }}
                         </p>
-                        <x-dashboard.reservation-form :booklets="$booklets"/>
+                        <x-dashboard.reservation-form/>
 
                         <x-dashboard.payment-form :paymentMode="$paymentMode" :booklets="$booklets_calculated"/>
                     </div>
@@ -65,35 +65,3 @@
         <x-login-module></x-login-module>
     </div>
 @endsection
-@push('scripts')
-    <script src="https://js.stripe.com/v3"></script>
-    <script>
-        const stripe = Stripe(" {{ env('STRIPE_KEY') }} ");
-
-        const appearance = { /* appearance */ };
-        const options = { /* options */ };
-        const elements = stripe.elements(options, appearance);
-        const cardElement = elements.create('card', elements)
-
-        cardElement.mount('#card-element');
-
-        const cardButton = document.getElementById('submit-button');
-
-        cardButton.addEventListener('click', async(e) => {
-            e.preventDefault();
-
-            const { paymentMethod, error } = await stripe.createPaymentMethod('card', cardElement);
-
-            if(error) {
-                console.log(error);
-                alert('erreur', error);
-            } else {
-                document.getElementById('payment_method').value = paymentMethod.id
-            }
-
-            document.getElementById('form').submit();
-        })
-    </script>
-@endpush
-
-

@@ -63,17 +63,8 @@ class User extends Authenticatable
         return $this->hasMany(UserBooklet::class, 'user_id');
     }
 
-    public function getExpiredAtAttribute()
-    {
-        if($this->booklet->validity_period == 'years') {
-            return $this->paid_at->addYears($this->booklet->validity_numero);
-        } elseif($this->booklet->validity_period == 'months') {
-            return $this->paid_at->addMonths($this->booklet->validity_numero);
-        } elseif($this->booklet->validity_period == 'days') {
-            return $this->paid_at->addDays($this->booklet->validity_numero);
-        } elseif($this->booklet->validity_period == 'weeks') {
-            return $this->paid_at->addWeeks($this->booklet->validity_numero);
-        }
+    public function getActiveUserBookletsAttribute() {
+        return $this->user_booklets->where('expired_at', '>=', now())->where('sessions_left', '>=', 1);
     }
 
     public function reservation(){
@@ -123,20 +114,5 @@ class User extends Authenticatable
         $now = new DateTime();
         $interval = $now->diff($date);
         return $interval->y;
-    }
-
-    //Getting both the information from Userbooklet table and Booklet table in one collection
-    public function getBooklets(){
-        $booklets = auth()->user()->booklets;
-        $userBooklets =  UserBooklet::where([
-            ['user_id', '=', auth()->user()->id],
-            ['sessions_left', '>', 0]
-        ])->get();
-
-        for ($i = 0; $i < count($booklets); $i++) {
-            $booklets->get($i)->userBooklet = $userBooklets->get($i);
-        }
-
-        return $booklets;
     }
 }

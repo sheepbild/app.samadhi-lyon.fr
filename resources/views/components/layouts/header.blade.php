@@ -91,7 +91,7 @@
                 </a>
 
                 <a
-                    href="{{ route('cart') }}"
+                    href="{{ route('cart.step_1') }}"
                     class="relative group ml-2 hidden rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:block"
                 >
                     <img

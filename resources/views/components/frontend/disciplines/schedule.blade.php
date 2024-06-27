@@ -1,6 +1,6 @@
 @props(['discipline', 'events'])
 <div
-    class="w-5/6 mx-auto border-b border-grey-darker pb-8 text-center sm:text-left"
+    class="md:w-5/6 w-full mx-auto border-b border-grey-darker pb-8 text-center sm:text-left"
 >
     @if(get_class($discipline) == 'App\Models\Therapie')
         {{ number_format($discipline->auto_following_events, 0, ',') }} créneaux à venir
@@ -12,7 +12,7 @@
         @if(get_class($discipline) == 'App\Models\Therapie')
             <x-frontend.disciplines.therapies.therapies-calendar :discipline="$discipline"/>
         @else
-            <x-calendar :events="$events"/>
+            <x-calendar :discipline="$discipline"/>
         @endif
     </div>
 </div>

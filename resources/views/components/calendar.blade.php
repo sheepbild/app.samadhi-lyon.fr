@@ -1,4 +1,4 @@
-@props([])
+@props(['discipline' => null])
 <div id="calendar"></div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
@@ -7,7 +7,10 @@
             function fetchEvents() {
                 return new Promise(function(resolve, reject) {
                     $.ajax({
-                        url: '/events/get_events',  // Update this URL to match your route
+                        url: '/events/get_events',
+                        data: {
+                            @if($discipline) discipline_id: {{ $discipline->id }} @endif
+                        },
                         type: "POST",
                         success: function(data) {
                             resolve(data);
@@ -55,19 +58,19 @@
                 const calendar = new FullCalendar.Calendar(calendarEl, {
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
-                    initialView: 'timeGridWeek',
-                    minTime: '08:00:00',
-                    maxTime: '21:00:00',
+                    initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    minTime: '07:00:00',
+                    maxTime: '22:00:00',
                     headerToolbar: {
                         left: 'prev,next',
                         center: 'title',
-                        right: 'timeGridWeek,dayGridMonth' // user can switch between the two
+                        right: 'timeGridWeek,dayGridMonth,listWeek' // user can switch between the two
                     },
                     contentHeight: 680,
                     businessHours: {
                         daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
-                        startTime: '08:00', // a start time (10am in this example)
-                        endTime: '21:00', // an end time (6pm in this example)
+                        startTime: '07:00', // a start time (10am in this example)
+                        endTime: '22:00', // an end time (6pm in this example)
                     },
                     view: {
                         dayGrid: {
@@ -87,10 +90,10 @@
                     viewDidMount: function (event, element) {
                         $('td[data-time]').each(function () {
                             var time = $(this).attr("data-time");
-                            if (time < "08:00:00") {
+                            if (time < "07:00:00") {
                                 $(this).parent().remove();
                             }
-                            if (time > "21:00:00") {
+                            if (time > "22:00:00") {
                                 $(this).parent().remove();
                             }
                             console.log($(this).parent());

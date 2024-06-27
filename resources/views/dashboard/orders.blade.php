@@ -10,21 +10,21 @@
 
                 <div class="mt-12 lg:mt-0 lg:w-3/4">
                     <div class="bg-grey-light py-8 px-5 md:px-8">
-                        <div class="flex justify-between mb-6">
-                            <h1
-                                class="font-hkbold pb-6 text-center text-2xl text-secondary sm:text-left"
-                            >
-                                {{ __('My Booklets') }}
-                            </h1>
-                            <div class="mt-3">
+                        <div class="flex-row justify-between mb-6">
+                            <div class="pb-8">
                                 <a
                                     class="tab-item cursor-pointer border-t-2 border-transparent bg-primary px-5 py-4 text-center font-hk font-bold text-white transition-colors sm:text-left"
-                                    href="{{ route('cart.payment.method') }}"
+                                    href="{{ route('cart.buy_booklets') }}"
                                     target="_blank"
                                 >
                                     Acheter un nouveau carnet d'offre
                                 </a>
                             </div>
+                            <h1
+                                class="font-hkbold pb-4 text-center text-2xl text-secondary sm:text-left"
+                            >
+                                {{ __('My Booklets') }}
+                            </h1>
                         </div>
                         @if(auth()->user()->user_booklets->whereNotNull('paid_at')->count())
                             <div class="hidden sm:block">
@@ -61,7 +61,7 @@
                                     class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
                                 >
                                     <div
-                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -73,19 +73,19 @@
                                         >
                                     </div>
                                     <div
-                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                         >
                                             {{ __('Quantity') }}
                                         </p>
-                                        <span class="mt-2 font-hk text-base text-secondary">
+                                        <span class="mt-2 font-hk text-base text-secondary w-1/2 text-center">
                                             {{ $user_booklet->payment_mode->title }}
                                         </span>
                                     </div>
                                     <div
-                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -97,7 +97,7 @@
                                         </span>
                                     </div>
                                     <div
-                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -108,7 +108,7 @@
                                             <span
                                                 class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
                                             >
-                                                {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
+                                                {{ $user_booklet->sessions_left }} / {{ $user_booklet->sessions_total }}
                                             </span>
                                         @else
                                             <span
@@ -119,7 +119,7 @@
                                         @endif
                                     </div>
                                     <div
-                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-1/2 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
+                                        class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
                                     >
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
@@ -134,6 +134,10 @@
                                                     alt="{{ __('Invoice') }}"
                                                 />
                                             </a>
+                                        @elseif($user_booklet->session_id == 'eversport')
+                                            <span class="mt-2 font-hk text-secondary">
+                                                (Eversports)
+                                            </span>
                                         @else
                                             <span class="mt-2 font-hk text-secondary">
                                                 {{ __('Coming soon') }}

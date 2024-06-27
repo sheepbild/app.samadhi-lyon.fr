@@ -33,35 +33,68 @@
                 ></i>
             </div>
             <div
-                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-2/3 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-3/4 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             >
                 <div
                     class="relative flex rounded-b bg-white p-8 shadow-lg transition-all"
                 >
-
                     <div class="relative z-20 flex-1">
                         <h4 class="font-hkbold mb-2 text-base text-secondary">
                             {{ __('Current Classes') }}
                         </h4>
                         <ul>
-                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->get()->sortByDesc('auto_following_events') as $yoga)
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->orderByDesc('auto_following_events')->get()->take(8) as $yoga)
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
-                                        {{ $yoga->title }}
-                                        @if($yoga->auto_following_events)
-                                            <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                                {{ $yoga->auto_following_events }}
-                                            </span>
+                                        {{ $yoga->title }} &nbsp;
+                                        @if($yoga->is_trend)
+                                            <span
+                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                            > <x-bi-emoji-heart-eyes /> </span
+                                            >
+                                        @elseif($yoga->is_hot)
+                                            <span
+                                                class="text-v-red font-hk font-bold mt-1"
+                                            > <x-bi-fire /> </span
+                                            >
                                         @endif
                                     </a>
                                 </li>
                             @endforeach
                         </ul>
                     </div>
-                    <div class="relative z-20 flex-1" style="margin-right:150px;">
+                    <div class="relative z-20 flex-1">
+                        <h4 class="font-hkbold mb-2 text-base text-secondary">
+                            Plus de cours
+                        </h4>
+                        <ul>
+                            @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->orderByDesc('auto_following_events')->get()->skip(8) as $yoga)
+                                <li>
+                                    <a
+                                        href="{{ route('yoga_classes.show', $yoga->id) }}"
+                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                    >
+                                        {{ $yoga->title }} &nbsp;
+                                        @if($yoga->is_trend)
+                                            <span
+                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                            > <x-bi-emoji-heart-eyes /> </span
+                                            >
+                                        @elseif($yoga->is_hot)
+                                            <span
+                                                class="text-v-red font-hk font-bold mt-1"
+                                            > <x-bi-fire /> </span
+                                            >
+                                        @endif
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <div class="relative z-20 flex-1">
                         <h4 class="font-hkbold mb-2 text-base text-secondary inline-flex">
                             <span style="color:#e5c74d;">
                                 @svg('tabler-crown')
@@ -73,15 +106,19 @@
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
-                                        <span class="inline">
-                                            {{ $yoga->title }}
-                                        </span>
-                                        @if($yoga->auto_following_participants)
-                                            <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                                {{ $yoga->auto_following_participants }}
-                                            </span>
+                                        {{ $yoga->title }} &nbsp;
+                                        @if($yoga->is_trend)
+                                            <span
+                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                            > <x-bi-emoji-heart-eyes /> </span
+                                            >
+                                        @elseif($yoga->is_hot)
+                                            <span
+                                                class="text-v-red font-hk font-bold mt-1"
+                                            > <x-bi-fire /> </span
+                                            >
                                         @endif
                                     </a>
                                 </li>
@@ -112,7 +149,7 @@
                 ></i>
             </div>
             <div
-                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-3/4 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                class="pointer-events-none absolute top-0 left-0 right-0 z-50 mx-auto mt-49 pt-4 w-4/5 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             >
                 <div
                     class="relative flex rounded-b bg-white p-4 shadow-lg transition-all"
@@ -130,9 +167,25 @@
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
-                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
                                                 {{ $therapy->title }}
+                                                @if($yoga->is_new)
+                                                    <span
+                                                        class="text-v-green font-hk font-bold"
+                                                    > <x-gmdi-new-releases-o /> </span
+                                                    >
+                                                @elseif($yoga->is_trend)
+                                                    <span
+                                                        class="text-v-blue font-hk font-bold"
+                                                    > <x-phosphor-trend-up /> </span
+                                                    >
+                                                @elseif($yoga->is_hot)
+                                                    <span
+                                                        class="text-v-red font-hk font-bold"
+                                                    > <x-bi-fire /> </span
+                                                    >
+                                                @endif
                                             </a>
                                         </li>
                                     @endforeach
@@ -140,7 +193,7 @@
                             @endif
                         @endforeach
                     </div>
-                    <div class="relative z-20 flex-1">
+                    <div class="relative z-20 flex-1" style="margin-left:25px;">
                         @php $cat_ids = [1,4,5] @endphp
                         @foreach($cat_ids as $cat_id)
                             @php $cat = App\Models\TherapieCategorie::find($cat_id) @endphp

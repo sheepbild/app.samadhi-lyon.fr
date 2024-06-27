@@ -735,6 +735,7 @@
     "The :resource was restored!": "La donnée :resource a été restaurée !",
     "The :resource was updated!": "La donnée :resource a été mise à jour !",
     "The action ran successfully!": "L'action s'est déroulée avec succès !",
+    "The event has been successfully booked": "L'évènement a été réservé avec succès !",
     "The file was deleted!": "Le fichier a été supprimé !",
     "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "La valeur du champ :attribute est apparue dans une fuite de données. Veuillez choisir une valeur différente.",
     "The government won't let us show you what's behind these doors": "Le gouvernement ne nous laissera pas vous montrer ce qui se cache derrière ces portes",

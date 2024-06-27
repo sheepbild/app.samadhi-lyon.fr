@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use DateTime;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -37,16 +38,17 @@ class UserBooklet extends Model
         return $this->price_ttc/(1+($this->tva_percent/100));
     }
 
-    public function getExpiredAtAttribute()
+    public function calculate_expired_at()
     {
+        $paid_at = Carbon::parse($this->paid_at);
         if($this->booklet->validity_period == 'years') {
-            return $this->created_at->addYears($this->booklet->validity_numero);
+            return $paid_at->addYears($this->booklet->validity_numero)->format('Y-m-d');
         } elseif($this->booklet->validity_period == 'months') {
-            return $this->created_at->addMonths($this->booklet->validity_numero);
+            return $paid_at->addMonths($this->booklet->validity_numero)->format('Y-m-d');
         } elseif($this->booklet->validity_period == 'days') {
-            return $this->created_at->addDays($this->booklet->validity_numero);
+            return $paid_at->addDays($this->booklet->validity_numero)->format('Y-m-d');
         } elseif($this->booklet->validity_period == 'weeks') {
-            return $this->created_at->addWeeks($this->booklet->validity_numero);
+            return $paid_at->addWeeks($this->booklet->validity_numero)->format('Y-m-d');
         }
     }
 }

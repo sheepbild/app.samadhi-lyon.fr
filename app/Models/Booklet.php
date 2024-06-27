@@ -17,10 +17,18 @@ class Booklet extends Model
     protected $table = 'booklets';
 
     public function getDiscountAttribute() {
-        if($bd = BookletDiscount::where('discipline_type', $this->object_type)->first()) {
+        if($bd = BookletDiscount::where('discipline_type', $this->object_type)->where('company', $this->company)->first()) {
             return $bd;
         } else {
             return null;
+        }
+    }
+
+    public function getPriceTtcAvecDiscountAttribute() {
+        if($bd = $this->discount) {
+            return $this->price_ttc + ($this->price_ttc * $bd->discount_percent / 100);
+        } else {
+            return $this->price_ttc;
         }
     }
 

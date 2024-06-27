@@ -6,7 +6,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/samadhi-assets/images/yoga.jpg)"
+                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ App\Models\Setting::where('key', 'samadhi')->first()->banner_image }}); background-position:50% 46%;"
 
                 ></div>
                 <div
@@ -63,14 +63,18 @@
                             >
                                 Email
                             </h4>
-                            <p class="font-hk text-secondary">{{ $settings->email }}</p>
+                            <p class="font-hk text-primary underline"><a href="tel:{{ $settings->email }}">{{ $settings->email }}</a></p>
 
                             <h4
                                 class="pt-8 font-hk text-lg font-bold uppercase text-secondary sm:text-xl"
                             >
                                 Téléphone
                             </h4>
-                            <p class="font-hk text-secondary">Principal : {{ $settings->tel_princ }} <br> Secondaire : {{ $settings->tel_sec }}</p>
+                            <p class="font-hk">
+                                Principal : <a class="underline text-primary" href="tel:{{ $settings->tel_princ }}">{{ $settings->tel_princ }}</a>
+                                <br>
+                                Secondaire : <a class="underline text-primary" href="tel:{{ $settings->tel_sec }}">{{ $settings->tel_sec }}</a>
+                            </p>
 
                             <h4
                                 class="pt-8 font-hk text-lg font-bold uppercase text-secondary sm:text-xl"
@@ -81,7 +85,7 @@
                                 Adresse
                             </p>
                             <p class="font-hk text-secondary">
-                                <a href="https://www.google.fr/maps/place/Sam%C4%81dhi/@45.731295,4.7853158,17z/data=!3m1!4b1!4m6!3m5!1s0x47f4eb56a21f8903:0x40799e3ed300202!8m2!3d45.7312913!4d4.7878907!16s%2Fg%2F11lqnrxd19?entry=ttu" class="text-primary">{{ $settings->address }} {{ $settings->city }} {{ $settings->postcode }}</a>
+                                <a href="https://www.google.fr/maps/place/Sam%C4%81dhi/@45.731295,4.7853158,17z/data=!3m1!4b1!4m6!3m5!1s0x47f4eb56a21f8903:0x40799e3ed300202!8m2!3d45.7312913!4d4.7878907!16s%2Fg%2F11lqnrxd19?entry=ttu" class="text-primary underline">{{ $settings->address }} {{ $settings->city }} {{ $settings->postcode }}</a>
                             </p>
 
                             <p class="pt-3 font-hk text-lg font-bold text-secondary">
@@ -127,7 +131,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="md:w-1/2">
+                    <div class="md:w-1/2 mt-3">
                         <div class="px-4">
                             <div class="aspect-w-16 aspect-h-11">
                                 <img

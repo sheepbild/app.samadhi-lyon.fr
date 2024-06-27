@@ -66,7 +66,7 @@
                         class="pl-12 transition-all"
                         :class="isAccordion1Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                     >
-                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('6') as $yoga)
+                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events') as $yoga)
                             <a
                                 href="{{ route('yoga_classes.show', $yoga->id) }}"
                                 class="mt-2 block font-hk font-medium text-secondary"
@@ -98,14 +98,18 @@
                             href="{{ route('yoga_classes.index') }}"
                             class="font-hk font-medium transition-colors"
                             :class="isAccordion2Open ? 'text-primary' : 'text-grey-darkest'"
-                        >{{ __('Most Popular') }}</a
                         >
+                            <span style="color:#e5c74d;">
+                                @svg('tabler-crown')
+                            </span>&nbsp;
+                            {{ __('Pilates reformer') }}
+                        </a>
                     </div>
                     <div
                         class="pl-12 transition-all"
                         :class="isAccordion2Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                     >
-                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
+                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->where('company', 'cp pilates')->get()->sortByDesc('auto_following_participants')->take('6') as $yoga)
                             <a
                                 href="{{ route('yoga_classes.show', $yoga->id) }}"
                                 class="mt-2 block font-hk font-medium text-secondary"

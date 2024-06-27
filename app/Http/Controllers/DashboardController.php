@@ -131,6 +131,7 @@ class DashboardController extends Controller
                 'account_status' => $attributes['account_status'],
                 'first_name' => $attributes['first_name'],
                 'last_name' => $attributes['last_name'],
+                'name' => $attributes['last_name'] .' '. $attributes['first_name'],
                 'tel' => $attributes['tel'],
                 //'email' => $attributes['email'],
                 'website' => $attributes['website'],

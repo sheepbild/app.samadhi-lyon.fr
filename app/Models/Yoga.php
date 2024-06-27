@@ -43,16 +43,21 @@ class Yoga extends Model
             ->where('discipline_type', 'yoga');
     }
 
+    public function booklets() {
+        return $this->hasMany(Booklet::class, 'discipline_id')
+            ->where('object_type', 'yoga');
+    }
+
     public function getIsNewAttribute() {
         return $this->created_at->diffInDays(now()) < 120;
     }
 
     public function getIsHotAttribute() {
-        return $this->updated_at->diffInDays(now()) < 120;
+        return $this->auto_following_events >= 5;
     }
 
     public function getIsTrendAttribute() {
-        return $this->following_events->count() >= 3;
+        return $this->auto_following_participants >= 20;
     }
 
     public function getAvisActiveAttribute() {

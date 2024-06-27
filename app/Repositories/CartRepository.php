@@ -10,6 +10,7 @@ use App\Models\Reservation;
 use App\Models\Slot;
 use App\Models\User;
 use App\Models\UserBooklet;
+use App\Models\Yoga;
 use Illuminate\Support\Carbon;
 
 class CartRepository {
@@ -25,38 +26,138 @@ class CartRepository {
     }
 
     public static function getCartBookletNeeded() {
-        $booklets['yoga'] = auth()->user()->pendingCarts->count();
+        $booklets = [];
+        foreach(auth()->user()->pendingCarts as $cart) {
+            if($cart->event->discipline->booklets->first())
+                if(isset($booklets[$cart->event->discipline->title]))
+                    $booklets[$cart->event->discipline->title] += 1;
+                else
+                    $booklets[$cart->event->discipline->title] = 1;
+            else
+                if(isset($booklets[__('Yoga Booklet')]))
+                    $booklets[__('Yoga Booklet')] += 1;
+                else
+                    $booklets[__('Yoga Booklet')] = 1;
+        }
 
         return $booklets;
     }
 
+    public function setup_booklet_map($booklet) {
+        $divisor = $booklet->sessions_nb;
+        $count = intdiv($this->num, $divisor);
+        $this->num -= $count * $divisor;
+
+        return [$booklet->id => [
+            'id' => $booklet->id,
+            'title' => $booklet->title,
+            'object_type' => $booklet->object_type,
+            'price_ttc' => $booklet->price_ttc,
+            'tva_percent' => $booklet->tva_percent,
+            'sessions_nb' => $booklet->sessions_nb,
+            'discount' => optional($booklet->discount)->discount_percent,
+            'count' => $count,
+            'using_nb' => $booklet->using_nb
+        ]];
+    }
+
     public function getCartBookletSelection() {
-        $yogas = self::getCartBookletNeeded()['yoga'];
-        $this->num = $yogas;
-        $booklets['yoga'] = Booklet::where('object_type', 'yoga')
-            ->whereNull('desactivated_at')
-            ->where('type', 'collective')
-            ->orderByDesc('sessions_nb')->get()
-            ->mapWithKeys(function ($booklet) {
+        foreach($this->getActiveUserBookletSelection() as $selection) {
+            $booklets[$selection['title']] = Booklet::where('object_type', $selection['object_type'])->where('company', $selection['company'])
+                ->whereNull('desactivated_at')
+                ->where('type', $selection['type'])
+                ->orderByDesc('sessions_nb')->get()
+                ->mapWithKeys(function($booklet) {
+                    return $this->setup_booklet_map($booklet);
+                });
+        }
 
-            $divisor = $booklet->sessions_nb;
-            $count = intdiv($this->num, $divisor);
-            $this->num -= $count * $divisor;
+        return $booklets;
+    }
 
-            return [$booklet->id => [
-                'id' => $booklet->id,
-                'title' => $booklet->title,
-                'object_type' => $booklet->object_type,
-                'price_ttc' => $booklet->price_ttc,
-                'tva_percent' => $booklet->tva_percent,
-                'sessions_nb' => $booklet->sessions_nb,
-                'discount' => optional($booklet->discount)->discount_percent,
-                'count' => $count,
-                'using_nb' => $booklet->using_nb
+    public function getActiveUserBookletSelection() {
+        // Step 1: Fetch the active booklets
+        $activeBooklets = auth()->user()->active_user_booklets;
+
+        // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
+        $groupedBooklets = $activeBooklets->groupBy(function($booklet) {
+            return $booklet->booklet->type . '|' . $booklet->booklet->discipline_id . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
+        });
+
+        // Step 3: Sum the sessions_left for each group
+        $summedSessions = $groupedBooklets->map(function($group) {
+            return $group->sum('sessions_left');
+        });
+
+        // Optional: Convert to a more readable format if needed
+        $result = $groupedBooklets->mapWithKeys(function($group, $key) use ($summedSessions) {
+            [$type, $discipline_id, $object_type, $company] = explode('|', $key);
+            if($discipline_id && $object_type == 'yoga') {
+                $title = Yoga::find($discipline_id)->title;
+            } elseif($object_type == 'yoga' && $company == 'samadhi') {
+                $title = __('Yoga Booklet');
+            } else {
+                $title = '';
+            }
+            return [$title => [
+                'title' => $title,
+                'type' => $type,
+                'discipline_id' => $discipline_id,
+                'object_type' => $object_type,
+                'company' => $company,
+                'total_sessions_left' => $summedSessions[$key],
             ]];
         });
 
-        return $booklets;
+        return $result;
+    }
+
+
+    public function getActiveBooklet() {
+        // Step 1: Fetch the active booklets
+        $booklets = Booklet::whereNull('desactivated_at')->where('object_type', 'yoga')->get();
+
+        // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
+        $groupedBooklets = $booklets->groupBy(function($booklet) {
+            return $booklet->type . '|' . $booklet->discipline_id . '|' . $booklet->object_type . '|' . $booklet->company;
+        });
+
+        // Optional: Convert to a more readable format if needed
+        $result = $groupedBooklets->mapWithKeys(function($group, $key) {
+            [$type, $discipline_id, $object_type, $company] = explode('|', $key);
+            if($discipline_id && $object_type == 'yoga') {
+                $title = Yoga::find($discipline_id)->title;
+            } elseif($object_type == 'yoga' && $company == 'samadhi') {
+                $title = __('Yoga Booklet');
+            } else {
+                $title = '';
+            }
+            if($discipline_id) {
+                $bk = Booklet::where('type', $type)
+                    ->where('discipline_id', $discipline_id)
+                    ->where('object_type', $object_type)
+                    ->where('company', $company)
+                    ->whereNull('desactivated_at')
+                    ->get();
+            } else {
+                $bk = Booklet::where('type', $type)
+                    ->where('object_type', $object_type)
+                    ->where('company', $company)
+                    ->whereNull('desactivated_at')
+                    ->get();
+            }
+
+            return [$title => [
+                'title' => $title,
+                'type' => $type,
+                'discipline_id' => $discipline_id,
+                'object_type' => $object_type,
+                'company' => $company,
+                'booklets' => $bk
+            ]];
+        });
+
+        return $result;
     }
 
     private function computeOutput($num)
