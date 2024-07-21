@@ -92,11 +92,7 @@
                                             {{ __('Action') }}
                                         </p>
                                         <a class="mt-2 font-hk text-secondary" href="#">
-                                            <img
-                                                src="/assets/img/icons/hero-calendar-days-o.svg"
-                                                class="h-6 w-6 mx-auto"
-                                                alt="icon search"
-                                            />
+
                                         </a>
                                     </div>
                                 </div>

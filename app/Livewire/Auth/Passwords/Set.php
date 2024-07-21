@@ -31,6 +31,11 @@ class Set extends Component
         if(!$this->user) {
             return abort('404', 'La page demandée n\'existe pas.');
         }
+        activity()
+            ->performedOn($this->user)
+            ->causedBy($this->user)
+            ->withProperties(['accès à la vue' => 'oui'])
+            ->log('Initialisation du mot de passe');
     }
 
     public function setPassword()
@@ -47,7 +52,6 @@ class Set extends Component
 
         $user->update([
             'password' => $this->password,
-            'reset_password_hash' => null
         ]);
 
         $user->setRememberToken(Str::random(60));
@@ -57,7 +61,7 @@ class Set extends Component
 
         $this->guard()->login($user);
 
-        session()->flash('success', 'Mot de passe modifié avec succès !');
+        session()->flash('success', 'Mot de passe défini avec succès. Bienvenue sur votre espace Samadhi.');
 
         return redirect(route('home'));
     }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('All Yoga'))
+@section('title', __('All Yoga & Pilate Classes'))
 
 @section('content')
     <div><!-- unibeautify:enable -->
@@ -32,7 +32,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex flex-col justify-between py-10 sm:flex-row">
+            {{--<div class="flex flex-col justify-between py-10 sm:flex-row">
                 <div class="flex items-center justify-start">
                     <i class="bx bxs-filter-alt text-xl text-primary"></i>
                     <p class="block px-2 font-hk leading-none text-secondary md:text-lg">
@@ -62,10 +62,21 @@
                         <option value="2">{{ __('Price: High - Low') }}</option>
                     </select>
                 </div>
+            </div>--}}
+
+            <div class="text-center sm:text-left py-5">
+                <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
+                    {{ __('Découvrez notre calendrier !') }}
+                </h2>
+                <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
+                    {{ __('Cours de yoga, ateliers, événements et formations!') }}
+                </p>
+            </div>
+            <div class="py-5 w-full mx-auto" id="cal_div">
+                <x-calendar/>
             </div>
 
-
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10">
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10 mt-10">
                 @foreach($yogas as $object)
                     <x-frontend.disciplines.collection-list.element :object="$object"></x-frontend.disciplines.collection-list.element>
                 @endforeach

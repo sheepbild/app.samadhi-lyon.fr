@@ -6,7 +6,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ App\Models\Setting::where('key', 'samadhi')->first()->banner_image }}); background-position:50% 46%;"
+                    style="background-image:url({{ env('MANAGER_URL') .'/storage/'. App\Models\Setting::where('key', 'samadhi')->first()->banner_image }}); background-position:50% 46%;"
 
                 ></div>
                 <div
@@ -43,8 +43,8 @@
                 <p
                     class="mx-auto mt-6 mb-12 text-center font-hk text-base text-secondary lg:mt-10 lg:w-3/4"
                 >
-                    Samadhi est un centre de yoga et de thérapies douces en plein cœur du pôle bien-être de
-                    Sainte-Foy-lès-Lyon, à quelques pas de Calicéo.
+                    Samadhi est un centre de yoga et de thérapies douces en plein cœur de
+                    Sainte-Foy-lès-Lyon, à quelques pas du centre.
                 </p>
                 <div
                     class="flex flex-col justify-between text-center sm:text-left md:flex-row"
@@ -135,7 +135,7 @@
                         <div class="px-4">
                             <div class="aspect-w-16 aspect-h-11">
                                 <img
-                                    src="https://manager.samadhi-lyon.fr/samadhi-assets/images/yoga3.jpg"
+                                    src="{{ env('MANAGER_URL') .'/samadhi-assets/images/yoga3.jpg' }}"
                                     alt="chamanisme"
                                     class="object-cover"
                                 />
@@ -194,7 +194,7 @@
                                 Les week-end
                             </h4>
                             <p class="pt-6 font-hk text-base text-white md:pt-8">
-                                Les week-ends sont rythmés par des ateliers en tous genres autour du bien-être, de la
+                                Les week-end sont rythmés par des ateliers en tous genres autour du bien-être, de la
                                 santé au naturel, de la spiritualité et du développement personnel.
                             </p>
                         </div>
@@ -216,7 +216,7 @@
                     </p>
                     <div class="aspect-w-16 aspect-h-8">
                         <img
-                            src="https://manager.samadhi-lyon.fr/samadhi-assets/images/e63b432a-ca4b-420c-9b07-b9aab0e5f5aejpeg-x-large.webp"
+                            src="{{ env('MANAGER_URL') }}/samadhi-assets/images/e63b432a-ca4b-420c-9b07-b9aab0e5f5aejpeg-x-large.webp"
                             alt="chamanisme"
                             class="object-cover"
                         />

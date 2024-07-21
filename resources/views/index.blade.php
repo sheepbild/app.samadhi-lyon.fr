@@ -10,6 +10,18 @@
                 x-data
                 x-init="new Splide('.hero-slider', { type: 'loop', arrows: false, pagination: true, autoplay: true, interval: 5000, perMove: 1}).mount()"
             >
+                <div class="text-center sm:text-left py-5">
+                    <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
+                        {{ __('Découvrez notre calendrier !') }}
+                    </h2>
+                    <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
+                        {{ __('Cours de yoga, ateliers, événements et formations!') }}
+                    </p>
+                </div>
+                <div class="py-5 w-full mx-auto" id="cal_div">
+                    <x-calendar/>
+                </div>
+
                 <div class="splide__track">
                     <ul class="splide__list">
                         @foreach(\App\Models\Banner::all() as $banner)
@@ -95,17 +107,45 @@
                     </div>
                 </div>
             </div>
-
-            <div class="text-center sm:text-left py-5">
-                <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
-                    {{ __('Découvrez notre calendrier !') }}
-                </h2>
-                <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
-                    {{ __('Cours de yoga, ateliers, événements et formations!') }}
-                </p>
-            </div>
-            <div class="py-5 w-full mx-auto" id="cal_div">
-                <x-calendar/>
+            @if($settings->planning_yoga || $settings->tarifs_yoga)
+                <div class="text-center sm:text-left py-5">
+                    <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
+                        {{ __('Planning et tarifs des cours de Yoga') }}
+                    </h2>
+                    <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
+                        {{ __('Informations à titre informationnelles, susceptible de changer pour répondre aux contraintes des différents professeurs.') }}
+                    </p>
+                    <a
+                        href="{{ route('cart.buy_booklets') }}"
+                        class="btn btn-primary my-4 btn-sm"
+                    >
+                        Acheter un nouveau carnet de séance
+                    </a>
+                </div>
+                <div class="lg:flex">
+                    @if($settings->planning_yoga)
+                        <div class="w-full md:w-1/2 mt-3">
+                            <div class="px-4">
+                                <img
+                                    src="{{ env('MANAGER_URL') .'/storage/'. \App\Models\Setting::where('key', 'samadhi')->first()->planning_yoga }}"
+                                    alt="Planning des cours de yoga chez Samadhi"
+                                    class="object-cover"
+                                />
+                            </div>
+                        </div>
+                    @endif
+                    @if($settings->tarifs_yoga)
+                        <div class="w-full md:w-1/2 mt-3">
+                            <div class="px-4">
+                                    <img
+                                        src="{{ env('MANAGER_URL') .'/storage/'. \App\Models\Setting::where('key', 'samadhi')->first()->tarifs_yoga }}"
+                                        alt="Tarifs des cours de yoga chez Samadhi"
+                                        class="object-cover"
+                                    />
+                            </div>
+                        </div>
+                    @endif
+                @endif
             </div>
 
             <div class="text-center sm:text-left py-5">

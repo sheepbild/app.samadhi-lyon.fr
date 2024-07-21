@@ -26,7 +26,7 @@ class Booklet extends Model
 
     public function getPriceTtcAvecDiscountAttribute() {
         if($bd = $this->discount) {
-            return $this->price_ttc + ($this->price_ttc * $bd->discount_percent / 100);
+            return $this->price_ttc - ($this->price_ttc * $bd->discount_percent / 100);
         } else {
             return $this->price_ttc;
         }

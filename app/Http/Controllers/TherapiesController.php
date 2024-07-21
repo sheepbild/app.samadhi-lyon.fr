@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Therapie;
 use App\Repositories\EventRepository;
+use Exception;
 
 class TherapiesController extends Controller
 {
@@ -20,6 +21,9 @@ class TherapiesController extends Controller
 
     public function show(Therapie $therapie)
     {
+        if($therapie->desactivated_at) {
+            throw new Exception('Cette thérapie est désactivée !');
+        }
         session()->put('link', 'therapies');
 
         $event = $therapie->getNextEventAttribute()->first();

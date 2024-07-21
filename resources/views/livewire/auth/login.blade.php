@@ -1,4 +1,4 @@
-@section('title', 'Sign in to your account')
+@section('title', __('Sign in to your account'))
 
 <div>
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
@@ -50,6 +50,9 @@
                     @enderror
                 </div>
 
+                @error('password_not_defined')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
                 <div class="flex items-center justify-between mt-6">
                     <div class="flex items-center">
                         <input wire:model.lazy="remember" id="remember" type="checkbox" class="form-checkbox w-4 h-4 text-indigo-600 transition duration-150 ease-in-out" />

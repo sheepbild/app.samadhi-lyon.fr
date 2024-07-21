@@ -4,7 +4,6 @@
     <script>
         $(document).ready(function() {
             $('.anchor_button').on('click', function() {
-                console.log('brr');
                 $('html, body').animate({
                     scrollTop: $('#tabs-more').offset().top
                 }, 1000); // 1000 milliseconds = 1 second

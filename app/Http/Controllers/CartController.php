@@ -47,59 +47,22 @@ class CartController extends Controller
         return view('dashboard.cart.step_1');
     }
 
-    public function payment_success()
+    public function payment_success($mode = 0)
     {
-        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $secret = session()->get('secret');
+        Stripe::setApiKey(env($secret));
 
         $session = Session::retrieve(request()->get('session_id'));
 
-        foreach(UserBooklet::where('session_id', $session->id)->get() as $booklet) {
+        foreach(UserBooklet::where('session_id', $session->id)->whereNull('paid_at')->get() as $booklet) {
             $booklet->update([
-                'paid_at' => now()
+                'paid_at' => now(),
+                'expired_at' => $booklet->calculate_expired_at()
             ]);
         }
 
-        if(session()->get('pay_cart') == true) {
-            $carts = auth()->user()->pendingCarts;
-            foreach ($carts as $cart) {
-                //Create a reservation
-
-                //Remove one the sessions_left
-                $bookletCard = UserBooklet::find(request('booklet'));
-                if ($bookletCard) {
-                    $bookletCard->update([
-                        'sessions_left' => $bookletCard->sessions_left - 1,
-                        'sessions_used' => $bookletCard->sessions_used + 1
-                    ]);
-                }
-
-                $event = Event::find($cart->event_id);
-                $event->update([
-                    'participants' => $event->participants + 1,
-                ]);
-
-                //Change cart state from new -> delivered
-                $cart->update([
-                    'status' => 'delivered'
-                ]);
-
-                auth()->user()->reservation()->create([
-                    'discipline_id' => $cart->event->discipline_id,
-                    'discipline_type' => $cart->event->discipline_type,
-                    'event_id' => $cart->event_id,
-                    'user_booklet_id' => request('booklet'),
-                    'session_id' => $session->id,
-                    'has_participated' => 0,
-                    'student_id' => $cart->user_id
-                ]);
-
-            }
-
-            session()->forget('pay_cart');
-
-            return view('dashboard.cart.payment-successful', [
-                'session_id' => $session->id
-            ]);
+        if($mode) {
+            return redirect()->route('cart.step_3')->with('success', 'Vous pouvez maintenant terminer votre réservation.');
         } else {
             session()->forget('pay_cart');
 
@@ -107,7 +70,6 @@ class CartController extends Controller
                 'session_id' => $session->id
             ]);
         }
-
     }
 
     public function update_customer()
@@ -162,16 +124,10 @@ class CartController extends Controller
 
     public function buy_booklets($mode = 0)
     {
-        $booklets_calculated = $this->repo->getCartBookletSelection();
-        $user_booklets_active = $this->repo->getActiveUserBookletSelection();
-        $booklets_needed = CartRepository::getCartBookletNeeded();
         $booklet_active = $this->repo->getActiveBooklet();
 
         $pay_cart = request()->input('pay_cart');
         return view('dashboard.cart.buy_booklets', [
-            'booklets_calculated' => $booklets_calculated,
-            'user_booklets_active' => $user_booklets_active,
-            'booklets_needed' => $booklets_needed,
             'booklet_active' => $booklet_active,
             'paymentMode' => PaymentMode::all(),
             'pay_cart' => $pay_cart,
@@ -179,26 +135,100 @@ class CartController extends Controller
         ]);
     }
 
-    public function checkout(Request $request, User $user)
+    public function checkout($mode = 0)
     {
         if(request()->input('pay_cart')) {
             return redirect()->route('cart.buy_booklets', [1]);
         }
-        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        if(request()->input('consume_booklets')) {
+            $booklets_needed = CartRepository::getCartBookletNeeded();
+            $booklets_needed_details = CartRepository::getCartBookletNeededDetails();
+            $booklets_active = $this->repo->getActiveBooklet();
+
+            foreach($booklets_needed as $b_title => $b) {
+                $ub = $booklets_active->get($b_title);
+                $booklets = $ub['booklets'];
+                $total = $b;
+                $details = $booklets_needed_details[$b_title];
+
+                foreach($details as $cart) {
+                    if(!Reservation::where('event_id', $cart->event_id)->where('student_id', $cart->user_id)->whereNull('cancelled_at')->first()) {
+                        $event = Event::find($cart->event_id);
+                        $discipline = $event->discipline;
+
+                        if(get_class($discipline) == 'App\Models\Yoga') {
+                            $type = 'yoga';
+                        } else {
+                            \Sentry\captureMessage("Type de discipline inconnu !");
+                            return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement.');
+                        }
+
+                        $booklets_id = Booklet::where(function($query) use ($discipline, $type) {
+                            return $query->where('discipline_id', $discipline->id)->orWhere(function($query) use ($discipline, $type) {
+                                return $query->whereNull('discipline_id')->where('object_type', $type)->where('company', $discipline->company);
+                            });
+                        })->get()->pluck('id')->toArray();
+
+                        $user_booklet = auth()->user()->active_user_booklets->whereIn('booklet_id', $booklets_id)->first();
+
+                        if($user_booklet) {
+                            $user_booklet->update([
+                                'sessions_left' => $user_booklet->sessions_left - 1,
+                                'sessions_used' => $user_booklet->sessions_used + 1
+                            ]);
+
+                            $event->update([
+                                'participants' => $event->participants + 1,
+                            ]);
+
+                            $cart->update([
+                                'status' => 'delivered'
+                            ]);
+
+                            auth()->user()->reservation()->create([
+                                'discipline_id' => $cart->event->discipline_id,
+                                'discipline_type' => $cart->event->discipline_type,
+                                'user_booklet_id' => $user_booklet->id,
+                                'event_id' => $cart->event_id,
+                                'session_id' => $user_booklet->session_id,
+                                'has_participated' => 0,
+                                'student_id' => $cart->user_id,
+                                'source' => 'Réservation côté client'
+                            ]);
+                        } else {
+                            \Sentry\captureMessage("Problème de paiement !");
+                            return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement.');
+                        }
+                    }
+                }
+            }
+
+            return redirect()->route('dashboard.history')->with('success', 'Réservation effectuée avec succès !');
+        }
+
         $totalPrice = 0;
 
         $create_booklets = 0;
 
+        $pd = [];
+
         foreach (Booklet::all() as $booklet) {
             if ($b = request()->input('nb_booklet_' . $booklet->id)) {
                 if ($b != 0) {
+                    if(!isset($company)) {
+                        $company = $booklet->company;
+                    } elseif($company != $booklet->company) {
+                        \Sentry\captureMessage("Problème double entreprise !");
+                        return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement');
+                    }
+
                     $pd[] = [
                         'price_data' => [
                             'currency' => 'eur',
                             'product_data' => [
                                 'name' => $booklet->title,
                             ],
-                            'unit_amount' => $booklet->price_ttc*100,
+                            'unit_amount' => $booklet->price_ttc_avec_discount*100,
                         ],
                         'quantity' => $b,
                     ];
@@ -206,28 +236,40 @@ class CartController extends Controller
             }
         }
 
+        if(!count($pd)) {
+            return redirect()->back()->with('error', 'Vous n\'avez séléctionné aucun carnet d\'offre.');
+        }
+
+        if($company == 'samadhi') {
+            $secret = 'STRIPE_SECRET_SAMADHI';
+        } else {
+            $secret = 'STRIPE_SECRET_CP';
+        }
+        $stripe = new \Stripe\StripeClient(env($secret));
+        session()->put('secret', $secret);
+
         $checkout_session = $stripe->checkout->sessions->create([
             'line_items' => $pd,
             'mode' => 'payment',
             'customer_email' => auth()->user()->email,
-            'success_url' => route('cart.payment.success', [], true) .'?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('cart.payment.cancel', [], true),
+            'success_url' => route('cart.payment_success', [$mode], true) .'?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => route('cart.step_1', [], true),
         ]);
 
         foreach (Booklet::all() as $booklet) {
             if ($b = request()->input('nb_booklet_' . $booklet->id)) {
                 $i = 0;
                 if ($b != 0) {
-                    while ($i <= $b) {
+                    while ($i < $b) {
                         $ub = UserBooklet::create([
-                            'user_id' => $user->id,
+                            'user_id' => auth()->user()->id,
                             'booklet_id' => $booklet->id,
                             'sessions_used' => 0,
                             'sessions_left' => $booklet->sessions_nb,
                             'sessions_total' => $booklet->sessions_nb,
                             'payment_mode_id' => 7,
                             'tva_percent' => $booklet->tva_percent,
-                            'price_ttc' => $booklet->price_ttc,
+                            'price_ttc' => $booklet->price_ttc_avec_discount,
                             'validity_numero' => $booklet->validity_numero,
                             'validity_period' => $booklet->validity_period,
                             'session_id' => $checkout_session->id,
@@ -247,50 +289,6 @@ class CartController extends Controller
 
         header("HTTP/1.1 303 See Other");
         header("Location: " . $checkout_session->url);
-    }
-
-    public function reservation(User $user)
-    {
-        try {
-            //Making a reservation for each pending Cart
-            $carts = auth()->user()->pendingCarts;
-            foreach ($carts as $cart) {
-                //Create a reservation
-                $user->reservation()->create([
-                    'discipline_id' => $cart->event->discipline_id,
-                    'discipline_type' => $cart->event->discipline_type,
-                    'event_id' => $cart->event_id,
-                    'user_booklet_id' => request('booklet'),
-                    'has_participated' => 0,
-                    'student_id' => $cart->user_id
-                ]);
-
-                //Remove one the sessions_left
-                $bookletCard = UserBooklet::find(request('booklet'));
-                if ($bookletCard) {
-                    $bookletCard->update([
-                        'sessions_left' => $bookletCard->sessions_left - 1,
-                        'sessions_used' => $bookletCard->sessions_used + 1
-                    ]);
-                }
-
-                //Update the event remove vacant place in participants attribute
-                $event = Event::find($cart->event_id);
-                $event->update([
-                    'participants' => $event->participants + 1,
-
-                ]);
-
-                //Change cart state from new -> delivered
-                $cart->update([
-                    'status' => 'delivered'
-                ]);
-
-            }
-        } catch (\Exception $e) {
-            return back()->with('error', __('Could\'nt make the reservation'));
-        }
-        return redirect()->route('dashboard.history')->with('message', __('The event has been successfully booked'));
     }
 
     public function destroy(Cart $cart)

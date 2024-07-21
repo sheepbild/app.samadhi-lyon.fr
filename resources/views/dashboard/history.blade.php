@@ -56,9 +56,9 @@
                                             <div class="aspect-w-1 aspect-h-1 w-full">
                                                 <img
                                                     @if($reservation->discipline->image)
-                                                        src="https://manager.samadhi-lyon.fr/storage/{{ $reservation->discipline->image }}"
+                                                        src="{{ env('MANAGER_URL') .'/storage/'. $reservation->discipline->image }}"
                                                     @else
-                                                        src="/assets/img/banner-8.jpg"
+                                                        src="/assets/img/banner-8.webp"
                                                     @endif
                                                     alt="product image"
                                                     class="object-cover"
@@ -79,7 +79,7 @@
                                             {{ __('Date') }}
                                         </p>
                                         <span class="mt-2 font-hk text-base text-secondary">
-                                        {{ \Carbon\Carbon::parse($reservation->date)->format('d/m/Y') }}
+                                        {{ \Carbon\Carbon::parse($reservation->start)->format('d/m/Y \à H\hi') }}
                                     </span>
                                     </div>
                                     <div
@@ -92,20 +92,20 @@
                                         </p>
                                         @if(!(\App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->whereNull('cancelled_at')->first()))
                                         <span
-                                            class="bg-v-pink border border-v-red px-4 py-3 inline-block rounded font-hk text-v-red w-1/2 text-center"
+                                            class="bg-v-pink border border-v-red px-4 py-3 inline-block rounded font-hk text-v-red w-3/5 text-center"
                                         >
                                             {{ __('Cancelled') }}
                                         </span>
                                     @elseif($reservation->start > now())
                                         <span
-                                            class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary w-1/2 text-center"
+                                            class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary w-3/5 text-center"
                                         >
                                             {{ __('Coming soon') }}
                                         </span
                                         >
                                     @else
                                         <span
-                                            class="bg-v-green-light border border-v-green px-4 py-3 inline-block rounded font-hk text-v-green w-1/2 text-center"
+                                            class="bg-v-green-light border border-v-green px-4 py-3 inline-block rounded font-hk text-v-green w-3/5 text-center"
                                         >
                                             {{ __('Past') }}
                                         </span>
@@ -119,28 +119,32 @@
                                         >
                                             {{ __('Action') }}
                                         </p>
-                                        @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24)
-                                            <div id="options" style="display:none">
-                                                <form method="POST" action="/dashboard/{{ $reservation->id }}/cancel">
-                                                    @csrf
-                                                    <input
-                                                        type="hidden"
-                                                        name="reservation_id"
-                                                        value="{{$reservation->id}}"
-                                                    />
-                                                    <button type="submit">
-                                                        {{__('Cancel Reservation')}}
-                                                    </button>
-                                                </form>
+                                        @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24 && !$reservation->pivot->cancelled_at)
+                                            <div x-data="{ open: false }" x-on:click.outside="open = false" class="relative">
+                                                <img
+                                                    x-on:click="open = !open"
+                                                    src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
+                                                    class="h-6 w-6 mx-auto"
+                                                    alt="{{ __('Voir plus') }}"
+                                                />
+                                                <div x-show="open" x-transition.opacity class="absolute left-0 z-10 mt-2 w-52 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
+                                                    <!-- Active: "bg-gray-100", Not Active: "" -->
+                                                    @if(\App\Repositories\EventRepository::time_difference($reservation->start) > 24 && !$reservation->pivot->cancelled_at)
+                                                        <form method="POST" action="/dashboard/{{ $reservation->pivot['reservations.id'] }}/cancel">
+                                                            @csrf
+                                                            <input
+                                                                type="hidden"
+                                                                name="reservation_id"
+                                                                value="{{$reservation->id}}"
+                                                            />
+                                                            <button class="block px-4 py-2 text-sm text-gray-700" role="menuitem" tabindex="-1" id="user-menu-item-0">
+                                                                {{__('Cancel Reservation')}}
+                                                            </button>
+                                                        </form>
+                                                    @endif
+                                                </div>
                                             </div>
                                         @endif
-                                        <a id="dropdown-toggle" title="{{ __('Voir plus') }}" class="mt-2 font-hk text-secondary" target="_blank">
-                                            <img
-                                                src="/assets/img/icons/hero-ellipsis-horizontal-o.svg"
-                                                class="h-6 w-6 mx-auto"
-                                                alt="{{ __('Voir plus') }}"
-                                            />
-                                        </a>
                                     </div>
                                 </div>
                             @endforeach

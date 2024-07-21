@@ -133,7 +133,7 @@
                                         {{ __('Action') }}
                                     </p>
                                     @if($user_booklet->billing_link)
-                                        <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ 'https://manager.samadhi-lyon.fr/storage/billing/'. $user_booklet->billing_link }}">
+                                        <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ env('MANAGER_URL') .'/storage/billing/'. $user_booklet->billing_link }}">
                                             <img
                                                 src="/assets/img/icons/hero-arrow-down-tray-o.svg"
                                                 class="h-6 w-6 mx-auto"

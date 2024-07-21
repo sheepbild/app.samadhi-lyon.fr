@@ -1,5 +1,5 @@
 @props(['discipline'])
-@if(auth()->check())
+{{--@if(auth()->check())
     <form method="POST"
           action="/{{ $discipline->categorie_id ? 'therapies' : 'yoga_classes'}}/{{ $discipline->id }}/reviews"
           class="mx-auto w-5/6">
@@ -56,3 +56,4 @@
 @else
     <x-login-module-review></x-login-module-review>
 @endif
+--}}

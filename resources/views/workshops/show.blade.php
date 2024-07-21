@@ -9,9 +9,9 @@
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
                     @if($workshop->image)
-                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$workshop->image}})"
+                        style="background-image:url({{ env('MANAGER_URL') .'/storage/'. $workshop->image}})"
                     @else
-                        style="background-image:url(/assets/img/banner-8.jpg)"
+                        style="background-image:url(/assets/img/banner-8.webp)"
                     @endif
                 ></div>
                 <div
@@ -43,9 +43,9 @@
                 <div
                     class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
                     @if($workshop->image)
-                        x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$workshop->image}}' }"
+                        x-data="{ selectedImage: '{{ env('MANAGER_URL') .'/storage/'. $workshop->image}}' }"
                     @else
-                        x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                        x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.webp' }"
                     @endif
                 >
                     <div
@@ -59,7 +59,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $workshop->title }}"
-                                    src="{{ $workshop->image ? 'https://manager.samadhi-lyon.fr/storage/'. $workshop->image : '/assets/img/banner-8.jpg' }}"
+                                    src="{{ $workshop->image ? env('MANAGER_URL') .'/storage/'. $workshop->image : '/assets/img/banner-8.webp' }}"
                                 />
                             </div>
                         </div>
@@ -82,7 +82,7 @@
                         </div>
                         <div class="flex items-center pt-3">
                               <span class="font-hk text-secondary">
-                                  {!! \Illuminate\Support\Str::limit($workshop->description, 100) !!}
+                                  {!! $workshop->description !!}
                               </span>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $workshop->prix_seance_base  }}</span--}}

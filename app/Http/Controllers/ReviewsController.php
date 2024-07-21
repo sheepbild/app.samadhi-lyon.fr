@@ -17,8 +17,8 @@ class ReviewsController extends Controller
         try{
             $arr = [
                 'user_id' => auth()->user()->id,
-                'nom' => auth()->user()->name,
-                'discipline' => request('discipline'),
+                'discipline_id' => request('discipline'),
+                'discipline_type' => 'yoga',
                 'message' => request('message'),
                 'is_active' => 0,
                 'rating' => request('rating')

@@ -9,9 +9,9 @@
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
                     @if($yoga_class->image)
-                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}})"
+                        style="background-image:url({{ env('MANAGER_URL') .'/storage/'. $yoga_class->image }})"
                     @else
-                        style="background-image:url(/assets/img/banner-8.jpg)"
+                        style="background-image:url(/assets/img/banner-8.webp)"
                     @endif
                 ></div>
                 <div
@@ -42,9 +42,9 @@
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
                      @if($yoga_class->image)
-                         x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$yoga_class->image}}' }"
+                         x-data="{ selectedImage: '{{ env('MANAGER_URL') .'/storage/'. $yoga_class->image }}' }"
                      @else
-                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.webp' }"
                     @endif
                 >
                     <div
@@ -59,7 +59,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $yoga_class->title }}"
-                                    src="{{ $yoga_class->image ? 'https://manager.samadhi-lyon.fr/storage/'. $yoga_class->image : '/assets/img/banner-8.jpg' }}"
+                                    src="{{ $yoga_class->image ? env('MANAGER_URL') .'/storage/'. $yoga_class->image : '/assets/img/banner-8.webp' }}"
                                 />
                             </div>
                         </div>
@@ -162,7 +162,7 @@
             <x-frontend.disciplines.discipline-tab-display :discipline="$yoga_class" :events="$events"/>
 
             <div class="pb-20 md:pb-32">
-                <div class="mb-12 text-center">
+                <div class="mb-4 md-mb-12 text-center">
                     <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl">
                         {{ __('Related Disciplines') }}
                     </h2>

@@ -7,11 +7,11 @@
                 <div
                     class="h-68 w-full bg-cover bg-center bg-no-repeat"
                     @if($object->image)
-                        src="https://manager.samadhi-lyon.fr/storage/{{$object->image}}"
+                        src="{{ env('MANAGER_URL') .'/storage/'. $object->image }}"
                     @else
-                        src="/assets/img/banner-8.jpg"
+                        src="/assets/img/banner-8.webp"
                     @endif
-                    style="background-image:url({{ $object->image ? 'https://manager.samadhi-lyon.fr/storage/'. $object->image : '/assets/img/banner-8.jpg' }})"
+                    style="background-image:url({{ $object->image ? env('MANAGER_URL') .'/storage/'. $object->image : '/assets/img/banner-8.webp' }})"
                 ></div>
                 @if($object->is_new)
                     <span
@@ -111,7 +111,7 @@
                     {{ $object->following_events->count() .' '. __('courses coming') }}
                 </span>
             @endif
-            <div class="pt-2 font-hk text-sm text-grey-darkest xl:text-base" style="max-height:155px; overflow:hidden;">
+            <div class="pt-2 font-hk text-sm text-grey-darkest xl:text-base mb-3" style="max-height:155px; overflow:hidden;">
                 {!! $object->short_description !!}
             </div>
             <div class="flex items-center py-2 bg-white w-1/2" style="bottom:0px; position:absolute;">

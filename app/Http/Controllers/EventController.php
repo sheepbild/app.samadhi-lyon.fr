@@ -23,7 +23,8 @@ class EventController extends Controller
         $dt = new DateTime();
         $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
         $allEvents = Event::all()->where('start', '>=', $date)
-            ->whereNotIn('discipline_type',['therapie','slot']);
+            ->whereNotIn('discipline_type',['therapie','slot'])
+            ->whereNull('cancelled_at');
         if($discipline_id = request()->input('discipline_id')) {
             $allEvents = $allEvents->where('discipline_id', $discipline_id)->where('discipline_type', 'yoga');
         }

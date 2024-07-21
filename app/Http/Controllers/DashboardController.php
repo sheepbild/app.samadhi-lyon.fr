@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Event;
+use App\Models\Reservation;
 use App\Repositories\CartRepository;
 use Illuminate\Support\Facades\DB;
 
@@ -163,27 +165,28 @@ class DashboardController extends Controller
         return view($route);
     }
 
-    public function cancel(Event $reservation)
+    public function cancel(Reservation $reservation)
     {
+        $event = $reservation->event;
         try {
-            $this->repo->destroyReservation($reservation->id);
-            if ($reservation->discipline_type != 'therapie'){
+            $this->repo->destroyReservation($reservation);
+            if ($event->discipline_type != 'therapie'){
                 // Remove a vacant place for another potential attendee
-                $reservation->update([
-                    'participants' => $reservation->participants - 1,
+                $event->update([
+                    'participants' => $event->participants - 1,
                 ]);
-                // Update cart into cancel
-                $cart = Cart::where('event_id', $reservation->id)->where('user_id', auth()->user()->id)->where('status', '=', 'delivered')->first();
-                $cart->update(['status' => 'cancel']);
+                if($cart = Cart::where('event_id', $event->id)->where('user_id', auth()->user()->id)->where('status', '=', 'delivered')->first()) {
+                    $cart->update(['status' => 'cancel']);
+                }
 
             } else{
-                $this->repo->reattachSlot($reservation);
-                if ($reservation->discipline_type == 'therapie') $reservation->update(['deleted_at' => now()]);
+                $this->repo->reattachSlot($event);
+                if ($event->discipline_type == 'therapie') $event->update(['deleted_at' => now()]);
             }
 
         } catch (\Exception $e){
             return back()->with('error', $e);
         }
-        return back()->with('message', __('Reservation successfully canceled!'));
+        return back()->with('message', __('Reservation successfully cancelled!'));
     }
 }

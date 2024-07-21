@@ -1,21 +1,25 @@
 @props(['discipline' => null])
 <div id="calendar"></div>
+<div id="loading-calendar" style="display:flex;">
+    <img src="/assets/img/loading.gif" alt="">
+    <span class="mt-8 ml-3">Chargement du calendrier</span>
+</div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', function () {
             function fetchEvents() {
-                return new Promise(function(resolve, reject) {
+                return new Promise(function (resolve, reject) {
                     $.ajax({
                         url: '/events/get_events',
                         data: {
                             @if($discipline) discipline_id: {{ $discipline->id }} @endif
                         },
                         type: "POST",
-                        success: function(data) {
+                        success: function (data) {
                             resolve(data);
                         },
-                        error: function(error) {
+                        error: function (error) {
                             reject(error);
                         }
                     });
@@ -23,18 +27,18 @@
             }
 
             function add_to_cart(event_id) {
-                return new Promise(function(resolve, reject) {
+                return new Promise(function (resolve, reject) {
                     $.ajax({
                         url: '/events/add_to_cart',
                         data: {
                             'event_id': event_id,
                         },
                         type: "POST",
-                        success: function(data) {
+                        success: function (data) {
                             // Resolve the promise with the data
                             resolve(data);
                         },
-                        error: function(error) {
+                        error: function (error) {
                             // Reject the promise if there is an error
                             reject(error);
                         }
@@ -43,10 +47,10 @@
             }
 
             function refreshEvents(calendar) {
-                fetchEvents().then(function(events) {
+                fetchEvents().then(function (events) {
                     calendar.removeAllEvents();
                     calendar.addEventSource(events);
-                }).catch(function(error) {
+                }).catch(function (error) {
                     console.error('Error fetching events:', error);
                 });
             }
@@ -54,11 +58,20 @@
             const calendarEl = document.getElementById('calendar');
             //get current date
             const date = new Date();
-            fetchEvents().then(function(events) {
+            fetchEvents().then(function (events) {
                 const calendar = new FullCalendar.Calendar(calendarEl, {
+                    loading: function( isLoading, view ) {
+                        if(isLoading) {// isLoading gives boolean value
+                            $('#loading-calendar').css('display', 'flex');
+                        } else {
+                            $('#loading-calendar').css('display', 'none');
+                        }
+                    },
+                    firstDay:1,
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
-                    initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    //initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    initialView: 'dayGridMonth',
                     minTime: '07:00:00',
                     maxTime: '22:00:00',
                     headerToolbar: {
@@ -96,7 +109,6 @@
                             if (time > "22:00:00") {
                                 $(this).parent().remove();
                             }
-                            console.log($(this).parent());
                         });
                     },
                     eventContent: function (info) {
@@ -126,17 +138,11 @@
                                 booked_str = '';
                                 break;
                         }
-                        let cursor = info.event.extendedProps.is_active ? 'pointer' : 'initial';
-                        let second_str = '';
-                        if (info.event.start < date) {
-                            second_str = "{{ __('Finished') }}"
-                        } else {
-                            second_str = `{{ __('Free Places') }}: ${info.event.extendedProps.participants_max - info.event.extendedProps.participants}`
-                        }
+                        let cursor = 'pointer';
                         return {
                             html: `
                                 <div style="font-size: 12px; position: relative; cursor: ` + cursor + `;
-                                font-family: 'Inter', sans-serif;">
+                                font-family: 'Inter', sans-serif; overflow:hidden;">
                                 <div> <strong>${info.event.title}</strong> </div>
                                 <div>${info.event.start.toLocaleDateString(
                                 "{{ session('calendar-locale') }}",
@@ -154,7 +160,6 @@
                                 }
                             )}
                                 </div>
-                                <div style="margin-bottom:3px;">` + second_str + `</div>
                                 ${booked_str}
                                 </div>
                             `
@@ -169,39 +174,68 @@
                                 <br>{{ __('Duration:') }}
                                 ${info.event.extendedProps.duration_class}
                                 <br> {{ __('Free Places') }}:
-                             ${places}`,
-                                showCancelButton: true,
-                                showDenyButton: true,
+                                ${places}`,
                                 confirmButtonColor: "#5D7074",
                                 denyButtonColor: "#5D7074",
                                 cancelButtonColor: "#B57467",
-                                confirmButtonText: "{{ __('See class details') }}",
-                                denyButtonText: "{{ __('Yes, add to cart') }}",
+                                @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                @else
+                                    showConfirmButton:false,
+                                @endif
+                                showDenyButton: true,
+                                @if(auth()->check())
+                                    denyButtonText: "{{ __('Yes, add to cart') }}",
+                                @else
+                                    denyButtonText: "{{ __('Oui, se connecter') }}",
+                                @endif
+                                showCancelButton: true,
                                 cancelButtonText: "{{ __('Cancel') }}"
                             }).then((result) => {
-                                if (result.isConfirmed) { //Show the class
-                                    // Accessing the properties of the `info` variable
-                                    console.log(info.event._def);
-                                    // Create an url to go to their respective class using php
-                                    // Redirecting to the cart page with modelId
+                                if (result.isConfirmed) {
                                     window.open(info.event.extendedProps.class_url + "_blank")
                                 }
                                 if (result.isDenied) { //Add to cart
-                                    add_to_cart(info.event._def.publicId)
-                                        .then(function () {
-                                            toastr.success("Réservation ajoutée au panier avec succès !", "Succès !", {
-                                                timeOut: "3000", closeButton: !0
+                                    @if(auth()->check())
+                                        add_to_cart(info.event._def.publicId)
+                                            .then(function () {
+                                                toastr.success("Réservation ajoutée au panier. Confirmez votre choix dès maintenant !", "Succès !", {
+                                                    timeOut: "3000", closeButton: !0
+                                                });
+                                                refreshEvents(calendar);
+                                                updateCart();
+                                            })
+                                            .catch(function (error) {
+                                                console.error('Error fetching slots:', error);
                                             });
-                                            refreshEvents(calendar);
-                                            updateCart();
-                                        })
-                                        .catch(function (error) {
-                                            console.error('Error fetching slots:', error);
-                                        });
+                                    @else
+                                        document.location.href = '{{ route('login') }}?add_to_cart='+ info.event._def.publicId;
+                                    @endif
                                 }
                             });
                         } else {
-                            return false;
+                            Swal.fire({
+                                title: "{{ __('Ce cours est terminé.') }}",
+                                html: `${info.event.title}
+                                <br>{{ __('Duration:') }}
+                                ${info.event.extendedProps.duration_class}`,
+                                confirmButtonColor: "#5D7074",
+                                denyButtonColor: "#5D7074",
+                                cancelButtonColor: "#B57467",
+                                @if(!str_contains(request()->route()->getName(), 'show'))
+                                confirmButtonText: "{{ __('See class details') }}",
+                                showConfirmButton:true,
+                                @else
+                                showConfirmButton:false,
+                                @endif
+                                showCancelButton: true,
+                                cancelButtonText: "{{ __('Cancel') }}"
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.open(info.event.extendedProps.class_url + "_blank")
+                                }
+                            });
                         }
                     }
                 });

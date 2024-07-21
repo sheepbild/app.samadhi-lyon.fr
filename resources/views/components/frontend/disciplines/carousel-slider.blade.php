@@ -7,7 +7,7 @@
                     @if($discipline->image)
                         src="https://manager.samadhi-lyon.fr/storage/{{$discipline->image}}"
                     @else
-                        src="/assets/img/banner-8.jpg"
+                        src="/assets/img/banner-8.webp"
                     @endif
                     alt=""
                     class="object-cover"
@@ -69,7 +69,14 @@
 {{--                </a>--}}
             </div>
         </div>
-        <a href="#" class="pt-6">
+        <a
+            href="@if(get_class($discipline) == 'App\Models\Yoga')
+                    {{ route('yoga_classes.show', ['yoga_class' => $discipline, 'selected_tab' => 'schedule']) }}
+                @elseif(get_class($discipline) == 'App\Models\Therapie')
+                    {{ route('therapies.show', ['therapie' => $discipline, 'selected_tab' => 'schedule']) }}
+                @endif"
+            class="pt-6"
+        >
             <div class="w-full flex">
                 <h3 class="font-hk text-base text-secondary" style="margin-right:auto;">
                     {{ $discipline->title }}

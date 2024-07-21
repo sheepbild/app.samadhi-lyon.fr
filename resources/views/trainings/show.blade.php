@@ -8,7 +8,7 @@
             <div class="relative flex">
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
-                    style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{ $object->image }})"
+                    style="background-image:url({{ env('MANAGER_URL') .'/storage/'. $object->image }})"
 
                 ></div>
                 <div
@@ -38,7 +38,7 @@
 
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
-                    x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{ $object->image }}' }"
+                    x-data="{ selectedImage: '{{ env('MANAGER_URL') .'/storage/'. $object->image }}' }"
                 >
                     <div
                         class="flex flex-row sm:flex-col sm:pl-5 md:pl-4 lg:pl-0 lg:pr-2 xl:pr-3"
@@ -52,7 +52,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $object->title }}"
-                                    src="https://manager.samadhi-lyon.fr/storage/{{ $object->image }}"
+                                    src="{{ env('MANAGER_URL') .'/storage/'. $object->image }}"
                                 />
                             </div>
                         </div>

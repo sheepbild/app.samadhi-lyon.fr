@@ -10,9 +10,9 @@
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
                     @if($therapie->image)
-                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$therapie->image}})"
+                        style="background-image:url({{ env('MANAGER_URL') .'/storage/'. $therapie->image}})"
                     @else
-                        style="background-image:url(/assets/img/banner-8.jpg)"
+                        style="background-image:url(/assets/img/banner-8.webp)"
                     @endif
                 ></div>
                 <div
@@ -43,9 +43,9 @@
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
                      @if($therapie->image)
-                         x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$therapie->image}}' }"
+                         x-data="{ selectedImage: '{{ env('MANAGER_URL') .'/storage/'. $therapie->image}}' }"
                      @else
-                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.webp' }"
                      @endif
                 >
                     <div
@@ -60,7 +60,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $therapie->title }}"
-                                    src="{{ $therapie->image ? 'https://manager.samadhi-lyon.fr/storage/'. $therapie->image : '/assets/img/banner-8.jpg' }}"
+                                    src="{{ $therapie->image ? env('MANAGER_URL') .'/storage/'. $therapie->image : '/assets/img/banner-8.webp' }}"
                                 />
                             </div>
                         </div>
@@ -80,19 +80,11 @@
                             <h2 class="font-butler text-3xl md:text-4xl lg:text-4.5xl">
                                 {{ $therapie->title }}
                             </h2>
-                            {{--                            <p--}}
-                            {{--                                class="ml-8 rounded-full bg-primary px-5 py-2 font-hk text-sm font-bold uppercase leading-none text-white"--}}
-                            {{--                            >--}}
-                            {{--                                20% off--}}
-                            {{--                            </p>--}}
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
                             <div class="w-4/5">
                                 {!! $therapie->description !!}
                             </div>
-                            {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
-                            {{--                            >${{  $therapie->prix_seance_base  }}</span--}}
-                            {{--                            >--}}
                         </div>
                         <div class="flex items-center pt-3 pb-8">
                             <x-frontend.disciplines.discipline-rating :discipline="$therapie"/>
@@ -109,14 +101,22 @@
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">{{ __('Duration:') }}</p>
                         <p class="font-hkbold pl-3 text-primary">
-                            @if($therapie->duree_seance)
-                                {{ \App\Repositories\Utils::formatTime($therapie->duree_seance) }}
+                            @if($therapie->duration)
+                                {{ \App\Repositories\Utils::formatTime($therapie->duration) }}
+                            @endif
+                        </p>
+                    </div>
+                    <div class="flex pb-4">
+                        <p class="font-hk text-secondary">{{ __('Price:') }}</p>
+                        <p class="font-hkbold pl-3 text-primary">
+                            @if($therapie->grand_total_price)
+                                {{ number_format($therapie->grand_total_price, 2, ',', ' ') }} €
                             @endif
                         </p>
                     </div>
                     @if((isset($has_subscription) && $has_subscription) || !isset($has_subscription))
                         @if($therapie->is_for_children || $therapie->is_for_adults)
-                            <div class="flex pb-5">
+                            <div class="flex pb-4">
                                 <p class="font-hk text-secondary">
                                     @if($therapie->is_for_children && $therapie->is_for_adults)
                                         {{ __('For children and adults') }}
@@ -128,15 +128,6 @@
                                 </p>
                             </div>
                         @endif
-                    @else
-                        <div class="flex pb-5">
-                            <p class="font-hk text-secondary">{{ __('Prendre rendez-vous sur doctolib:') }}</p>
-                            <p class="font-hkbold pl-3 text-primary">
-                                @if($therapie->doctolib_link)
-                                    Cliquez ici
-                                @endif
-                            </p>
-                        </div>
                     @endif
                     <div class="flex pb-5">
                         <p class="font-hk text-secondary">
@@ -152,7 +143,7 @@
                             @endif
                         </p>
                     </div>
-                    <div class="group flex pb-8">
+                    <div class="group flex pb-4">
                         @if(optional($therapie->prof)->has_therapist_subscription)
                             <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         @elseif($therapie->doctolib_link)
@@ -160,6 +151,15 @@
                         @endif
                         <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('THéRAPEUTE') }}</button>
                         <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
+                    </div>
+                    <div class="mb-3">
+                        @if($therapie->prof->doctolib_link)
+                            <a href="{{ $therapie->doctolib_link }}" target="_blank">
+                            <span class="text-primary">
+                                → Prendre rendez-vous sur doctolib
+                            </span>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

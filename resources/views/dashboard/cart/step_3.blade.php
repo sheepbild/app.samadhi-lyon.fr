@@ -13,7 +13,7 @@
                         <x-dashboard.cart.choose-booklet :booklets_needed="$booklets_needed" :booklets_active="$booklets_active"></x-dashboard.cart.choose-booklet>
                     </div>
                 </div>
-                <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts"/>
+                <x-dashboard.item-side-bar/>
             </div>
         </div>
         <x-login-module></x-login-module>

@@ -6,6 +6,10 @@
     margin-right:auto;
 }
 
+.text-red-600 {
+    color:#E65558;
+}
+
 /* purgecss start ignore */
 /* ! tailwindcss v3.0.23 | MIT License | https://tailwindcss.com */
 /*

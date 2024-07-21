@@ -1,4 +1,3 @@
-@props(["items"])
 <div class="mt-8 bg-grey-light sm:w-2/3 md:w-1/2 lg:mt-0 lg:w-1/3 items-start">
     <div class="p-8">
         <h3 class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left">
@@ -8,15 +7,15 @@
             {{ __('PRODUCTS') }}
         </p>
         <div class="mt-5 mb-8">
-            @foreach($items as $item)
+            @foreach(auth()->user()->pendingCarts as $item)
                 <div class="mb-5 flex items-center">
                     <div class="relative mr-3 w-20 sm:pr-0">
                         <div class="flex h-20 items-center justify-center rounded">
                             <img
                                 @if($item->event->discipline->image)
-                                    src="https://manager.samadhi-lyon.fr/storage/{{ $item->event->discipline->image }}"
+                                    src="{{ env('MANAGER_URL') .'/storage/'. $item->event->discipline->image }}"
                                 @else
-                                    src="/assets/img/banner-8.jpg"
+                                    src="/assets/img/banner-8.webp"
                                 @endif
                                 alt="{{ $item->event->discipline->title }}"
                                 class="h-16 w-16 object-cover object-center"
@@ -51,6 +50,11 @@
 {{--            <span class="font-hkbold leading-none text-secondary">{{ __('Total') }}</span>--}}
 {{--            <span class="font-hkbold leading-none text-secondary">$200</span>--}}
 {{--        </div>--}}
-    </div>
 
+        @if(auth()->user()->pendingCarts->count() && str_contains(url()->current(), 'step_1'))
+            <a href="/cart/step_2" class="btn btn-primary w-full">
+                {{ __('Proceed to checkout') }}
+            </a>
+        @endif
+    </div>
 </div>

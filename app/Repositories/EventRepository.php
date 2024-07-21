@@ -5,9 +5,37 @@ namespace App\Repositories;
 
 use App\Models\Event;
 use DateTime;
+use Exception;
 use Illuminate\Support\Carbon;
 
 class EventRepository {
+    public static function get_event_title($event) {
+        if($event->discipline_type == 'therapie') {
+            $title = $event->discipline->title .' avec '. optional($event->prof)->name;
+        } elseif($event->discipline_type == 'slot') {
+            if($event->start < now()) {
+                return null;
+            } else {
+                $title = $event->discipline->title .' (créneau libre)';
+            }
+        } elseif($event->discipline_type == 'yoga') {
+            if($event->start < now()) {
+                $title = $event->discipline->title .' (terminé) ';
+            } else {
+                $title = $event->discipline->title;
+            }
+            $title .= ' ('. $event->participants .'/'. $event->participants_max .')';
+        }
+        if($event->prof) {
+            $title .= ' par '. $event->prof->name;
+        }
+        if($event->cancelled_at) {
+            $title .= ' [ANNULÉ]';
+        }
+
+        return $title;
+    }
+
     public static function generate_calendar($allEvents) {
         $events = [];
         foreach ($allEvents as $event){
@@ -39,7 +67,10 @@ class EventRepository {
                     break;
             }
 
-            $is_active = !(($cart && $cart->status != 'cancel') || $places < 1 || self::time_difference($event->start) < 3) || $event->discipline_type == 'slot';
+            $is_active =
+                !(
+                    ($cart && $cart->status != 'cancel') || $places < 1 || self::time_difference($event->start) < 3 || $event->cancelled_at
+                ) || $event->discipline_type == 'slot';
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
@@ -47,21 +78,32 @@ class EventRepository {
                 $color = '#D3D3D3';
                 $light_color = '#D3D3D3';
             } else {
-                $color = random_int(0, 1) == 1 ? '#855d55' : '#BAC5C7';
-                $light_color = random_int(0, 1) == 1 ? '#D1E3E6' : '#E3CCC8';
+                //$color = random_int(0, 1) == 1 ? '#855d55' : '#BAC5C7';
+                $color = '#855d55';
+                //$light_color = random_int(0, 1) == 1 ? '#D1E3E6' : '#E3CCC8';
+                $light_color = '#E3CCC8';
+            }
+            if($event->cancelled_at) {
+                $color = '#9B9B9B';
+                $light_color = '#9B9B9B';
             }
 
             $bg_color = $is_grey ? $light_color : $color;
 
+            $title = optional($event->discipline)->title;
+            if($event->cancelled_at) {
+                $title .= ' [ANNULÉ]';
+            }
+
             $events[] = [
                 'id' => $event->id,
-                'title' => optional($event->discipline)->title,
+                'title' => self::get_event_title($event),
                 'discipline_type' => $event->discipline_type,
                 'start' => $event->start,
                 'start_datetime' => $event->start,
                 'end' => $event->end,
                 'end_datetime' => $event->end,
-                'duration_class' => ($event->discipline_type == 'yoga') ? optional($event->discipline)->duration : optional($event->discipline)->duree_seance,
+                'duration_class' => str_replace(':', 'h', $event->discipline->duration),
                 'pause' => ($event->discipline_type == 'yoga') ? null : optional($event->discipline)->pause,
                 'participants_max' => $event->participants_max,
                 'participants' => $event->participants,
@@ -82,28 +124,30 @@ class EventRepository {
 
     function generateSlots($event_id) {
         // Convert to PHP DateTime objects
-        $event = Event::find($event_id);
+        if($event = Event::find($event_id)) {
+            $timeSlots = [];
 
-        $timeSlots = [];
+            $currentDateTime = Carbon::parse($event->start);
+            $endDateTime = Carbon::parse($event->end);
+            list($hours, $minutes) = explode(':', $event->discipline->duration);
+            $endDateTime->subHours($hours)->subMinutes($minutes);
 
-        $currentDateTime = Carbon::parse($event->start);
-        $endDateTime = Carbon::parse($event->end);
-        list($hours, $minutes) = explode(':', $event->discipline->duree_seance);
-        $endDateTime->subHours($hours)->subMinutes($minutes);
+            while ($currentDateTime <= $endDateTime) {
+                $formattedDateTime = $currentDateTime->toDateTimeString(); // Datetime format for index
+                $endSessionDateTime = clone $currentDateTime;
+                $endSessionDateTime->addHours($hours)->addMinutes($minutes);
+                $formattedEndTime = $endSessionDateTime->format('H:i');
+                $formattedTime = $currentDateTime->format('H:i'); // French time format for value (e.g., 09:00)
 
-        while ($currentDateTime <= $endDateTime) {
-            $formattedDateTime = $currentDateTime->toDateTimeString(); // Datetime format for index
-            $endSessionDateTime = clone $currentDateTime;
-            $endSessionDateTime->addHours($hours)->addMinutes($minutes);
-            $formattedEndTime = $endSessionDateTime->format('H:i');
-            $formattedTime = $currentDateTime->format('H:i'); // French time format for value (e.g., 09:00)
+                $timeSlots[$formattedDateTime] = 'de '. $formattedTime .' à '. $formattedEndTime;
 
-            $timeSlots[$formattedDateTime] = 'de '. $formattedTime .' à '. $formattedEndTime;
+                $currentDateTime->addMinutes(30); // Move to next 30-minute interval
+            }
 
-            $currentDateTime->addMinutes(30); // Move to next 30-minute interval
+            return $timeSlots;
+        } else {
+            throw new Exception('Ce créneau n\'existe plus !');
         }
-
-        return $timeSlots;
     }
 
     public static function time_difference(string $eventStart){

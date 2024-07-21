@@ -94,7 +94,7 @@
                     </div>
                     <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
                         <a
-                            href="/cart"
+                            href="/cart/step_1"
                             class="group mb-3 flex items-center font-hk text-sm text-secondary transition-all hover:text-primary group-hover:font-bold sm:mb-0"
                         >
                             <i class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary"></i>
@@ -107,7 +107,7 @@
                 </div>
             </form>
                 {{--  Here is the items info--}}
-            <x-dashboard.item-side-bar :items="auth()->user()->pendingCarts "/>
+            <x-dashboard.item-side-bar/>
         </div>
         <x-login-module></x-login-module>
     </div>

@@ -9,9 +9,9 @@
                 <div
                     class="ml-auto h-56 w-3/4 bg-cover bg-center bg-no-repeat lg:h-68"
                     @if($user->avatar_url)
-                        style="background-image:url(https://manager.samadhi-lyon.fr/storage/{{$user->avatar_url}})"
+                        style="background-image:url({{ env('MANAGER_URL') .'/storage/'. $user->avatar_url}})"
                     @else
-                        style="background-image:url(/assets/img/banner-8.jpg)"
+                        style="background-image:url(/assets/img/banner-8.webp)"
                     @endif
                 ></div>
                 <div
@@ -41,9 +41,9 @@
             <div class="-mx-5 flex flex-col justify-between pt-16 pb-24 lg:flex-row">
                 <div class="flex flex-col-reverse justify-between px-5 sm:flex-row-reverse lg:w-1/2 lg:flex-row"
                      @if($user->avatar_url)
-                         x-data="{ selectedImage: 'https://manager.samadhi-lyon.fr/storage/{{$user->avatar_url}}' }"
+                         x-data="{ selectedImage: '{{ env('MANAGER_URL') .'/storage/'. $user->avatar_url}}' }"
                      @else
-                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.jpg' }"
+                         x-data="{ selectedImage: 'https://app.samadhi-lyon.fr/assets/img/banner-8.webp' }"
                     @endif
                 >
                     <div
@@ -58,7 +58,7 @@
                                     class="cursor-pointer object-cover"
                                     @click="selectedImage = $event.target.src"
                                     alt="{{ $user->title }}"
-                                    src="{{ $user->avatar_url ? 'https://manager.samadhi-lyon.fr/storage/'. $user->avatar_url : '/assets/img/banner-8.jpg' }}"
+                                    src="{{ $user->avatar_url ? env('MANAGER_URL') .'/storage/'. $user->avatar_url : '/assets/img/banner-8.webp' }}"
                                 />
                             </div>
                         </div>
@@ -79,59 +79,70 @@
                                 {{ $user->name }}
                             </h2>
                         </div>
+                        <ul class="align-self-center mb-2">
+                            @if($user->tel)
+                                <li>
+                                    <a href="tel:+33{{ $user->tel }}">
+                                    <span class="text-primary">
+                                        +33 {{ $user->tel }}
+                                    </span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if($user->email)
+                                <li>
+                                    <a href="mailto:{{ $user->email }}" target="blank">
+                                    <span class="text-primary">
+                                        {{ $user->email }}
+                                    </span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if($user->website)
+                                <li>
+                                    <a href="https://{{ $user->website }}" target="blank">
+                                    <span class="text-primary">
+                                        {{ $user->website }}
+                                    </span>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                        <div class="flex">
+                            @if($user->instagram_link)
+                                <a
+                                    href="https://{{ $user->instagram_link }}"
+                                    target="_blank"
+                                    class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-instagram"></i>
+                                </a>
+                            @endif
+                            @if($user->linkedin_link)
+                                <a
+                                    href="https://{{ $user->linkedin_link }}"
+                                    target="_blank"
+                                    class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-linkedin"></i>
+                                </a>
+                            @endif
+                            @if($user->facebook_link)
+                                <a
+                                    href="https://{{ $user->facebook_link }}"
+                                    target="_blank"
+                                    class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                                >
+                                    <i class="bx bxl-facebook-square"></i>
+                                </a>
+                            @endif
+                        </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
                             <div class="w-4/5">
                                 {!! $user->description !!}
                             </div>
                         </div>
-                        {{--<div class="flex items-center pt-3 pb-8">
-                            <x-frontend.disciplines.discipline-rating :discipline="$user"/>
-                        </div>--}}
                     </div>
-                    {{--<div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Instructor:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            {{ $user->prof->name }}
-                        </p>
-                    </div>--}}
-                    @if($user->is_for_children || $user->is_for_adults)
-                        <div class="flex pb-5">
-                            <p class="font-hk text-secondary">
-                                @if($user->is_for_children && $user->is_for_adults)
-                                    {{ __('For children and adults') }}
-                                @elseif($user->is_for_children)
-                                    {{ __('For children only') }}
-                                @elseif($user->is_for_adults)
-                                    {{ __('For adults only') }}
-                                @endif
-                            </p>
-                        </div>
-                    @endif
-                    <div class="flex pb-5">
-                        <p class="font-hk text-secondary">{{ __('Next course:') }}</p>
-                        <p class="font-hkbold pl-3 text-primary">
-                            @if(isset($event) && $event)
-                                {{ \App\Repositories\Utils::formatDateTime($event->start) }}
-                                ({{ \App\Repositories\Utils::delay($event->start) }})
-                            @else
-                                {{ __('No next course') }}
-                            @endif
-                        </p>
-                    </div>
-                    {{--<div class="flex pb-5">
-                        <p class="font-hk text-secondary">
-                            <span class="pr-2">Tags:</span>
-                            @if(!$user->tag()->first())
-                                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                    {{ __('No tags') }}
-                                </span>
-                            @else
-                                @foreach($user->tag as $tag)
-                                    <x-frontend.disciplines.tags :tag="$tag"/>
-                                @endforeach
-                            @endif
-                        </p>
-                    </div>--}}
                 </div>
             </div>
 

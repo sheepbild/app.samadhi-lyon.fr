@@ -1,5 +1,9 @@
 @props(['discipline'])
 <div id="calendar"></div>
+<div id="loading-calendar" style="display:flex;">
+    <img src="/assets/img/loading.gif" alt="">
+    <span class="mt-8 ml-3">Chargement du calendrier</span>
+</div>
 @push('scripts')
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
     <script type="module">
@@ -71,9 +75,17 @@
             const date = new Date();
             fetchEvents().then(function(events) {
                 const calendar = new FullCalendar.Calendar(calendarEl, {
+                    loading: function( isLoading, view ) {
+                        if(isLoading) {// isLoading gives boolean value
+                            $('#loading-calendar').css('display:flex');
+                        } else {
+                            $('#loading-calendar').css('display:none');
+                        }
+                    },
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
-                    initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    //initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
+                    initialView: 'dayGridMonth',
                     minTime: '07:00:00',
                     maxTime: '22:00:00',
                     headerToolbar: {
@@ -121,7 +133,6 @@
                             if (time > "22:00:00") {
                                 $(this).parent().remove();
                             }
-                            // console.log($(this).parent());
                         });
                     },
                     eventContent: function (info) {
@@ -136,7 +147,7 @@
                         return {
                             html: `
                                 <div style="overflow: hidden; font-size: 12px; position: relative; cursor: ` + cursor + `;
-                                font-family: 'Inter', sans-serif;">
+                                font-family: 'Inter', sans-serif; overflow:hidden;">
                                 <div> <strong>${title}</strong> </div>
                                 <div>${info.event.start.toLocaleDateString(
                                 "{{ session('calendar-locale') }}",
@@ -166,6 +177,26 @@
                         }
                     },
                     eventClick: function (info) {
+                        if (info.event.extendedProps.is_active && info.event.extendedProps.discipline_type === 'slot') {
+                            let timerInterval;
+                            Swal.fire({
+                                title: "Chargement...",
+                                html: "Merci d'attendre quelques secondes",
+                                timer: 7000,
+                                timerProgressBar: true,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                                willClose: () => {
+                                    clearInterval(timerInterval);
+                                }
+                            }).then((result) => {
+                                /* Read more about handling dismissals below */
+                                if (result.dismiss === Swal.DismissReason.timer) {
+                                    console.log("I was closed by the timer");
+                                }
+                            });
+                        }
                         let places = info.event.extendedProps.places;
                         // Getting the slots
                         generateSlots(info.event.id)
@@ -173,6 +204,7 @@
                                 let slotTimes = slots; // Handle the slots data here
                                 // Extract the time attribute from slotTimes
                                 const inputOptions = slots;
+                                const inputKeys = Object.keys(inputOptions);
                                 if (info.event.extendedProps.is_active && info.event.extendedProps.discipline_type === 'slot') {
                                     //Calendar with inputs
                                     Swal.fire({
@@ -182,31 +214,56 @@
                                         ${info.event.extendedProps.duration_class}`,
                                         input: 'select',
                                         inputOptions: inputOptions,
+                                        inputValue: inputKeys.find(Boolean),
                                         showDenyButton: true,
                                         inputPlaceholder: "{{ __('Select an available hour slot') }}",
                                         denyButtonColor: "#5D7074",
                                         confirmButtonColor: "#B57467",
-                                        denyButtonText: "{{ __('See class details') }}",
-                                        confirmButtonText: "{{ __('Make a reservation') }}",
+                                        @if(auth()->check())
+                                            confirmButtonText: "{{ __('Make a reservation') }}",
+                                        @else
+                                            confirmButtonText: "{{ __('Oui, se connecter') }}",
+                                        @endif
+                                        @if(!str_contains(request()->route()->getName(), 'show'))
+                                            denyButtonText: "{{ __('See therapy details') }}",
+                                            showDenyButton:true,
+                                        @else
+                                            showDenyButton:false,
+                                        @endif
                                     }).then((result) => {
                                         if (result.isConfirmed) {
-                                            add_to_cart(info.event._def.publicId, result.value)
-                                                .then(function (slots) {
-                                                    toastr.success("Réservation effectuée avec succès !", "Succès !", {
-                                                        timeOut: "3000", closeButton: !0
+                                            @if(auth()->check())
+                                                let timerInterval;
+                                                Swal.fire({
+                                                    title: "Chargement...",
+                                                    html: "Merci d'attendre quelques secondes",
+                                                    timer: 5000,
+                                                    timerProgressBar: true,
+                                                    didOpen: () => {
+                                                        Swal.showLoading();
+                                                    },
+                                                    willClose: () => {
+                                                        clearInterval(timerInterval);
+                                                    }
+                                                }).then((result) => {});
+                                                add_to_cart(info.event._def.publicId, result.value)
+                                                    .then(function (slots) {
+                                                        toastr.success("Réservation effectuée avec succès !", "Succès !", {
+                                                            timeOut: "3000", closeButton: !0
+                                                        });
+                                                        refreshEvents(calendar);
+                                                    })
+                                                    .catch(function (error) {
+                                                        console.error('Error fetching slots:', error);
+                                                        toastr.error("Une erreur a été détectée.", "Impossible de réserver !", {
+                                                            timeOut: "3000", closeButton: !0
+                                                        });
                                                     });
-                                                    refreshEvents(calendar);
-                                                })
-                                                .catch(function (error) {
-                                                    console.error('Error fetching slots:', error);
-                                                });
-                                            //window.open('/cart?modele=' + modelId  +'&start='+ startTimeStamp + '&end=' + endTimeStamp , "_blank")
+                                            @else
+                                                document.location.href = '{{ route('login') }}';
+                                            @endif
                                         }
-                                        if (result.isDenied) { //Book
-                                            // Accessing the properties of the `info` variable
-                                            console.log(info.event._def);
-                                            // Create an url to go to their respective class using php
-                                            // Redirecting to the cart page with modelId
+                                        if (result.isDenied) {
                                             window.open(info.event.extendedProps.class_url + "_blank")
                                         }
                                     });

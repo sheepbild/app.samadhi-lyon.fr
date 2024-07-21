@@ -17,10 +17,13 @@ class HomeController extends Controller
     {
         session()->put('link', 'home');
 
+        $settings = \App\Models\Setting::where('key', 'samadhi')->first();
+
         return view('index', [
             'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
             'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
             'categories' => TherapieCategorie::all(),
+            'settings' => $settings
         ]);
     }
 

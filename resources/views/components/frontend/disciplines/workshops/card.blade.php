@@ -1,6 +1,6 @@
 @props(['obj'])
 <div class="relative h-56 bg-cover bg-left bg-no-repeat sm:h-80 sm:bg-center lg:h-68"
-     style="background-image:url({{ $obj->image ? 'https://manager.samadhi-lyon.fr/storage/'. $obj->image : '/assets/img/banner-2.jpg' }}); background-position:{{ $obj->bg_position }};">
+     style="background-image:url({{ $obj->image ? env('MANAGER_URL') .'/storage/'. $obj->image : '/assets/img/banner-2.jpg' }}); background-position:{{ $obj->bg_position }};">
     <div class="absolute inset-0 px-6 py-14 md:px-10" style="background-color:rgba(255,255,255,0.3)">
         <h3
             class="font-hk text-xl font-semibold text-primary sm:text-2xl md:text-3xl"

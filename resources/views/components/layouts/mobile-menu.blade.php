@@ -1,9 +1,9 @@
 <div
-    class="pointer-events-none fixed inset-x-0 z-50 pt-20 opacity-0 transition-all md:top-28"
+    class="pointer-events-none fixed inset-x-0 z-50 pt-20 opacity-0 transition-all md:top-28" style="height:60vh; overflow-y: scroll;"
     :class="{ 'opacity-100 pointer-events-auto': mobileMenu }"
 >
     <div
-        class="absolute left-0 top-0 z-40 w-full bg-white px-6 shadow-sm sm:w-1/2"
+        class="absolute left-0 top-0 z-40 w-full bg-grey-light px-6 shadow-sm sm:w-1/2"
     >
         <a
             href="/"
@@ -56,7 +56,6 @@
                             :class="isAccordion1Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
                         ></i>
                         <a
-                            href="{{ route('yoga_classes.index') }}"
                             class="font-hk font-medium transition-colors"
                             :class="isAccordion1Open ? 'text-primary' : 'text-grey-darkest'"
                         >{{ __('Current Classes') }}</a
@@ -66,14 +65,14 @@
                         class="pl-12 transition-all"
                         :class="isAccordion1Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                     >
-                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events') as $yoga)
+                        @foreach(App\Models\Yoga::whereNull('desactivated_at')->get()->sortByDesc('auto_following_events')->take('15') as $yoga)
                             <a
                                 href="{{ route('yoga_classes.show', $yoga->id) }}"
                                 class="mt-2 block font-hk font-medium text-secondary"
                             >
                                 {{ $yoga->title }}
                                 @if($yoga->auto_following_events)
-                                    <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                    <span class="inline-flex items-center bg-grey-light rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                         {{ $yoga->auto_following_events }}
                                     </span>
                                 @endif
@@ -95,8 +94,7 @@
                             :class="isAccordion2Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
                         ></i>
                         <a
-                            href="{{ route('yoga_classes.index') }}"
-                            class="font-hk font-medium transition-colors"
+                            class="font-hk font-medium transition-colors inline-flex"
                             :class="isAccordion2Open ? 'text-primary' : 'text-grey-darkest'"
                         >
                             <span style="color:#e5c74d;">
@@ -116,7 +114,7 @@
                             >
                                 {{ $yoga->title }}
                                 @if($yoga->auto_following_participants)
-                                    <span class="inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                    <span class="inline-flex items-center bg-grey-light rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
                                         {{ $yoga->auto_following_participants }}
                                     </span>
                                 @endif
@@ -129,7 +127,7 @@
 
 
         <div
-            class="block w-full border-b border-grey-dark py-3"
+            class="block w-full py-3"
             x-data="{
                 isParentAccordion2Open: false
             }"
@@ -158,29 +156,28 @@
                     @if($cat->therapies->count())
                         <div
                             x-data="{
-                            isAccordion{{ $cat->id }}Open: false
+                            isAccordionCat{{ $cat->id }}Open: false
                         }"
                         >
                             <div
                                 class="flex items-center pt-3"
-                                @click="isAccordion{{ $cat->id }}Open = !isAccordion{{ $cat->id }}Open"
+                                @click="isAccordionCat{{ $cat->id }}Open = !isAccordionCat{{ $cat->id }}Open"
                             >
                                 <i
                                     class="bx pr-3 text-xl transition-colors"
-                                    :class="isAccordion{{ $cat->id }}Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
+                                    :class="isAccordionCat{{ $cat->id }}Open ? 'bx-chevron-down text-secondary' : 'bx-chevron-right text-grey-darkest'"
                                 ></i>
                                 <a
-                                    href="{{ route('yoga_classes.index') }}"
                                     class="font-hk font-medium transition-colors"
-                                    :class="isAccordion{{ $cat->id }}Open ? 'text-primary' : 'text-grey-darkest'"
+                                    :class="isAccordionCat{{ $cat->id }}Open ? 'text-primary' : 'text-grey-darkest'"
                                 >{{ $cat->title }}</a
                                 >
                             </div>
                             <div
                                 class="pl-12 transition-all"
-                                :class="isAccordion{{ $cat->id }}Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
+                                :class="isAccordionCat{{ $cat->id }}Open ? 'max-h-infinite' : 'max-h-0 overflow-hidden'"
                             >
-                                @foreach($cat->therapies->whereNull('desactivated_at')->take(3) as $therapy)
+                                @foreach($cat->therapies->whereNull('desactivated_at')->take(10) as $therapy)
                                     <a
                                         href="{{ route('therapies.show', $therapy->id) }}"
                                         class="mt-2 block font-hk font-medium text-secondary"
@@ -196,7 +193,7 @@
         </div>
         <a
             href="{{ route('trainings.index') }}"
-            class="block border-b-2 @if(session()->get('link') == 'trainings') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+            class="block border-b border-grey-dark {{--@if(session()->get('link') == 'trainings') border-primary text-primary font-bold @else border-white text-secondary @endif--}} px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
         ></a
         >
         <a
@@ -254,93 +251,3 @@
         </div>
     </div>
 </div>--}}
-
-<div
-    class="pointer-events-none absolute inset-x-0 z-50 opacity-0"
-    :class="{ 'opacity-100 pointer-events-auto': mobileCart }"
->
-    <div
-        class="absolute right-0 top-0 z-10 w-full rounded bg-white px-6 py-6 shadow-sm sm:w-1/2"
-    >
-        <div
-            class="flex items-center justify-between border-b border-grey-dark pb-2"
-        >
-            <div class="flex items-center">
-                <i
-                    class="bx bx-x mr-2 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                ></i>
-                <div class="mx-0 flex h-20 w-20 items-center justify-center rounded">
-                    <div
-                        class="mx-auto h-16 w-16 bg-cover bg-center bg-no-repeat"
-                        {{--style="background-image: url(/assets/img/unlicensed/backpack-1.png)"--}}
-                    ></div>
-                </div>
-                <div class="pl-2">
-          <span class="block font-hk text-base text-grey-darkest"
-          >Winter Bag</span
-          >
-                    <span class="mt-2 font-hk text-base text-secondary">$19</span>
-                </div>
-            </div>
-            <div class="flex items-center pl-3">
-        <span
-            class="flex h-6 w-6 items-center justify-center rounded-full border border-primary"
-        ><i class="bx bx-minus text-primary"></i
-            ></span>
-                <span class="font-hkbold block px-2 text-lg text-primary">1</span>
-                <span
-                    class="flex h-6 w-6 items-center justify-center rounded-full border border-primary"
-                ><i class="bx bx-plus text-primary"></i
-                    ></span>
-            </div>
-        </div>
-        <div
-            class="flex items-center justify-between border-b border-grey-dark pb-2"
-        >
-            <div class="flex items-center">
-                <i
-                    class="bx bx-x mr-2 cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
-                ></i>
-                <div class="mx-0 flex h-20 w-20 items-center justify-center rounded">
-                    <div
-                        class="mx-auto h-16 w-16 bg-cover bg-center bg-no-repeat"
-                        {{--style="background-image: url(/assets/img/unlicensed/backpack-1.png)"--}}
-                    ></div>
-                </div>
-                <div class="pl-2">
-          <span class="block font-hk text-base text-grey-darkest"
-          >Winter Bag</span
-          >
-                    <span class="mt-2 font-hk text-base text-secondary">$19</span>
-                </div>
-            </div>
-            <div class="flex items-center pl-3">
-        <span
-            class="flex h-6 w-6 items-center justify-center rounded-full border border-primary"
-        ><i class="bx bx-minus text-primary"></i
-            ></span>
-                <span class="font-hkbold block px-2 text-lg text-primary">1</span>
-                <span
-                    class="flex h-6 w-6 items-center justify-center rounded-full border border-primary"
-                ><i class="bx bx-plus text-primary"></i
-                    ></span>
-            </div>
-        </div>
-        <div class="flex justify-between pt-4">
-            <span class="font-hkbold text-lg text-secondary">Total</span>
-            <span class="font-hkbold text-lg text-secondary">$38</span>
-        </div>
-        <button
-            type="submit"
-            class="btn btn-primary mt-5 w-full"
-            aria-label="Login button"
-        >
-            Checkout
-        </button>
-        <a
-            href="/cart"
-            class="mt-4 block pl-3 text-center font-hk text-secondary underline md:text-lg"
-        >Go to cart page</a
-        >
-    </div>
-</div>

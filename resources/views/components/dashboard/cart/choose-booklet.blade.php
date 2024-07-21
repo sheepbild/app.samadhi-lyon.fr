@@ -9,8 +9,9 @@
     <p class="pt-2 font-hk text-secondary">
         Récapitulatif de votre commande et des carnets à débiter
     </p>
+    @php $ok = true; @endphp
     @foreach($booklets_needed as $b_title => $b)
-        @php $ub = $booklets_active->get($b_title) @endphp
+        @php $ub = $booklets_active->get($b_title); @endphp
         <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5 {{ !$ub ? 'bg-primary-lightest' : '' }}">
             <h1 class="text-primary py-2 text-lg">{{ $b_title }}</h1>
             <div class="flex justify-between border-t border-grey-dark py-2 booklet-item">
@@ -25,7 +26,7 @@
                 </div>
                 <div class="flex items-center">
                     <label class="ml-3 font-hk text-primary" for="">
-                        - {{ $b }}
+                        -{{ $b }}
                     </label>
                 </div>
             </div>
@@ -45,7 +46,7 @@
                         @endif
                         {{ $total }}
                         @php
-                            if($total)
+                            if($total < 0)
                                 $ok = false;
                         @endphp &nbsp;
                         @if($total < 0)
@@ -60,7 +61,7 @@
     @endforeach
     <div class="flex flex-col items-center justify-between pt-8 sm:flex-row sm:pt-12">
         @if(str_contains(url()->current(), 'step'))
-            <a href="/cart" class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0">
+            <a href="/cart/step_1" class="group mb-3 flex items-center font-hk text-sm text-secondary transition-colors hover:text-primary group-hover:font-bold sm:mb-0">
                 <i
                     class="bx bx-chevron-left -mb-1 pr-2 text-2xl text-secondary transition-colors group-hover:text-primary">
                 </i>
@@ -68,10 +69,11 @@
             </a>
         @endif
         @if($ok)
+            <input type="hidden" name="consume_booklets" value="true">
             <button type="submit" id="submit-button" class="btn btn-primary">{{ __('Valider la réservation') }}</button>
         @else
             <input type="hidden" name="pay_cart" value="true">
-            <button type="submit" id="submit-button" class="btn btn-primary">{{ __('Proceed with payment') }}</button>
+            <button type="submit" id="submit-button" class="btn btn-primary">{{ __('Acheter les carnets manquants') }}</button>
         @endif
     </div>
 </form>

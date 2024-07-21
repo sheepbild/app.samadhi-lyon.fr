@@ -11,6 +11,7 @@ use App\Models\Slot;
 use App\Models\User;
 use App\Models\UserBooklet;
 use App\Models\Yoga;
+use Exception;
 use Illuminate\Support\Carbon;
 
 class CartRepository {
@@ -43,6 +44,18 @@ class CartRepository {
         return $booklets;
     }
 
+    public static function getCartBookletNeededDetails() {
+        $booklets = [];
+        foreach(auth()->user()->pendingCarts as $cart) {
+            if($cart->event->discipline->booklets->first())
+                $booklets[$cart->event->discipline->title][] = $cart;
+            else
+                $booklets[__('Yoga Booklet')][] = $cart;
+        }
+
+        return $booklets;
+    }
+
     public function setup_booklet_map($booklet) {
         $divisor = $booklet->sessions_nb;
         $count = intdiv($this->num, $divisor);
@@ -62,6 +75,8 @@ class CartRepository {
     }
 
     public function getCartBookletSelection() {
+        $booklets = [];
+
         foreach($this->getActiveUserBookletSelection() as $selection) {
             $booklets[$selection['title']] = Booklet::where('object_type', $selection['object_type'])->where('company', $selection['company'])
                 ->whereNull('desactivated_at')
@@ -138,14 +153,36 @@ class CartRepository {
                     ->where('object_type', $object_type)
                     ->where('company', $company)
                     ->whereNull('desactivated_at')
-                    ->get();
+                    ->get()
+                    ->map(function($b) {
+                        if($b->using_nb) {
+                            $used = auth()->user() ? auth()->user()->active_user_booklets->where('booklet_id', $b->id)->count() : 0;
+
+                            if($used >= $b->using_nb) {
+                                return;
+                            }
+                        }
+                        return $b;
+                    });
             } else {
                 $bk = Booklet::where('type', $type)
                     ->where('object_type', $object_type)
                     ->where('company', $company)
                     ->whereNull('desactivated_at')
-                    ->get();
+                    ->get()
+                    ->map(function($b) {
+                        if($b->using_nb) {
+                            $used = auth()->user() ? auth()->user()->active_user_booklets->where('booklet_id', $b->id)->count() : 0;
+
+                            if($used >= $b->using_nb) {
+                                return;
+                            }
+                        }
+                        return $b;
+                    });
             }
+
+            $bk = $bk->whereNotNull();
 
             return [$title => [
                 'title' => $title,
@@ -182,7 +219,7 @@ class CartRepository {
     }
 
     public function store(int $event_id){
-        if($cart = Cart::where('event_id', $event_id)->first()) {
+        if($cart = Cart::where('event_id', $event_id)->where('user_id', auth()->user()->id)->first()) {
             if($cart->status == 'cancel') {
                 $cart->update([
                     'status' => 'new'
@@ -193,7 +230,7 @@ class CartRepository {
         } else {
             Cart::create([
                 'event_id' => $event_id,
-                'user_id' => auth()->id(),
+                'user_id' => auth()->user()->id,
                 'status' => 'new',
             ]);
         }
@@ -206,7 +243,7 @@ class CartRepository {
 
         $start = Carbon::parse($timestamp);
         $end = clone $start;
-        list($hours, $minutes) = explode(':', $slot->discipline->duree_seance);
+        list($hours, $minutes) = explode(':', $slot->discipline->duration);
         $end->addHours($hours)->addMinutes($minutes);
 
         $event = Event::create([
@@ -236,65 +273,69 @@ class CartRepository {
         // If there's only one time interval
         if ($event->start == $start->format('Y-m-d H:i:s') && $event->end == $end->format('Y-m-d H:i:s')){
             $event->delete();
-        }
+        } else {
+            list($hours, $minutes) = explode(':', $event->discipline->duration);
+            $end_extended = clone $end;
+            $end_extended->addHours($hours)->addMinutes($minutes);
+            $start_extended = clone $start;
+            $start_extended->subHours($hours)->subMinutes($minutes);
 
-        list($hours, $minutes) = explode(':', $event->discipline->duree_seance);
-        $end_extended = clone $end;
-        $end_extended->addHours($hours)->addMinutes($minutes);
-        $start_extended = clone $start;
-        $start_extended->subHours($hours)->subMinutes($minutes);
+            // If the first slot is picked
+            if ($event->start == $start->format('Y-m-d H:i:s')){
+                // Updating
+                if($end_extended > $event->end) {
+                    $event->delete();
+                } else {
+                    $event->update([
+                        'start' => $end->format('Y-m-d H:i:s'),
+                        'start_time' => $end->format('H:i:s'),
+                        'source' => 'réservation on client side - cut the start'
+                    ]);
+                }
+            }
+            // If the last slot is picked
+            else if ($event->end == $end->format('Y-m-d H:i:s')){
+                // Updating
+                if($start_extended < $event->start) {
+                    $event->delete();
+                } else {
+                    $event->update([
+                        'end' => $start->format('Y-m-d H:i:s'),
+                        'end_time' => $start->format('H:i:s'),
+                        'source' => 'réservation on client side - cut the end'
+                    ]);
+                }
+            } else { // If an intermediate slot is picked
+                //Creating other half
+                if($end_extended > $event->end) {
+                    $event->delete();
+                } else {
+                    Event::create([
+                        'place_id' => $event->place_id,
+                        'discipline_id' => $event->discipline_id,
+                        'user_id' => $event->user_id,
+                        'discipline_type' => 'slot',
+                        'date' => $event->date,
+                        'start_time' => $end->format('H:i:s'),
+                        'end_time' => $event->end_time,
+                        'start' => $end->format('Y-m-d H:i:s'),
+                        'end' => $event->end,
+                        'participants' => 0,
+                        'presents' => 0,
+                        'participants_max' => 1,
+                        'source' => 'réservation on client side - cut the slot in 2 (creation)'
+                    ]);
+                }
 
-        // If the first slot is picked
-        if ($event->start == $start->format('Y-m-d H:i:s')){
-            // Updating
-            if($end_extended > $event->end) {
-                $event->delete();
-            } else {
-                $event->update([
-                    'start' => $end->format('Y-m-d H:i:s'),
-                    'start_time' => $end->format('H:i:s')
-                ]);
-            }
-        }
-        // If the last slot is picked
-        else if ($event->end == $end->format('Y-m-d H:i:s')){
-            // Updating
-            if($start_extended < $event->start) {
-                $event->delete();
-            } else {
-                $event->update([
-                    'end' => $start->format('Y-m-d H:i:s'),
-                    'end_time' => $start->format('H:i:s')
-                ]);
-            }
-        } else { // If an intermediate slot is picked
-            //Creating other half
-            if($end_extended > $event->end) {
-                $event->delete();
-            } else {
-                Event::create([
-                    'place_id' => $event->place_id,
-                    'discipline_id' => $event->discipline_id,
-                    'user_id' => $event->user_id,
-                    'discipline_type' => 'slot',
-                    'date' => $event->date,
-                    'start_time' => $end->format('H:i:s'),
-                    'end_time' => $event->end_time,
-                    'start' => $end->format('Y-m-d H:i:s'),
-                    'end' => $event->end,
-                    'participants' => 0,
-                    'presents' => 0,
-                    'participants_max' => 1,
-                ]);
-            }
-
-            if($start_extended < $event->start) {
-                $event->delete();
-            } else {
-                $event->update([
-                    'end' => $start->format('Y-m-d H:i:s'),
-                    'end_time' => $start->format('H:i:s')
-                ]);
+                if($start_extended < $event->start) {
+                    $event->delete();
+                } else {
+                    $event->update([
+                        'end' => $start->format('Y-m-d H:i:s'),
+                        'end_time' => $start->format('H:i:s'),
+                        'source' => 'réservation on client side - cut the slot in 2 (end)'
+                    ]);
+                }
             }
         }
     }
@@ -343,28 +384,28 @@ class CartRepository {
 
     public function reservationTherapie(Event $event){
         try {
-            auth()->user()->reservation()->create([
+            Reservation::create([
                 'discipline_id' => $event->discipline_id,
                 'discipline_type' => 'therapie',
                 'event_id' => $event->id,
+                'student_id' => auth()->user()->id,
+                'paye_prof' => 1,
                 'has_participated' => 0,
-                'source' => 'frontend'
+                'source' => 'frontend - reservation from therapy calendar'
             ]);
-        } catch (\Exception $e){
+        } catch (Exception $e){
             return back()->with('error', __('Could\'nt make the reservation'));
         }
     }
 
-    public function destroyReservation(int $event){
+    public function destroyReservation($reservation){
         try{
-            $reservation = Reservation::where('event_id', $event)->where('student_id', auth()->user()->id)->first();
             $reservation->update([
                 'cancelled_at' => now(),
                 'deleted_at' => now(),
                 'cancelled_by' => auth()->user()->id
             ]);
-            if ($reservation->discipline_type != "therapie") {
-                // Update the user booklet to add the booklet spent on the reservation
+            if ($reservation->event->discipline_type != "therapie") {
                 $user_booklet = UserBooklet::find($reservation->user_booklet_id);
                 $user_booklet->update([
                     'sessions_used' => $user_booklet->sessions_used - 1,

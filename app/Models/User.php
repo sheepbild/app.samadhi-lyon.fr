@@ -87,7 +87,7 @@ class User extends Authenticatable
             "reservations",
             'student_id',
             'event_id'
-        );
+        )->withPivot(['reservations.id','cancelled_at']);
     }
 
     public function slots(){

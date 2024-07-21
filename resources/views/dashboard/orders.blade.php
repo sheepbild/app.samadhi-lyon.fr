@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="w-1/5 pl-4">
                                         <span class="font-hkbold text-sm uppercase text-secondary"
-                                        >{{ __('Payment method') }}</span
+                                        >{{ __('Achat') }}</span
                                         >
                                     </div>
                                     <div class="w-1/5 pl-4">
@@ -78,10 +78,10 @@
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                         >
-                                            {{ __('Quantity') }}
+                                            {{ __('Achat') }}
                                         </p>
                                         <span class="mt-2 font-hk text-base text-secondary w-1/2 text-center">
-                                            {{ $user_booklet->payment_mode->title }}
+                                            {{ \Carbon\Carbon::parse($user_booklet->paid_at)->format('d/m/Y') }}
                                         </span>
                                     </div>
                                     <div
@@ -104,19 +104,11 @@
                                         >
                                             {{ __('Status') }}
                                         </p>
-                                        @if($user_booklet->sessions_left > 0)
-                                            <span
-                                                class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
-                                            >
-                                                {{ $user_booklet->sessions_left }} / {{ $user_booklet->sessions_total }}
-                                            </span>
-                                        @else
-                                            <span
-                                                class="bg-primary-lightest border border-primary-light px-4 py-3 inline-block rounded font-hk text-primary"
-                                            >
-                                                {{ $user_booklet->sessions_used }} / {{ $user_booklet->sessions_total }}
-                                            </span>
-                                        @endif
+                                        <span
+                                            class="{{ $user_booklet->sessions_left > 0 ? 'bg-v-green-light border-v-green text-v-green' : 'bg-primary-lightest border-primary-light text-primary' }} border px-4 py-3 inline-block rounded font-hk"
+                                        >
+                                            {{ $user_booklet->sessions_left }} / {{ $user_booklet->sessions_total }}
+                                        </span>
                                     </div>
                                     <div
                                         class="pl-4 flex w-full flex-col border-b border-grey-dark text-left pb-4 md:w-1/5 w-2/3 sm:border-b-0 sm:pb-0 md:flex-row md:items-center"
@@ -127,7 +119,7 @@
                                             {{ __('Action') }}
                                         </p>
                                         @if($user_booklet->billing_link)
-                                            <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ 'https://manager.samadhi-lyon.fr/storage/billing/'. $user_booklet->billing_link }}">
+                                            <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ env('MANAGER_URL') .'/storage/billing/'. $user_booklet->billing_link }}">
                                                 <img
                                                     src="/assets/img/icons/hero-arrow-down-tray-o.svg"
                                                     class="h-6 w-6 mx-auto"

@@ -33,132 +33,141 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/', function () { return redirect()->route('home'); });
 
-Route::group(['middleware' => 'isActive'], function () {
-    Route::get('connectas/{id}', [CarryAllController::class, 'connectAs'])->name('users.connectAs');
+Route::middleware(['XssSanitizer'])->group(function () {
+    Route::get('/', function () {
+        return redirect()->route('home');
+    });
 
-    Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
-    Route::put('dashboard/account', [DashboardController::class, 'account_update'])->name('dashboard.account.update');
-    Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
-    Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
-    Route::get('dashboard/family', [DashboardController::class, 'family'])->name('dashboard.family');
-    // Dashboard
-    Route::post('dashboard/{reservation:id}/cancel', [DashboardController::class, 'cancel'])
-        ->name('dashboard.remove.reservation');
-    // Cart
-    Route::get('/cart/step_1', [CartController::class, 'step_1'])->name('cart.step_1');
+    Route::group(['middleware' => 'isActive'], function () {
+        Route::get('connectas/{id}', [CarryAllController::class, 'connectAs'])->name('users.connectAs');
 
-    Route::get('/cart/step_2', [CartController::class, 'step_2'])
-        ->name('cart.step_2');
+        Route::get('dashboard/account', [DashboardController::class, 'account'])->name('dashboard.account');
+        Route::put('dashboard/account', [DashboardController::class, 'account_update'])->name('dashboard.account.update');
+        Route::get('dashboard/history', [DashboardController::class, 'history'])->name('dashboard.history');
+        Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
+        Route::get('dashboard/family', [DashboardController::class, 'family'])->name('dashboard.family');
+        // Dashboard
+        Route::post('dashboard/{reservation:id}/cancel', [DashboardController::class, 'cancel'])
+            ->name('dashboard.remove.reservation');
+        // Cart
+        Route::get('/cart/step_1', [CartController::class, 'step_1'])->name('cart.step_1');
 
-    Route::get('/cart/step_3', [CartController::class, 'step_3'])
-        ->name('cart.step_3');
+        Route::get('/cart/step_2', [CartController::class, 'step_2'])
+            ->name('cart.step_2');
 
-    Route::get('/cart/buy_booklets/{mode}', [CartController::class, 'buy_booklets'])
+        Route::get('/cart/step_3', [CartController::class, 'step_3'])
+            ->name('cart.step_3');
+
+        Route::post('/cart/update_customer_info', [CartController::class, 'update_customer'])
+            ->name('cart.update_customer_info');
+
+        Route::get('/cart/payment_success/{mode}', [CartController::class, 'payment_success'])
+            ->name('cart.payment_success');
+        Route::get('/cart/payment/cancel', [CartController::class, 'payment_cancel'])
+            ->name('cart.payment.cancel');
+
+        Route::post('/cart/checkout/{mode?}', [CartController::class, 'checkout'])
+            ->name('cart.checkout');
+
+        Route::post('cart/{user:id}/reservation', [CartController::class, 'reservation'])
+            ->name('cart.booklet.reservation');
+
+        Route::post('cart/{cart:id}/cancel', [CartController::class, 'cancel'])
+            ->name('cancel.order');
+
+        Route::post('cart/{cart:id}/delete', [CartController::class, 'destroy'])
+            ->name('delete.order');
+    });
+
+    Route::get('/', function () {
+        return redirect(route('home'));
+    });
+
+    Route::get('/home', function () {
+        return redirect(route('home'));
+    });
+
+    Route::get('/cart/buy_booklets/{mode?}', [CartController::class, 'buy_booklets'])
         ->name('cart.buy_booklets');
 
-    Route::post('/cart/update_customer_info', [CartController::class, 'update_customer'])
-        ->name('cart.update_customer_info');
+    Route::get('test', [CarryAllController::class, 'test'])->name('test');
+    Route::get('/', [HomeController::class, 'index'])->name('home');
 
-    Route::get('/cart/payment/success', [CartController::class, 'payment_success'])
-        ->name('cart.payment.success');
-    Route::get('/cart/payment/cancel', [CartController::class, 'payment_cancel'])
-        ->name('cart.payment.cancel');
+    Route::get('about', [HomeController::class, 'about'])->name('about');
 
-    Route::post('/cart/checkout/{mode}', [CartController::class, 'checkout'])
-        ->name('cart.checkout');
+    Route::post('events/generate_slots/{event_id}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
+    Route::post('events/add_to_cart', [CartController::class, 'add_to_cart'])->name('events.add_to_cart');
+    Route::post('events/add_slot_to_cart', [CartController::class, 'add_slot_to_cart'])->name('events.add_slot_to_cart');
+    Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('therapies.get_events');
+    Route::post('events/get_events', [EventController::class, 'get_events'])->name('events.get_events');
+    Route::post('cart/update_pending_cart', [CartController::class, 'update_pending_cart'])->name('cart.update_pending_cart');
 
-    Route::post('cart/{user:id}/reservation', [CartController::class, 'reservation'])
-        ->name('cart.booklet.reservation');
+    Route::get('professionnels/{user:id}', [ProfessionnelController::class, 'show'])->name('professionnels.show');
 
-    Route::post('cart/{cart:id}/cancel', [CartController::class, 'cancel'])
-        ->name('cancel.order');
+    Route::get('events/{event:id}', [EventController::class, 'show'])->name('event.show');
 
-    Route::post('cart/{cart:id}/delete', [CartController::class, 'destroy'])
-        ->name('delete.order');
+    Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
+    Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
+
+    Route::get('therapies', [TherapiesController::class, 'index'])->name('therapies.index');
+    Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+
+    Route::get('trainings', [TrainingController::class, 'index'])->name('trainings.index');
+    Route::get('trainings/{training:id}', [TrainingController::class, 'show'])->name('trainings.show');
+
+    Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
+    Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name('workshops.show');
+
+    Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
+    Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
+
+
+    /******* CALENDAR ROUTES *******/
+    Route::get('calendar/{yoga_class:id}', [EventController::class, 'index'])->name('calendar');
+    Route::get('calendar/{workshop:id}', [EventController::class, 'index'])->name('calendar');
+    Route::get('calendar/{training:id}', [EventController::class, 'index'])->name('calendar');
+
+
+    /******* SETTING ROUTES *******/
+    Route::middleware('guest')->group(function () {
+        Route::get('login', Login::class)
+            ->name('login');
+
+        Route::get('register', Register::class)
+            ->name('register');
+    });
+
+    Route::get('password/reset', Email::class)
+        ->name('password.request');
+
+    Route::get('password/set/{token}', Set::class)
+        ->name('password.set');
+
+    Route::get('password/reset/{token}', Reset::class)
+        ->name('password.reset');
+
+    Route::middleware('auth')->group(function () {
+        Route::get('email/verify', Verify::class)
+            ->middleware('throttle:6,1')
+            ->name('verification.notice');
+
+        Route::get('password/confirm', Confirm::class)
+            ->name('password.confirm');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::get('email/verify/{id}/{hash}', EmailVerificationController::class)
+            ->middleware('signed')
+            ->name('verification.verify');
+
+        Route::post('logout', LogoutController::class)
+            ->name('logout');
+    });
+
+    Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch');
+
+    /******* TEST ROUTES *******/
+    // Calendar
+    Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');
 });
-Route::get('/', function () {
-    if(Auth::guest())return view('auth.login');
-    else return redirect(route('home'));
-});
-
-Route::get('test', [CarryAllController::class, 'test'])->name('test');
-Route::get('/', [HomeController::class, 'index'])->name('home');
-
-Route::get('about', [HomeController::class, 'about'])->name('about');
-
-Route::post('events/generate_slots/{event_id}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
-Route::post('events/add_to_cart', [CartController::class, 'add_to_cart'])->name('events.add_to_cart');
-Route::post('events/add_slot_to_cart', [CartController::class, 'add_slot_to_cart'])->name('events.add_slot_to_cart');
-Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('therapies.get_events');
-Route::post('events/get_events', [EventController::class, 'get_events'])->name('events.get_events');
-Route::post('cart/update_pending_cart', [CartController::class, 'update_pending_cart'])->name('cart.update_pending_cart');
-
-Route::get('professionnels/{user:id}', [ProfessionnelController::class, 'show'])->name('professionnels.show');
-
-Route::get('events/{event:id}', [EventController::class, 'show'])->name('event.show');
-
-Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
-Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
-
-Route::get('therapies', [TherapiesController::class, 'index'])->name('therapies.index');
-Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
-
-Route::get('trainings', [TrainingController::class, 'index'])->name('trainings.index');
-Route::get('trainings/{training:id}', [TrainingController::class, 'show'])->name('trainings.show');
-
-Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
-Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name('workshops.show');
-
-Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
-Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);
-
-
-/******* CALENDAR ROUTES *******/
-Route::get('calendar/{yoga_class:id}', [EventController::class, 'index'])->name('calendar');
-Route::get('calendar/{workshop:id}', [EventController::class, 'index'])->name('calendar');
-Route::get('calendar/{training:id}', [EventController::class, 'index'])->name('calendar');
-
-
-/******* SETTING ROUTES *******/
-Route::middleware('guest')->group(function () {
-    Route::get('login', Login::class)
-        ->name('login');
-
-    Route::get('register', Register::class)
-        ->name('register');
-});
-
-Route::get('password/reset', Email::class)
-    ->name('password.request');
-
-Route::get('password/set/{token}', Set::class)
-    ->name('password.set');
-
-Route::get('password/reset/{token}', Reset::class)
-    ->name('password.reset');
-
-Route::middleware('auth')->group(function () {
-    Route::get('email/verify', Verify::class)
-        ->middleware('throttle:6,1')
-        ->name('verification.notice');
-
-    Route::get('password/confirm', Confirm::class)
-        ->name('password.confirm');
-});
-
-Route::middleware('auth')->group(function () {
-    Route::get('email/verify/{id}/{hash}', EmailVerificationController::class)
-        ->middleware('signed')
-        ->name('verification.verify');
-
-    Route::post('logout', LogoutController::class)
-        ->name('logout');
-});
-
-Route::post('lang/switch', [LangController::class, 'switch'])->name('lang.switch');
-
-/******* TEST ROUTES *******/
-// Calendar
-Route::view('/calendar-thomas', 'calendar-thomas')->name('calendar-thomas');

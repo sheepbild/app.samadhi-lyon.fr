@@ -29,6 +29,10 @@ class Event extends Model
         }
     }
 
+    public function prof(){
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function yoga(){
         return $this->belongsTo(Yoga::class, 'discipline_id');
 //            ->where('discipline_type','yoga');

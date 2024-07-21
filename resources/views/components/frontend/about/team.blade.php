@@ -15,11 +15,21 @@
                 >
                     <div
                         class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                        style="background-image:url({{ $user->avatar_url ? 'https://manager.samadhi-lyon.fr/storage/' .$user->avatar_url : '/assets/img/banner-8.jpg' }})"
+                        style="background-image:url({{ $user->avatar_url ? env('MANAGER_URL') .'/storage/' .$user->avatar_url : '/assets/img/banner-8.webp' }})"
                     >
                         <div
                             class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"
                         >
+                            <a
+                                href="{{ route('professionnels.show', $user->id) }}"
+                                class="mr-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-v-blue-dark transition-colors hover:text-primary"
+                            >
+                                <img
+                                    src="/assets/img/icons/hero-eye-o.svg"
+                                    class="h-5 w-5"
+                                    alt="icon cart"
+                                />
+                            </a>
                             @if($user->instagram_link)
                             <a
                                 href="https://{{ $user->instagram_link }}"
@@ -86,7 +96,7 @@
                 >
                     <div
                         class="relative h-80 rounded bg-cover bg-center bg-no-repeat md:h-88 lg:h-68"
-                        style="background-image:url({{ $user->avatar_url ? 'https://manager.samadhi-lyon.fr/storage/' .$user->avatar_url : '/assets/img/banner-8.jpg' }})"
+                        style="background-image:url({{ $user->avatar_url ? env('MANAGER_URL') .'/storage/' .$user->avatar_url : '/assets/img/banner-8.webp' }})"
                     >
                         <div
                             class="bg-gradient-t-team group absolute inset-x-0 bottom-0 z-30 flex items-center justify-center bg-opacity-75 py-12 opacity-0 transition-opacity group-hover:opacity-100"

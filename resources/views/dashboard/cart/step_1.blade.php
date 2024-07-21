@@ -74,9 +74,9 @@
                                                     <div class="aspect-w-1 aspect-h-1 w-full">
                                                         <img
                                                             @if($cart->event->discipline && $cart->event->discipline->image)
-                                                                src="https://manager.samadhi-lyon.fr/storage/{{ $cart->event->discipline->image }}"
+                                                                src="{{ env('MANAGER_URL') .'/storage/'. $cart->event->discipline->image }}"
                                                             @else
-                                                                src="/assets/img/banner-8.jpg"
+                                                                src="/assets/img/banner-8.webp"
                                                             @endif
                                                             alt="Aucune image"
                                                             class="object-cover"
@@ -149,56 +149,18 @@
                         class="flex flex-col pt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
                     >
                         <a href="/" class="btn btn-outline">{{ __('Continue Shopping') }}</a>
-                        <a
-                            class="font-hk text-primary underline mt-5 sm:mt-0"
-                            href="{{ route('cart.buy_booklets') }}"
-                        >
-                            Acheter un nouveau carnet d'offre
-                        </a>
+                        @if(!auth()->user()->pendingCarts->count())
+                            <a
+                                class="font-hk text-primary underline mt-5 sm:mt-0"
+                                href="{{ route('cart.buy_booklets') }}"
+                            >
+                                Acheter un nouveau carnet d'offre
+                            </a>
+                        @endif
                         {{--<a href="/" class="btn btn-primary mt-5 sm:mt-0">Update Cart </a>--}}
                     </div>
                 </div>
-                <div class="mx-auto mt-16 sm:w-2/3 md:w-full lg:mx-0 lg:mt-0 lg:w-1/3">
-                    <div class="bg-grey-light py-8 px-8">
-                        <h4
-                            class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left"
-                        >
-                            {{ __('Cart Total') }}
-                        </h4>
-                        <div class="mb-12 pt-4">
-                            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
-                            <div class="flex justify-between border-b border-grey-darker pb-1">
-                                <span class="font-hk text-secondary">{{ __('Subtotal') }}</span>
-                                <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
-                            </div>
-                            @if(isset($coupon))
-                                <div
-                                    class="flex justify-between border-b border-grey-darker pt-2 pb-1"
-                                >
-                                    <span class="font-hk text-secondary">{{ __('Coupon applied') }}</span>
-                                    <span class="font-hk text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
-                                </div>
-                            @endif
-                            {{--
-                            <div
-                                class="flex justify-between border-b border-grey-darker pt-2 pb-1"
-                            >
-                                <span class="font-hk text-secondary">{{ __('Active booklets') }}</span>
-                                <span class="font-hk text-secondary">{{ \App\Models\Booklet::orderByDesc('title')->first()->title }}</span>
-                            </div>
-                            --}}
-                            <div class="flex justify-between pt-3">
-                                <span class="font-hkbold text-secondary">Total</span>
-                                <span class="font-hkbold text-secondary">{{ \App\Repositories\CartRepository::getCartBookletNeeded()[__('Yoga Booklet')] }} {{ __('Yoga Booklet') }}</span>
-                            </div>
-                        </div>
-                        @if(auth()->user()->pendingCarts->count())
-                            <a href="/cart/step_2" class="btn btn-primary w-full">
-                                {{ __('Proceed to checkout') }}
-                            </a>
-                        @endif
-                    </div>
-                </div>
+                <x-dashboard.item-side-bar></x-dashboard.item-side-bar>
             </div>
         </div>
         <x-login-module></x-login-module>
