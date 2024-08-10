@@ -85,7 +85,7 @@
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
                     //initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
-                    initialView: 'dayGridMonth',
+                    initialView: 'timeGridWeek',
                     minTime: '07:00:00',
                     maxTime: '22:00:00',
                     headerToolbar: {

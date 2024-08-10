@@ -22,12 +22,18 @@ class EventController extends Controller
     public function get_events() {
         $dt = new DateTime();
         $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
-        $allEvents = Event::all()->where('start', '>=', $date)
+        $date1 = $dt->modify('+3 months')->format('Y-m-d H:i:s');
+        $yoga_samadhi = Yoga::where('company', 'samadhi')->get()->pluck('id')->toArray();
+        $allEvents = Event::where('start', '>=', $date)
+            ->where('start', '<=', $date1)
             ->whereNotIn('discipline_type',['therapie','slot'])
             ->whereNull('cancelled_at');
         if($discipline_id = request()->input('discipline_id')) {
             $allEvents = $allEvents->where('discipline_id', $discipline_id)->where('discipline_type', 'yoga');
+        } else {
+            $allEvents = $allEvents->whereIn('discipline_id', $yoga_samadhi);
         }
+        $allEvents = $allEvents->get();
 
         $events = EventRepository::generate_calendar($allEvents);
 

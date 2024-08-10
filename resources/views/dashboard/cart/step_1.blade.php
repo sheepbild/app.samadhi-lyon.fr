@@ -87,7 +87,7 @@
                                             <span class="mt-2 ml-4 font-hk text-base text-secondary"
                                             >
                                             {{ $cart->event->discipline->title }}
-                                            ({{ __('In') }} {{ \App\Repositories\Utils::delay($cart->event->start) }})
+                                            ({{ \Carbon\Carbon::parse($cart->event->start)->since() }})
                                         </span
                                         >
                                         </div>

@@ -43,9 +43,8 @@ class Yoga extends Model
             ->where('discipline_type', 'yoga');
     }
 
-    public function booklets() {
-        return $this->hasMany(Booklet::class, 'discipline_id')
-            ->where('object_type', 'yoga');
+    public function getBookletsAttribute() {
+        return Booklet::where('discipline_ids', 'LIKE', '%'. $this->id .'%')->get();
     }
 
     public function getIsNewAttribute() {

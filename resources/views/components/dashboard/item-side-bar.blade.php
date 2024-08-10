@@ -28,8 +28,21 @@
                         ({{ Illuminate\Support\Carbon::parse($item->event->start)->since() }})<br>
                         avec {{ $item->event->discipline->prof->name }}
                     </p>
+                    <form method="POST" action="/cart/{{$item->id}}/cancel">
+                        @csrf
+                        <input
+                            type="hidden"
+                            name="cart_id"
+                            value="{{$item->id}}"
+                        />
+                            <button type="submit">
+                                <i
+                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl ml-2"
+                                ></i>
+                            </button>
+                        </form>
                 </div>
-             @endforeach
+            @endforeach
         </div>
         <div class="mb-12 pt-4">
             <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
@@ -42,14 +55,14 @@
             <div class="flex justify-between border-b border-grey-darker pb-1">
             </div>
         </div>
-{{--        <div class="flex justify-between border-b border-grey-darker py-3">--}}
-{{--            <span class="font-hk leading-none text-secondary">Coupon apply</span>--}}
-{{--            <span class="font-hk leading-none text-secondary">-$36</span>--}}
-{{--        </div>--}}
-{{--        <div class="flex justify-between py-3">--}}
-{{--            <span class="font-hkbold leading-none text-secondary">{{ __('Total') }}</span>--}}
-{{--            <span class="font-hkbold leading-none text-secondary">$200</span>--}}
-{{--        </div>--}}
+        {{--        <div class="flex justify-between border-b border-grey-darker py-3">--}}
+        {{--            <span class="font-hk leading-none text-secondary">Coupon apply</span>--}}
+        {{--            <span class="font-hk leading-none text-secondary">-$36</span>--}}
+        {{--        </div>--}}
+        {{--        <div class="flex justify-between py-3">--}}
+        {{--            <span class="font-hkbold leading-none text-secondary">{{ __('Total') }}</span>--}}
+        {{--            <span class="font-hkbold leading-none text-secondary">$200</span>--}}
+        {{--        </div>--}}
 
         @if(auth()->user()->pendingCarts->count() && str_contains(url()->current(), 'step_1'))
             <a href="/cart/step_2" class="btn btn-primary w-full">

@@ -71,7 +71,7 @@
                     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
                     locale: '{{ session('lang') }}',
                     //initialView: $(window).width() < 765 ? 'listWeek' : 'timeGridWeek',
-                    initialView: 'dayGridMonth',
+                    initialView: 'timeGridWeek',
                     minTime: '07:00:00',
                     maxTime: '22:00:00',
                     headerToolbar: {
@@ -214,6 +214,28 @@
                                     @endif
                                 }
                             });
+                        } else if(info.event.extendedProps.places == 0) {
+                            Swal.fire({
+                                title: "{{ __('Ce cours est plein.') }}",
+                                html: `${info.event.title}
+                                    <br>{{ __('Duration:') }}
+                                ${info.event.extendedProps.duration_class}`,
+                                confirmButtonColor: "#5D7074",
+                                denyButtonColor: "#5D7074",
+                                cancelButtonColor: "#B57467",
+                                @if(!str_contains(request()->route()->getName(), 'show'))
+                                confirmButtonText: "{{ __('See class details') }}",
+                                showConfirmButton:true,
+                                @else
+                                showConfirmButton:false,
+                                @endif
+                                showCancelButton: true,
+                                cancelButtonText: "{{ __('Cancel') }}"
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.open(info.event.extendedProps.class_url + "_blank")
+                                }
+                            });
                         } else {
                             Swal.fire({
                                 title: "{{ __('Ce cours est terminé.') }}",
@@ -240,7 +262,14 @@
                     }
                 });
                 calendar.render();
+
+                getbr(calendar);
             });
         });
+
+        function getbr(calendar) {
+            console.log(calendar.view.activeStart);
+            //$('calender').fullCalendar('getView').intervalEnd
+        }
     </script>
 @endpush

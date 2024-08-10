@@ -164,8 +164,8 @@ class CartController extends Controller
                         }
 
                         $booklets_id = Booklet::where(function($query) use ($discipline, $type) {
-                            return $query->where('discipline_id', $discipline->id)->orWhere(function($query) use ($discipline, $type) {
-                                return $query->whereNull('discipline_id')->where('object_type', $type)->where('company', $discipline->company);
+                            return $query->where('discipline_ids', 'LIKE', '%'. $discipline->id .'%')->orWhere(function($query) use ($discipline, $type) {
+                                return $query->where('discipline_ids', '[]')->where('object_type', $type)->where('company', $discipline->company);
                             });
                         })->get()->pluck('id')->toArray();
 
@@ -193,7 +193,9 @@ class CartController extends Controller
                                 'session_id' => $user_booklet->session_id,
                                 'has_participated' => 0,
                                 'student_id' => $cart->user_id,
-                                'source' => 'Réservation côté client'
+                                'debitor_id' => $cart->user_id,
+                                'source' => 'Réservation côté client',
+                                'reservation_email_to_prof_sent_at' => now()
                             ]);
                         } else {
                             \Sentry\captureMessage("Problème de paiement !");

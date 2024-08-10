@@ -147,14 +147,14 @@
                         @if(optional($therapie->prof)->has_therapist_subscription)
                             <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         @elseif($therapie->doctolib_link)
-                            <a class="btn btn-primary mr-4 md:mr-6" href="{{ $therapie->doctolib_link }}">{{ __('DOCTOLIB') }}</a>
+                            <a class="btn btn-primary mr-4 md:mr-6" href="https://{{ $therapie->doctolib_link }}">{{ __('DOCTOLIB') }}</a>
                         @endif
                         <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('THéRAPEUTE') }}</button>
                         <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
                     </div>
                     <div class="mb-3">
                         @if($therapie->prof->doctolib_link)
-                            <a href="{{ $therapie->doctolib_link }}" target="_blank">
+                            <a href="https://{{ $therapie->doctolib_link }}" target="_blank">
                             <span class="text-primary">
                                 → Prendre rendez-vous sur doctolib
                             </span>

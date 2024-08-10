@@ -23,7 +23,8 @@
         @vite(['resources/css/app.css', 'resources/sass/app.scss', 'resources/js/app.js'])
         {{--@livewireStyles
         @livewireScripts--}}
-
+        <script src="https://unpkg.com/@popperjs/core@2"></script>
+        <script src="https://unpkg.com/tippy.js@6"></script>
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -83,6 +84,9 @@
             /* Firefox */
             .form-quantity[type=number] {
                 -moz-appearance: textfield;
+            }
+            .fc-event {
+                overflow:hidden;
             }
         </style>
 
@@ -170,13 +174,15 @@
 
                 clearLptop(500);
             });
-        </script>
 
-        <script>
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
+            });
+
+            tippy('.description', {
+                content: ''
             });
         </script>
     </head>

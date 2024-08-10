@@ -75,7 +75,8 @@
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        data-tippy-content="{{ $yoga->prof->first_name }}"
+                                        class="description inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }} &nbsp;
                                         @if($yoga->is_trend)

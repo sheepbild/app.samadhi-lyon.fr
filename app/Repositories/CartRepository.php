@@ -29,16 +29,20 @@ class CartRepository {
     public static function getCartBookletNeeded() {
         $booklets = [];
         foreach(auth()->user()->pendingCarts as $cart) {
-            if($cart->event->discipline->booklets->first())
-                if(isset($booklets[$cart->event->discipline->title]))
-                    $booklets[$cart->event->discipline->title] += 1;
+            if($booklet = $cart->event->discipline->booklets->first()) {
+                $ids = explode(',', str_replace(['[', ']', '"'], '', $booklet->discipline_ids));
+                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
+
+                if(isset($booklets[$title]))
+                    $booklets[$title] += 1;
                 else
-                    $booklets[$cart->event->discipline->title] = 1;
-            else
+                    $booklets[$title] = 1;
+            } else {
                 if(isset($booklets[__('Yoga Booklet')]))
                     $booklets[__('Yoga Booklet')] += 1;
                 else
                     $booklets[__('Yoga Booklet')] = 1;
+            }
         }
 
         return $booklets;
@@ -47,10 +51,14 @@ class CartRepository {
     public static function getCartBookletNeededDetails() {
         $booklets = [];
         foreach(auth()->user()->pendingCarts as $cart) {
-            if($cart->event->discipline->booklets->first())
-                $booklets[$cart->event->discipline->title][] = $cart;
-            else
+            if($booklet = $cart->event->discipline->booklets->first()) {
+                $ids = explode(',', str_replace(['[', ']', '"'], '', $booklet->discipline_ids));
+                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
+
+                $booklets[$title][] = $cart;
+            } else {
                 $booklets[__('Yoga Booklet')][] = $cart;
+            }
         }
 
         return $booklets;
@@ -96,7 +104,7 @@ class CartRepository {
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $activeBooklets->groupBy(function($booklet) {
-            return $booklet->booklet->type . '|' . $booklet->booklet->discipline_id . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
+            return $booklet->booklet->type . '|' . $booklet->booklet->discipline_ids . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
         });
 
         // Step 3: Sum the sessions_left for each group
@@ -106,9 +114,10 @@ class CartRepository {
 
         // Optional: Convert to a more readable format if needed
         $result = $groupedBooklets->mapWithKeys(function($group, $key) use ($summedSessions) {
-            [$type, $discipline_id, $object_type, $company] = explode('|', $key);
-            if($discipline_id && $object_type == 'yoga') {
-                $title = Yoga::find($discipline_id)->title;
+            [$type, $discipline_ids, $object_type, $company] = explode('|', $key);
+            if($discipline_ids != '[]' && $object_type == 'yoga') {
+                $ids = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
+                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
             } elseif($object_type == 'yoga' && $company == 'samadhi') {
                 $title = __('Yoga Booklet');
             } else {
@@ -117,7 +126,7 @@ class CartRepository {
             return [$title => [
                 'title' => $title,
                 'type' => $type,
-                'discipline_id' => $discipline_id,
+                'discipline_ids' => $discipline_ids,
                 'object_type' => $object_type,
                 'company' => $company,
                 'total_sessions_left' => $summedSessions[$key],
@@ -134,22 +143,28 @@ class CartRepository {
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $booklets->groupBy(function($booklet) {
-            return $booklet->type . '|' . $booklet->discipline_id . '|' . $booklet->object_type . '|' . $booklet->company;
+            return $booklet->type . '|' . $booklet->discipline_ids . '|' . $booklet->object_type . '|' . $booklet->company;
+        });
+
+        $groupedBooklets = $groupedBooklets->unique(function ($item, $key) {
+            return $key;
         });
 
         // Optional: Convert to a more readable format if needed
         $result = $groupedBooklets->mapWithKeys(function($group, $key) {
-            [$type, $discipline_id, $object_type, $company] = explode('|', $key);
-            if($discipline_id && $object_type == 'yoga') {
-                $title = Yoga::find($discipline_id)->title;
+            [$type, $discipline_ids, $object_type, $company] = explode('|', $key);
+            if($discipline_ids != '[]' && $object_type == 'yoga') {
+                $ids = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
+                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
             } elseif($object_type == 'yoga' && $company == 'samadhi') {
                 $title = __('Yoga Booklet');
             } else {
                 $title = '';
             }
-            if($discipline_id) {
+            if($discipline_ids != '[]') {
+                $discipline_ids_array = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
                 $bk = Booklet::where('type', $type)
-                    ->where('discipline_id', $discipline_id)
+                    ->whereIn('discipline_id', $discipline_ids_array)
                     ->where('object_type', $object_type)
                     ->where('company', $company)
                     ->whereNull('desactivated_at')
@@ -187,7 +202,7 @@ class CartRepository {
             return [$title => [
                 'title' => $title,
                 'type' => $type,
-                'discipline_id' => $discipline_id,
+                'discipline_ids' => $discipline_ids,
                 'object_type' => $object_type,
                 'company' => $company,
                 'booklets' => $bk
@@ -389,6 +404,7 @@ class CartRepository {
                 'discipline_type' => 'therapie',
                 'event_id' => $event->id,
                 'student_id' => auth()->user()->id,
+                'debitor_id' => auth()->user()->id,
                 'paye_prof' => 1,
                 'has_participated' => 0,
                 'source' => 'frontend - reservation from therapy calendar'

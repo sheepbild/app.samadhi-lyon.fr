@@ -10,11 +10,16 @@ use App\Models\Cart;
 use Spatie\Sitemap\SitemapGenerator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Stripe\Charge;
+use Stripe\Stripe;
 
 class CarryAllController extends Controller
 {
     public function test()
     {
+        dd('ok');
+        $charge = Charge::retrieve('pm_1PjQP0Rro5iENMlNqe9tDYpW');
+        dd($charge, $charge->balance_transaction);
         ini_set('max_execution_time', '30000000');
         SitemapGenerator::create('https://samadhi-lyon.fr')->writeToFile(public_path('/test.xml'));
         dd('brr');
