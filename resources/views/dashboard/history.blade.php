@@ -90,7 +90,7 @@
                                         >
                                             {{ __('Status') }}
                                         </p>
-                                        @if(!(\App\Models\Reservation::where('event_id', $reservation->id)->where('student_id', auth()->user()->id)->whereNull('cancelled_at')->first()))
+                                        @if(optional(\App\Models\Reservation::withTrashed()->find($reservation->pivot['reservations.id']))->cancelled_at)
                                         <span
                                             class="bg-v-pink border border-v-red px-4 py-3 inline-block rounded font-hk text-v-red w-3/5 text-center"
                                         >

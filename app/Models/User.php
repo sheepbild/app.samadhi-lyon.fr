@@ -44,11 +44,11 @@ class User extends Authenticatable
     ];
 
     public function yogas() {
-        return $this->hasMany(Yoga::class, 'prof_id');
+        return $this->hasMany(Yoga::class, 'prof_id')->whereNull('desactivated_at');
     }
 
     public function therapies() {
-        return $this->hasMany(Therapie::class, 'prof_id');
+        return $this->hasMany(Therapie::class, 'prof_id')->whereNull('desactivated_at');
     }
 
     public function pendingCarts() {
@@ -64,7 +64,7 @@ class User extends Authenticatable
     }
 
     public function getActiveUserBookletsAttribute() {
-        return $this->user_booklets->where('expired_at', '>=', now())->where('sessions_left', '>=', 1);
+        return $this->user_booklets->where('expired_at', '>=', now())->where('sessions_left', '>=', 1)->whereNotNull('paid_at');
     }
 
     public function reservation(){

@@ -11,12 +11,6 @@
         >
             {{ __('Home') }}
         </a>
-        <a
-            href="{{ route('about') }}"
-            class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
-        >
-            {{ __('Discover the place') }}
-        </a>
         <div
             class="block w-full border-b border-grey-dark py-3"
             x-data="{
@@ -182,7 +176,22 @@
                                         href="{{ route('therapies.show', $therapy->id) }}"
                                         class="mt-2 block font-hk font-medium text-secondary"
                                     >
-                                        {{ $therapy->title }}
+                                        {{ $therapy->title }}@if($therapy->is_new)
+                                            <span
+                                                class="text-v-green font-hk font-bold"
+                                            > <x-gmdi-new-releases-o /> </span
+                                            >
+                                        @elseif($therapy->is_trend)
+                                            <span
+                                                class="text-v-blue font-hk font-bold"
+                                            > <x-phosphor-trend-up /> </span
+                                            >
+                                        @elseif($therapy->is_hot)
+                                            <span
+                                                class="text-v-red font-hk font-bold"
+                                            > <x-bi-fire /> </span
+                                            >
+                                        @endif
                                     </a>
                                 @endforeach
                             </div>
@@ -207,6 +216,13 @@
             class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
         >
             {{ __('Workshops') }}
+        </a>
+
+        <a
+            href="{{ route('about') }}"
+            class="block w-full cursor-pointer border-b border-grey-dark py-3 font-hk font-medium text-secondary"
+        >
+            {{ __('Contact') }}
         </a>
         <div class="my-8">
             <a

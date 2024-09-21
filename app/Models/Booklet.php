@@ -16,6 +16,10 @@ class Booklet extends Model
     protected $connection = 'objects';
     protected $table = 'booklets';
 
+    protected $casts = [
+        'discipline_ids' => 'array',
+    ];
+
     public function getDiscountAttribute() {
         if($bd = BookletDiscount::where('discipline_type', $this->object_type)->where('company', $this->company)->first()) {
             return $bd;

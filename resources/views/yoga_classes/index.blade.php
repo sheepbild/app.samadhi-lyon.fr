@@ -66,14 +66,14 @@
 
             <div class="text-center sm:text-left py-5">
                 <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
-                    {{ __('Découvrez notre calendrier !') }}
+                    {{ __('Découvrez notre calendrier.') }}
                 </h2>
                 <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
                     {{ __('Cours de yoga, ateliers, événements et formations!') }}
                 </p>
             </div>
             <div class="py-5 w-full mx-auto" id="cal_div">
-                <x-calendar/>
+                <x-calendar discipline_type="yoga"/>
             </div>
 
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10 mt-10">

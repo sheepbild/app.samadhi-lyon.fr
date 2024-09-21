@@ -56,7 +56,7 @@
                                     </div>
                                 </div>
                             </div>
-                            @foreach(auth()->user()->user_booklets->whereNotNull('paid_at') as $user_booklet)
+                            @foreach(auth()->user()->user_booklets->whereNotNull('paid_at')->sortByDesc('paid_at') as $user_booklet)
                                 <div
                                     class="mb-3 flex flex-col items-center justify-between rounded bg-white py-5 shadow sm:flex-row sm:py-4"
                                 >
@@ -80,8 +80,15 @@
                                         >
                                             {{ __('Achat') }}
                                         </p>
-                                        <span class="mt-2 font-hk text-base text-secondary w-1/2 text-center">
+                                        <span class="mt-2 font-hk text-base text-secondary w-1/2 text-center flex">
                                             {{ \Carbon\Carbon::parse($user_booklet->paid_at)->format('d/m/Y') }}
+                                            @if($user_booklet->expired_at < now())
+                                                <span class="description ml-1" data-tippy-content="Ce carnet est expiré.">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-red-600">
+                                                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                                                    </svg>
+                                                </span>
+                                            @endif
                                         </span>
                                     </div>
                                     <div
@@ -102,7 +109,7 @@
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                         >
-                                            {{ __('Status') }}
+                                            {{ __('Restant') }}
                                         </p>
                                         <span
                                             class="{{ $user_booklet->sessions_left > 0 ? 'bg-v-green-light border-v-green text-v-green' : 'bg-primary-lightest border-primary-light text-primary' }} border px-4 py-3 inline-block rounded font-hk"
@@ -116,7 +123,7 @@
                                         <p
                                             class="font-hkbold block py-2 text-sm uppercase text-secondary sm:hidden"
                                         >
-                                            {{ __('Action') }}
+                                            {{ __('Facture') }}
                                         </p>
                                         @if($user_booklet->billing_link)
                                             <a title="{{ __('Invoice') }}" class="mt-2 font-hk text-secondary" target="_blank" href="{{ env('MANAGER_URL') .'/storage/billing/'. $user_booklet->billing_link }}">

@@ -1,4 +1,4 @@
-@props(['discipline', 'events'])
+@props(['discipline', 'events', 'nextDate', 'discipline_type'])
 
 @push('scripts')
     <script>
@@ -43,7 +43,7 @@
                 role="tabpanel">
 
                 <div class="mx-auto md-w-5/6 w-full text-center sm:text-left">
-                    <x-frontend.disciplines.schedule :discipline="$discipline" :events="$events"></x-frontend.disciplines.schedule>
+                    <x-frontend.disciplines.schedule :discipline="$discipline" :events="$events" :nextDate="$nextDate" :discipline_type="$discipline_type"></x-frontend.disciplines.schedule>
                 </div>
             </div>
         @endif

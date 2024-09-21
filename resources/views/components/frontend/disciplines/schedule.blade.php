@@ -1,4 +1,4 @@
-@props(['discipline', 'events'])
+@props(['discipline', 'events', 'nextDate', 'discipline_type'])
 <div
     class="md:w-5/6 w-full mx-auto border-b border-grey-darker pb-8 text-center sm:text-left"
 >
@@ -7,12 +7,13 @@
     @else
         {{ number_format($discipline->auto_following_events, 0, ',') }} séances à venir
     @endif
+    {{ $nextDate }}
     <div id="calendar" style="max-width: 100%;">
         {{--  Adds the title of the current event to each event  --}}
-        @if(get_class($discipline) == 'App\Models\Therapie')
+        @if($discipline_type == 'therapie')
             <x-frontend.disciplines.therapies.therapies-calendar :discipline="$discipline"/>
         @else
-            <x-calendar :discipline="$discipline"/>
+            <x-calendar :discipline="$discipline" :discipline_type="$discipline_type"/>
         @endif
     </div>
 </div>

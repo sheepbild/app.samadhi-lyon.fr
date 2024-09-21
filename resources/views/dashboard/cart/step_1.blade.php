@@ -4,19 +4,39 @@
     <div>
         <div class="container border-t border-grey-dark pt-10 sm:pt-12">
             <x-dashboard.cart-breadcrumb />
+            <p class="text-v-red flex sm:hidden block">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 mt-1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg> &nbsp;
+                <span>
+                    <strong>Attention :</strong> les évènements listé ci-dessous on été ajoutés au panier, mais votre réservation n'a pas encore été confirmée.
+                    <br><br>
+                    Cliquez dès maintenant sur <strong>"Procéder à la réservation"</strong> et suivez attentivement les 3 étapes.
+                </span>
+            </p>
             <div
                 class="flex flex-col-reverse justify-between pb-16 sm:pb-20 lg:flex-row lg:pb-24"
             >
                 <div class="lg:w-3/5">
-                    <div class="pt-10">
+                    <div class="pt-10 hidden sm:block">
                         <h1
                             class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left"
                         >
                             {{ __('Events added to cart') }}
                         </h1>
+                        <p class="text-v-red flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 mt-1">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                            </svg> &nbsp;
+                            <span>
+                                <strong>Attention :</strong> les évènements listé ci-dessous on été ajoutés au panier, mais votre réservation n'a pas encore été confirmée.
+                                <br><br>
+                                Cliquez dès maintenant sur <strong>"Procéder à la réservation"</strong> et suivez attentivement les 3 étapes.
+                            </span>
+                        </p>
                         @if(auth()->user()->pendingCarts->count())
                             <div class="pt-8">
-                                <div class="hidden sm:block">
+                                <div>
                                     <div class="flex justify-between border-b border-grey-darker">
                                         <div class="">
                                         <span class="font-hkbold text-sm uppercase text-secondary"></span>

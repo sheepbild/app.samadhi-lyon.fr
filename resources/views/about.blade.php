@@ -169,7 +169,7 @@
                 </p>
             </div>
 
-            <div
+            {{--<div
                 class="mb-16 w-full bg-cover bg-center bg-no-repeat sm:mb-20 lg:mb-24"
                 style="background-image: url(/assets/img/bg-mission.png)"
             >
@@ -226,6 +226,7 @@
 
             <x-frontend.about.team></x-frontend.about.team>
         </div>
+        --}}
 
         <x-login-module></x-login-module>
 

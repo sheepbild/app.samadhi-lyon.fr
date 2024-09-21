@@ -44,7 +44,7 @@ class Yoga extends Model
     }
 
     public function getBookletsAttribute() {
-        return Booklet::where('discipline_ids', 'LIKE', '%'. $this->id .'%')->get();
+        return Booklet::whereJsonContains('discipline_ids', strval($this->id))->where('object_type', 'yoga')->get();
     }
 
     public function getIsNewAttribute() {

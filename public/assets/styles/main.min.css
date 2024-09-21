@@ -2409,7 +2409,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .border-v-green {
   --tw-border-opacity: 1;
-  border-color: rgb(49 198 67 / var(--tw-border-opacity));
+  border-color: rgb(98 120 123 / var(--tw-border-opacity));
 }
 
 .border-v-blue {
@@ -2419,7 +2419,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .border-v-red {
   --tw-border-opacity: 1;
-  border-color: rgb(255 0 0 / var(--tw-border-opacity));
+  border-color: rgb(181 116 103 / var(--tw-border-opacity));
 }
 
 .border-v-purple {
@@ -2488,7 +2488,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .bg-v-green {
   --tw-bg-opacity: 1;
-  background-color: rgb(49 198 67 / var(--tw-bg-opacity));
+  background-color: rgb(98 120 123 / var(--tw-bg-opacity));
 }
 
 .bg-v-blue {
@@ -3016,7 +3016,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .text-v-green {
   --tw-text-opacity: 1;
-  color: rgb(49 198 67 / var(--tw-text-opacity));
+  color: rgb(98 120 123 / var(--tw-text-opacity));
 }
 
 .text-v-blue {
@@ -3031,7 +3031,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .text-v-red {
   --tw-text-opacity: 1;
-  color: rgb(255 0 0 / var(--tw-text-opacity));
+  color: rgb(181 116 103 / var(--tw-text-opacity));
 }
 
 .text-v-purple {
@@ -3403,7 +3403,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .group:hover .group-hover\:text-v-red {
   --tw-text-opacity: 1;
-  color: rgb(255 0 0 / var(--tw-text-opacity));
+  color: rgb(181 116 103 / var(--tw-text-opacity));
 }
 
 .group:hover .group-hover\:text-primary-light {

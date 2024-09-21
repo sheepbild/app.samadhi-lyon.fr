@@ -3,7 +3,6 @@
 @section('title', $therapie->title)
 
 @section('content')
-
     <div><!-- unibeautify:enable -->
         <div class="container" x-data="{ activeTab: '{{ request()->get('selected_tab') ?: (isset($has_subscription) ? ($has_subscription ? 'schedule' : 'professionnel-information') : 'professionnel-information') }}' }">
             <div class="relative flex">
@@ -164,7 +163,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie" :events="$events"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$therapie" :events="$events" :nextDate="$nextDate" discipline_type="therapie"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">

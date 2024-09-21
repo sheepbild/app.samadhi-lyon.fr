@@ -1,10 +1,10 @@
 <div class="mt-8 bg-grey-light sm:w-2/3 md:w-1/2 lg:mt-0 lg:w-1/3 items-start">
     <div class="p-8">
         <h3 class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left">
-            {{ __('Your Order') }}
+            {{ __('Votre réservation') }}
         </h3>
         <p class="font-hkbold text-center uppercase text-secondary sm:text-left">
-            {{ __('PRODUCTS') }}
+            {{ __('RENDEZ-VOUS') }}
         </p>
         <div class="mt-5 mb-8">
             @foreach(auth()->user()->pendingCarts as $item)
@@ -45,7 +45,7 @@
             @endforeach
         </div>
         <div class="mb-12 pt-4">
-            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Cart Total') }}</p>
+            <p class="font-hkbold pt-1 pb-2 text-secondary">{{ __('Total de la réservation') }}</p>
             @foreach(App\Repositories\CartRepository::getCartBookletNeeded() as $bk_title=>$bk)
                 <div class="flex justify-between pb-1">
                     <span class="font-hk text-secondary">{{ $bk_title }}</span>
@@ -65,8 +65,11 @@
         {{--        </div>--}}
 
         @if(auth()->user()->pendingCarts->count() && str_contains(url()->current(), 'step_1'))
-            <a href="/cart/step_2" class="btn btn-primary w-full">
-                {{ __('Proceed to checkout') }}
+            <a
+                href="{{ auth()->user()->street && auth()->user()->city && auth()->user()->country && auth()->user()->zip_code ? route('cart.step_3') : route('cart.step_2') }}"
+                class="btn btn-primary w-full"
+            >
+                {{ __('Procéder à la réservation') }}
             </a>
         @endif
     </div>

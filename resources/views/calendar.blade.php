@@ -4,7 +4,7 @@
 
 @section('content')
     <div>
-        <x-frontend.disciplines.schedule :discipline="$discipline"></x-frontend.disciplines.schedule>
+        <x-frontend.disciplines.schedule :discipline="$discipline" :nextDate="$nextDate" ></x-frontend.disciplines.schedule>
     </div>
 @endsection
 

@@ -30,7 +30,7 @@ class CartRepository {
         $booklets = [];
         foreach(auth()->user()->pendingCarts as $cart) {
             if($booklet = $cart->event->discipline->booklets->first()) {
-                $ids = explode(',', str_replace(['[', ']', '"'], '', $booklet->discipline_ids));
+                $ids = $booklet->discipline_ids;
                 $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
 
                 if(isset($booklets[$title]))
@@ -52,7 +52,7 @@ class CartRepository {
         $booklets = [];
         foreach(auth()->user()->pendingCarts as $cart) {
             if($booklet = $cart->event->discipline->booklets->first()) {
-                $ids = explode(',', str_replace(['[', ']', '"'], '', $booklet->discipline_ids));
+                $ids = $booklet->discipline_ids;
                 $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
 
                 $booklets[$title][] = $cart;
@@ -104,7 +104,7 @@ class CartRepository {
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $activeBooklets->groupBy(function($booklet) {
-            return $booklet->booklet->type . '|' . $booklet->booklet->discipline_ids . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
+            return $booklet->booklet->type . '|' . $booklet->booklet->getRawOriginal('discipline_ids') . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
         });
 
         // Step 3: Sum the sessions_left for each group
@@ -123,6 +123,7 @@ class CartRepository {
             } else {
                 $title = '';
             }
+
             return [$title => [
                 'title' => $title,
                 'type' => $type,
@@ -143,7 +144,7 @@ class CartRepository {
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $booklets->groupBy(function($booklet) {
-            return $booklet->type . '|' . $booklet->discipline_ids . '|' . $booklet->object_type . '|' . $booklet->company;
+            return $booklet->type . '|' . $booklet->getRawOriginal('discipline_ids') . '|' . $booklet->object_type . '|' . $booklet->company;
         });
 
         $groupedBooklets = $groupedBooklets->unique(function ($item, $key) {

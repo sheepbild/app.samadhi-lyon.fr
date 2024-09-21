@@ -101,7 +101,7 @@
                             {{ __('Return to Cart') }}
                         </a>
                         <button class="btn btn-primary">
-                            {{ __('Continue to payment') }}
+                            {{ __('Continuer vers la réservation') }}
                         </button>
                     </div>
                 </div>

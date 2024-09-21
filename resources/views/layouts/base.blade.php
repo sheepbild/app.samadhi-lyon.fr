@@ -60,6 +60,10 @@
         <meta name="twitter:site" content="@tailwindmade" />
 
         <style>
+            .attachment__caption {
+                display: none;
+            }
+
             .fc-timegrid-slot {
                 height: 3em !important;
                 border-bottom: 0 !important;
@@ -180,12 +184,20 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-
-            tippy('.description', {
-                content: ''
-            });
         </script>
     </head>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S68H6JL19R"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-S68H6JL19R');
+    </script>
+
+    <link rel="stylesheet" href="{{asset('assets/styles/flaticon.css')}}">
 
     <body
         x-data="{
@@ -199,5 +211,10 @@
     >
         @yield('body')
 
+        <script>
+            tippy('.description', {
+                content: ''
+            });
+        </script>
     </body>
 </html>

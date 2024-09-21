@@ -87,7 +87,7 @@
                         </div>
                         <div class="flex items-center pt-3 font-hk text-secondary">
                             <div class="w-4/5">
-                                {!! $yoga_class->description !!}
+                                {!! str_replace('/storage/', env('MANAGER_URL') .'/storage/', $yoga_class->description) !!}
                             </div>
 {{--                            <span class="pl-5 font-hk text-xl text-grey-darker line-through"--}}
 {{--                            >${{  $yoga_class->prix_seance_base  }}</span--}}
@@ -159,7 +159,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$yoga_class" :events="$events"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$yoga_class" :events="$events" :nextDate="$nextDate" discipline_type="yoga"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-4 md-mb-12 text-center">
@@ -173,6 +173,20 @@
                     </p>
                 </div>
                 <x-frontend.disciplines.discipline-carousel :disciplines="$yoga_classes"/>
+            </div>
+
+            <div class="pb-20 md:pb-32">
+                <div class="mb-12 text-center">
+                    <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl">
+                        {{ __('Therapies & massages') }}
+                    </h2>
+                    <p
+                        class="pt-2 pb-6 font-hk text-lg text-secondary-lighter sm:pb-8 md:text-xl lg:pb-0"
+                    >
+                        {{ __('Discover therapies that may interest you') }}
+                    </p>
+                </div>
+                <x-frontend.disciplines.discipline-carousel :disciplines="$therapies" />
             </div>
         </div>
     </div>

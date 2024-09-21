@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Workshop;
 use App\Repositories\EventRepository;
+use Illuminate\Support\Carbon;
 
 class WorkshopController extends Controller
 {
@@ -27,11 +28,18 @@ class WorkshopController extends Controller
 
         $events = EventRepository::generate_calendar($allEvents);
 
+        if($nextEvent = Event::where('discipline_type', 'workshop')->where('discipline_id', $workshop->id)->where('end', '>=', now())->first()) {
+            $nextDate = '- Prochaine séance : '. Carbon::parse($nextEvent->end)->since() .' (le '. Carbon::parse($nextEvent->end)->format('d/m/Y') .')';
+        } else {
+            $nextDate = '';
+        }
+
         return view('workshops.show', [
             'workshop' => $workshop,
             'workshops' => Workshop::whereNull('desactivated_at')->get()->shuffle(),
             'event' => $event,
             'events' => $events,
+            'nextDate' => $nextDate
         ]);
     }
 }

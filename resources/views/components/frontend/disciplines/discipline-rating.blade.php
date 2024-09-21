@@ -1,8 +1,8 @@
 @props(['discipline'])
 @if(count($discipline->reviews) == 0)
-    <span>{{ __('No reviews') }}</span>
+    <span class="text-sm">{{ __('No reviews') }}</span>
 @else
-    <div class="flex items-center">
+    <div class="flex items-center text-sm">
         @for($i = 0; $i < 5; $i++)
             @if(round($discipline->reviews->avg('rating')) > $i)
                 <i class="bx bxs-star text-primary"></i>

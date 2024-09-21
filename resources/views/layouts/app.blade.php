@@ -20,4 +20,31 @@
             toastr.success("{{ \Illuminate\Support\Facades\Session::get('message') }}")
         </script>
     @endif
+    <script>
+        if (!('hasCodeRunBefore1' in localStorage)) {
+            let timerInterval;
+            Swal.fire({
+                title: "Bienvenue sur la nouvelle plateforme !",
+                html: "Notre plateforme est en mise en route et en maintenance, n'hésitez pas à nous contacter en cas de problèmes ou questions: <br><br>06-63-23-23-27<br><br>Bienvenue à Samadhi!",
+                timer: 10000,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                    const timer = Swal.getPopup().querySelector("b");
+                    timerInterval = setInterval(() => {
+                        timer.textContent = `${Swal.getTimerLeft()}`;
+                    }, 100);
+                },
+                willClose: () => {
+                    clearInterval(timerInterval);
+                }
+            }).then((result) => {
+                /* Read more about handling dismissals below */
+                if (result.dismiss === Swal.DismissReason.timer) {
+                    console.log("I was closed by the timer");
+                }
+            });
+            localStorage.hasCodeRunBefore1 = true;
+        }
+    </script>
 @endsection

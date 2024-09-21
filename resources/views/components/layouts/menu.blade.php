@@ -13,14 +13,26 @@
 
         <li class="mr-10">
             <a
-                href="{{ route('about') }}"
-                class="block border-b-2 @if(session()->get('link') == 'about') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
-            >
-                {{ __('Discover the place') }}
-            </a>
+                href="{{ route('yoga_classes.index') }}"
+                class="block border-b-2 @if(session()->get('link') == 'yoga_classes') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >{{ __('Yoga & Pilates') }}</a>
         </li>
 
-        <li class="group mr-10 hidden lg:block">
+        <li class="mr-10">
+            <a
+                href="{{ route('yoga_classes.index') }}"
+                class="block border-b-2 @if(session()->get('link') == 'yoga_classes') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >{{ __('Pilates Reformer') }}</a>
+        </li>
+
+        <li class="mr-10">
+            <a
+                href="{{ route('trainings.index') }}"
+                class="block border-b-2 @if(session()->get('link') == 'trainings') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >{{ __('Formations & évènements') }}</a>
+        </li>
+
+        {{--<li class="group mr-10 hidden lg:block">
             <div class="flex items-center border-b-2 border-white transition-colors @if(session()->get('link') == 'yoga_classes') border-primary @endif group-hover:border-primary">
                 <a
                     href="{{ route('yoga_classes.index') }}"
@@ -47,12 +59,13 @@
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        data-tippy-content="avec {{ $yoga->prof->first_name }}"
+                                        class="description inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }} &nbsp;
                                         @if($yoga->is_trend)
                                             <span
-                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                                class="text-v-green font-hk font-bold mt-1"
                                             > <x-bi-emoji-heart-eyes /> </span
                                             >
                                         @elseif($yoga->is_hot)
@@ -75,13 +88,13 @@
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        data-tippy-content="{{ $yoga->prof->first_name }}"
+                                        data-tippy-content="avec {{ $yoga->prof->first_name }}"
                                         class="description inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }} &nbsp;
                                         @if($yoga->is_trend)
                                             <span
-                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                                class="text-v-green font-hk font-bold mt-1"
                                             > <x-bi-emoji-heart-eyes /> </span
                                             >
                                         @elseif($yoga->is_hot)
@@ -107,12 +120,13 @@
                                 <li>
                                     <a
                                         href="{{ route('yoga_classes.show', $yoga->id) }}"
-                                        class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                        data-tippy-content="avec {{ $yoga->prof->first_name }}"
+                                        class="description inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                     >
                                         {{ $yoga->title }} &nbsp;
                                         @if($yoga->is_trend)
                                             <span
-                                                class="text-v-blue-dark font-hk font-bold mt-1"
+                                                class="text-v-green font-hk font-bold mt-1"
                                             > <x-bi-emoji-heart-eyes /> </span
                                             >
                                         @elseif($yoga->is_hot)
@@ -128,9 +142,9 @@
                     </div>
                 </div>
             </div>
-        </li>
+        </li>--}}
 
-        <li class="group mr-10 hidden lg:block">
+        {{--<li class="group mr-10 hidden lg:block">
             <div class="flex items-center border-b-2 border-white transition-colors  @if(session()->get('link') == 'therapies') border-primary @endif group-hover:border-primary">
                 <a
                     href="{{ route('therapies.index') }}"
@@ -161,20 +175,21 @@
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
-                                                class="inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                data-tippy-content="avec {{ $therapy->prof->first_name }}"
+                                                class="description inline-flex border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
                                                 {{ $therapy->title }}
-                                                @if($yoga->is_new)
+                                                @if($therapy->is_new)
                                                     <span
                                                         class="text-v-green font-hk font-bold"
                                                     > <x-gmdi-new-releases-o /> </span
                                                     >
-                                                @elseif($yoga->is_trend)
+                                                @elseif($therapy->is_trend)
                                                     <span
                                                         class="text-v-blue font-hk font-bold"
                                                     > <x-phosphor-trend-up /> </span
                                                     >
-                                                @elseif($yoga->is_hot)
+                                                @elseif($therapy->is_hot)
                                                     <span
                                                         class="text-v-red font-hk font-bold"
                                                     > <x-bi-fire /> </span
@@ -200,9 +215,25 @@
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
-                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                data-tippy-content="avec {{ $therapy->prof->first_name }}"
+                                                class="description border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
-                                                {{ $therapy->title }}
+                                                {{ $therapy->title }}@if($therapy->is_new)
+                                                    <span
+                                                        class="text-v-green font-hk font-bold"
+                                                    > <x-gmdi-new-releases-o /> </span
+                                                    >
+                                                @elseif($therapy->is_trend)
+                                                    <span
+                                                        class="text-v-blue font-hk font-bold"
+                                                    > <x-phosphor-trend-up /> </span
+                                                    >
+                                                @elseif($therapy->is_hot)
+                                                    <span
+                                                        class="text-v-red font-hk font-bold"
+                                                    > <x-bi-fire /> </span
+                                                    >
+                                                @endif
                                             </a>
                                         </li>
                                     @endforeach
@@ -223,9 +254,26 @@
                                         <li>
                                             <a
                                                 href="{{ route('therapies.show', $therapy->id) }}"
-                                                class="border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
+                                                data-tippy-content="avec {{ $therapy->prof->first_name }}"
+                                                class="description border-b border-transparent font-hk text-sm leading-loose text-secondary-lighter hover:border-secondary-lighter"
                                             >
                                                 {{ $therapy->title }}
+                                                @if($therapy->is_new)
+                                                    <span
+                                                        class="text-v-green font-hk font-bold"
+                                                    > <x-gmdi-new-releases-o /> </span
+                                                    >
+                                                @elseif($therapy->is_trend)
+                                                    <span
+                                                        class="text-v-blue font-hk font-bold"
+                                                    > <x-phosphor-trend-up /> </span
+                                                    >
+                                                @elseif($therapy->is_hot)
+                                                    <span
+                                                        class="text-v-red font-hk font-bold"
+                                                    > <x-bi-fire /> </span
+                                                    >
+                                                @endif
                                             </a>
                                         </li>
                                     @endforeach
@@ -235,7 +283,7 @@
                     </div>
                 </div>
             </div>
-        </li>
+        </li>--}}
 
         <li class="mr-10">
             <a
@@ -253,6 +301,16 @@
                 {{ __('Workshops') }}
             </a
             >
+        </li>
+
+
+        <li class="mr-10">
+            <a
+                href="{{ route('about') }}"
+                class="block border-b-2 @if(session()->get('link') == 'about') border-primary text-primary font-bold @else border-white text-secondary @endif px-2 font-hk text-lg transition-all hover:border-primary hover:font-bold hover:text-primary"
+            >
+                {{ __('Contact') }}
+            </a>
         </li>
     </ul>
 </div>

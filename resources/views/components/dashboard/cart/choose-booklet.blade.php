@@ -11,13 +11,20 @@
     </p>
     @php $ok = true; @endphp
     @foreach($booklets_needed as $b_title => $b)
-        @php $ub = $booklets_active->get($b_title); @endphp
+        @php
+            $filtered = $booklets_active->filter(function ($item, $key) use ($b_title) {
+                return str_contains($key, $b_title);
+            });
+
+            // If you want to get the first match
+            $ub = $filtered->first();
+        @endphp
         <div class="mt-6 rounded border border-grey-darker px-4 py-3 sm:px-5 {{ !$ub ? 'bg-primary-lightest' : '' }}">
             <h1 class="text-primary py-2 text-lg">{{ $b_title }}</h1>
             <div class="flex justify-between border-t border-grey-dark py-2 booklet-item">
                 <div class="flex items-center">
                     <label class="font-hk text-secondary">
-                        @if($ub = $booklets_active->get($b_title))
+                        @if($ub)
                             Actifs : {{ $ub['total_sessions_left'] }}
                         @else
                             Aucun carnet actif !

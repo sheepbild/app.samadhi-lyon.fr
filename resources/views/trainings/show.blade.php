@@ -135,7 +135,7 @@
                 </div>
             </div>
 
-            <x-frontend.disciplines.discipline-tab-display :discipline="$object" :events="$events"/>
+            <x-frontend.disciplines.discipline-tab-display :discipline="$object" :events="$events" :nextDate="$nextDate" discipline_type="training"/>
 
             <div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">

@@ -27,14 +27,14 @@ class Workshop extends Model
     public function reviews()
     {
         return $this->hasMany(Review::class, 'discipline_id')
-            ->where('discipline', 'yoga')
+            ->where('discipline', 'workshop')
             ->where('is_active', '=', 1);
     }
 
     //Events
     public function events() {
         return $this->hasMany(Event::class, 'discipline_id')
-            ->where('discipline_type', 'yoga');
+            ->where('discipline_type', 'workshop');
     }
 
     public function getAvisActiveAttribute() {
@@ -61,7 +61,7 @@ class Workshop extends Model
             "entite_tags",
             'entite_id',
             'tag_id'
-        )->where('entite', 'yoga');
+        )->where('entite', 'workshop');
     }
 
     public function icone() {

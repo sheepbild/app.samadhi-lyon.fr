@@ -9,6 +9,7 @@ use App\Models\Training;
 use App\Models\Workshop;
 use App\Models\Yoga;
 use App\Repositories\EventRepository;
+use Carbon\Carbon;
 use DateTime;
 
 class EventController extends Controller
@@ -21,13 +22,36 @@ class EventController extends Controller
 
     public function get_events() {
         $dt = new DateTime();
-        $date = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
-        $date1 = $dt->modify('+3 months')->format('Y-m-d H:i:s');
+        if($start = request()->input('start')) {
+            if($start < now()) {
+                $start_dt = Carbon::now()->format('Y-m-d H:i:s');
+            } else {
+                $start_dt = Carbon::parse($start)->format('Y-m-d H:i:s');
+            }
+        } else {
+            $start_dt = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
+        }
+        if($end = request()->input('end')) {
+            if($end < now()) {
+                $end = Carbon::now()->format('Y-m-d H:i:s');
+            } else {
+                $end_dt = Carbon::parse($end)->format('Y-m-d H:i:s');
+            }
+        } else {
+            $end_dt = $dt->modify('+3 months')->format('Y-m-d H:i:s');
+        }
         $yoga_samadhi = Yoga::where('company', 'samadhi')->get()->pluck('id')->toArray();
-        $allEvents = Event::where('start', '>=', $date)
-            ->where('start', '<=', $date1)
-            ->whereNotIn('discipline_type',['therapie','slot'])
-            ->whereNull('cancelled_at');
+        if(request()->discipline_type) {
+            $allEvents = Event::where('start', '>=', $start_dt)
+                ->where('start', '<=', $end_dt)
+                ->where('discipline_type', request()->discipline_type)
+                ->whereNull('cancelled_at');
+        } else {
+            $allEvents = Event::where('start', '>=', $start_dt)
+                ->where('start', '<=', $end_dt)
+                ->whereNotIn('discipline_type',['therapie','slot'])
+                ->whereNull('cancelled_at');
+        }
         if($discipline_id = request()->input('discipline_id')) {
             $allEvents = $allEvents->where('discipline_id', $discipline_id)->where('discipline_type', 'yoga');
         } else {
@@ -40,8 +64,8 @@ class EventController extends Controller
         return $events;
     }
 
-    public function generate_slots($event_id) {
-        $slots = $this->repo->generateSlots($event_id);
+    public function generate_slots(Event $event) {
+        $slots = $this->repo->generateSlots($event);
 
         return $slots;
     }

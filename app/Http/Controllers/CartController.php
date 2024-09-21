@@ -44,6 +44,11 @@ class CartController extends Controller
 
     public function step_1()
     {
+        foreach(auth()->user()->pendingCarts->where('status', 'new') as $cart) {
+            if(auth()->user()->reservation->whereNull('cancelled_at')->pluck('event_id')->contains($cart->event_id)) {
+                $cart->delete();
+            }
+        }
         return view('dashboard.cart.step_1');
     }
 
@@ -146,7 +151,11 @@ class CartController extends Controller
             $booklets_active = $this->repo->getActiveBooklet();
 
             foreach($booklets_needed as $b_title => $b) {
-                $ub = $booklets_active->get($b_title);
+                $filtered = $booklets_active->filter(function ($item, $key) use ($b_title) {
+                    return str_contains($key, $b_title);
+                });
+                // If you want to get the first match
+                $ub = $filtered->first();
                 $booklets = $ub['booklets'];
                 $total = $b;
                 $details = $booklets_needed_details[$b_title];
@@ -160,17 +169,20 @@ class CartController extends Controller
                             $type = 'yoga';
                         } else {
                             \Sentry\captureMessage("Type de discipline inconnu !");
-                            return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement.');
+                            return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement : type de discipline inconnu');
                         }
 
                         $booklets_id = Booklet::where(function($query) use ($discipline, $type) {
-                            return $query->where('discipline_ids', 'LIKE', '%'. $discipline->id .'%')->orWhere(function($query) use ($discipline, $type) {
+                            return $query->whereJsonContains('discipline_ids', strval($discipline->id))->orWhere(function($query) use ($discipline, $type) {
                                 return $query->where('discipline_ids', '[]')->where('object_type', $type)->where('company', $discipline->company);
                             });
                         })->get()->pluck('id')->toArray();
 
                         $user_booklet = auth()->user()->active_user_booklets->whereIn('booklet_id', $booklets_id)->first();
 
+                        if($event->participants == $event->participants_max) {
+                            return redirect()->back()->with('error', 'Oops ! Quelqu\'un a été plus rapide : le cours de '. $event->discipline->title .' n\'est plus disponible.');
+                        }
                         if($user_booklet) {
                             $user_booklet->update([
                                 'sessions_left' => $user_booklet->sessions_left - 1,
@@ -220,8 +232,8 @@ class CartController extends Controller
                     if(!isset($company)) {
                         $company = $booklet->company;
                     } elseif($company != $booklet->company) {
-                        \Sentry\captureMessage("Problème double entreprise !");
-                        return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement');
+                        \Sentry\captureMessage("Problème double entreprise ! ". auth()->user()->name);
+                        return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement : choisissez un seul carnet.');
                     }
 
                     $pd[] = [

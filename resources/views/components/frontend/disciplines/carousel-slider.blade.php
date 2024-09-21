@@ -81,18 +81,20 @@
                 <h3 class="font-hk text-base text-secondary" style="margin-right:auto;">
                     {{ $discipline->title }}
                 </h3>
-                    <x-frontend.disciplines.discipline-rating :discipline="$discipline"/>
+                <x-frontend.disciplines.discipline-rating :discipline="$discipline"/>
             </div>
             <div>
                 <div class="flex w-full">
                     <div class="font-hk text-sm text-secondary" style="margin-right:auto;">
                         {{ __('With:') }} {{ $discipline->prof->first_name }}
                     </div>
-                    @if($discipline->following_events)
-                        <div class="font-hk text-sm text-secondary">
-                            {{ $discipline->following_events->count() }} {{ __('incoming courses') }}
-                        </div>
-                    @endif
+                    <div class="font-hk text-sm text-secondary">
+                        @if(get_class($discipline) == 'App\Models\Therapie')
+                            {{ number_format($discipline->auto_following_events, 0, ',') }} créneaux à venir
+                        @else
+                            {{ number_format($discipline->auto_following_events, 0, ',') }} séances à venir
+                        @endif
+                    </div>
                 </div>
             </div>
             {{--

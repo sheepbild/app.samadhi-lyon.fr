@@ -96,7 +96,7 @@ Route::middleware(['XssSanitizer'])->group(function () {
 
     Route::get('about', [HomeController::class, 'about'])->name('about');
 
-    Route::post('events/generate_slots/{event_id}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
+    Route::post('events/generate_slots/{event}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
     Route::post('events/add_to_cart', [CartController::class, 'add_to_cart'])->name('events.add_to_cart');
     Route::post('events/add_slot_to_cart', [CartController::class, 'add_slot_to_cart'])->name('events.add_slot_to_cart');
     Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('therapies.get_events');

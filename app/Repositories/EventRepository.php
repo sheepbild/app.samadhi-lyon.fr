@@ -39,6 +39,7 @@ class EventRepository {
     public static function generate_calendar($allEvents) {
         $events = [];
         foreach ($allEvents as $event){
+            $is_hidden = false;
             $places = $event->participants_max-$event->participants;
             $url = '';
 
@@ -67,10 +68,15 @@ class EventRepository {
                     break;
             }
 
-            $is_active =
-                !(
-                    ($cart && $cart->status != 'cancel') || $places < 1 || self::time_difference($event->start) < 3 || $event->cancelled_at
-                ) || $event->discipline_type == 'slot';
+            if($event->discipline_type == 'slot') {
+                $is_active = $event->end >= now();
+                $is_hidden = !$is_active;
+            } else {
+                $is_active =
+                    !(
+                        ($cart && $cart->status != 'cancel') || $places < 1 || $event->end <= now() || $event->cancelled_at
+                    );
+            }
 
             $status = optional($cart)->status;
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
@@ -95,59 +101,56 @@ class EventRepository {
                 $title .= ' [ANNULÉ]';
             }
 
-            $events[] = [
-                'id' => $event->id,
-                'title' => self::get_event_title($event),
-                'discipline_type' => $event->discipline_type,
-                'start' => $event->start,
-                'start_datetime' => $event->start,
-                'end' => $event->end,
-                'end_datetime' => $event->end,
-                'duration_class' => str_replace(':', 'h', $event->discipline->duration),
-                'pause' => ($event->discipline_type == 'yoga') ? null : optional($event->discipline)->pause,
-                'participants_max' => $event->participants_max,
-                'participants' => $event->participants,
-                'places' => $places,
-                'start_time' => $event->start_time,
-                'end_time' => $event->end_time,
-                'display' => 'block',
-                'status' => $status,
-                'is_active' => $is_active,
-                'text_color' => optional($event->discipline)->text_color,
-                'class_url' => $url,
-                'borderColor' => $bg_color,
-                'backgroundColor' => $bg_color
-            ];
+            if(!$is_hidden) {
+                $events[] = [
+                    'id' => $event->id,
+                    'title' => self::get_event_title($event),
+                    'discipline_type' => $event->discipline_type,
+                    'start' => $event->start,
+                    'start_datetime' => $event->start,
+                    'end' => $event->end,
+                    'end_datetime' => $event->end,
+                    'duration_class' => str_replace(':', 'h', $event->discipline->duration),
+                    'pause' => ($event->discipline_type == 'yoga') ? null : optional($event->discipline)->pause,
+                    'participants_max' => $event->participants_max,
+                    'participants' => $event->participants,
+                    'places' => $places,
+                    'start_time' => $event->start_time,
+                    'end_time' => $event->end_time,
+                    'display' => 'block',
+                    'status' => $status,
+                    'is_active' => $is_active,
+                    'text_color' => optional($event->discipline)->text_color,
+                    'class_url' => $url,
+                    'borderColor' => $bg_color,
+                    'backgroundColor' => $bg_color
+                ];
+            }
         }
         return $events;
     }
 
-    function generateSlots($event_id) {
-        // Convert to PHP DateTime objects
-        if($event = Event::find($event_id)) {
-            $timeSlots = [];
+    function generateSlots(Event $event) {
+        $timeSlots = [];
+        $currentDateTime = Carbon::parse($event->start);
+        $endDateTime = Carbon::parse($event->end);
+        list($hours, $minutes) = explode(':', $event->discipline->duration);
 
-            $currentDateTime = Carbon::parse($event->start);
-            $endDateTime = Carbon::parse($event->end);
-            list($hours, $minutes) = explode(':', $event->discipline->duration);
-            $endDateTime->subHours($hours)->subMinutes($minutes);
+        // Adjust end time to allow for the final slot
+        $endTimestamp = $endDateTime->subHours($hours)->subMinutes($minutes)->timestamp;
 
-            while ($currentDateTime <= $endDateTime) {
-                $formattedDateTime = $currentDateTime->toDateTimeString(); // Datetime format for index
-                $endSessionDateTime = clone $currentDateTime;
-                $endSessionDateTime->addHours($hours)->addMinutes($minutes);
-                $formattedEndTime = $endSessionDateTime->format('H:i');
-                $formattedTime = $currentDateTime->format('H:i'); // French time format for value (e.g., 09:00)
+        while ($currentDateTime->timestamp <= $endTimestamp) {
+            $formattedDateTime = $currentDateTime->toDateTimeString();
+            $endSessionDateTime = $currentDateTime->copy()->addHours($hours)->addMinutes($minutes);
+            $formattedEndTime = $endSessionDateTime->format('H:i');
+            $formattedTime = $currentDateTime->format('H:i');
 
-                $timeSlots[$formattedDateTime] = 'de '. $formattedTime .' à '. $formattedEndTime;
+            $timeSlots[$formattedDateTime] = 'de ' . $formattedTime . ' à ' . $formattedEndTime;
 
-                $currentDateTime->addMinutes(30); // Move to next 30-minute interval
-            }
-
-            return $timeSlots;
-        } else {
-            throw new Exception('Ce créneau n\'existe plus !');
+            $currentDateTime->addMinutes(30); // Move to the next 30-minute interval
         }
+
+        return $timeSlots;
     }
 
     public static function time_difference(string $eventStart){
