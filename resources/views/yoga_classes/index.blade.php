@@ -17,7 +17,7 @@
                         <h1
                             class="font-butler text-2xl text-white sm:text-3xl md:text-4.5xl lg:text-5xl"
                         >
-                            {{ __('All Yoga & Pilate Classes') }}
+                            {{ __('Cours de yoga & pilates') }}
                         </h1>
                         <div class="flex pt-2">
                             <a
@@ -27,7 +27,7 @@
                                 {{ __('Home') }}
                             </a>
                             <span class="px-2 font-hk text-base text-white">•</span>
-                            <span class="font-hk text-base text-white">{{ __('All Yoga & Pilate Classes') }}</span>
+                            <span class="font-hk text-base text-white">{{ __('Cours de yoga & pilates') }}</span>
                         </div>
                     </div>
                 </div>
@@ -64,22 +64,93 @@
                 </div>
             </div>--}}
 
-            <div class="text-center sm:text-left py-5">
-                <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl" >
-                    {{ __('Découvrez notre calendrier.') }}
-                </h2>
-                <p class="pt-2 font-hk text-lg text-secondary-lighter md:text-xl">
-                    {{ __('Cours de yoga, ateliers, événements et formations!') }}
+            <div class="text-left py-5">
+                <h1
+                    class="font-hk text-xl font-medium text-secondary md:text-2xl"
+                >
+                    Notre planning
+                </h1>
+                <p class="pt-2 font-hk text-secondary">
+                    Nos cours de yoga
                 </p>
             </div>
-            <div class="py-5 w-full mx-auto" id="cal_div">
-                <x-calendar discipline_type="yoga"/>
+            <div class="w-full mx-auto" id="cal_div">
+                <x-calendar discipline_type="yoga" company="samadhi"/>
             </div>
-
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10 mt-10">
-                @foreach($yogas as $object)
-                    <x-frontend.disciplines.collection-list.element :object="$object"></x-frontend.disciplines.collection-list.element>
-                @endforeach
+            <div class="md:flex space-x-4">
+                <div class="text-left w-full md:w-1/2 pt-5">
+                    <h1
+                        class="font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
+                    >
+                    Nos différents cours
+                    </h1>
+                    <p class="pt-2 font-hk text-secondary">
+                        Cliquez pour en savoir plus
+                    </p>
+                    <ul role="list" class="divide-y divide-gray-100 mt-6 rounded border border-grey-darker">
+                        @foreach($yogas as $object)
+                            <a
+                                class="bg-white hover:bg-grey-light"
+                                href="
+                                    @if(str_contains(url()->current(), 'yoga'))
+                                        {{ route('yoga_classes.show', ['yoga_class' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'therapie'))
+                                        {{ route('therapies.show', ['therapie' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'training'))
+                                        {{ route('trainings.show',  ['training' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'workshop'))
+                                        {{  route('workshops.show',  ['workshop' => $object]) }}
+                                    @endif
+                                "
+                            >
+                                <li class="flex gap-x-4 py-5 px-4">
+                                <img class="h-12 w-12 flex-none rounded-full bg-gray-50"
+                                     @if($object->image)
+                                         src="{{ env('MANAGER_URL') .'/storage/'. $object->image }}"
+                                     @else
+                                         src="/assets/img/banner-8.webp"
+                                     @endif alt=""
+                                >
+                                <div class="flex-auto">
+                                  <div class="flex items-baseline justify-between gap-x-4">
+                                    <p class="text-sm font-semibold leading-6 text-gray-900">{{ $object->title }}</p>
+                                    <p class="flex-none text-xs text-gray-600">
+                                      {{ __('With:') }} {{ $object->prof->first_name }}
+                                    </p>
+                                  </div>
+                                  <p class="mt-1 line-clamp-2 text-sm leading-6 text-gray-600">
+                                    {{ strip_tags($object->short_description) }}
+                                  </p>
+                                </div>
+                            </li>
+                            </a>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="text-left w-full md:w-1/2 pt-5" id="booklet_anchor">
+                    <div class="flex">
+                        <div class="mr-auto">
+                            <h1
+                                class="font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
+                            >
+                                Nos carnets d'offre
+                            </h1>
+                            <p class="pt-2 font-hk text-secondary">
+                                Sélectionnez un ou plusieurs carnet d'offre
+                            </p>
+                        </div>
+                        <div class="my-4">
+                            <a href="{{ route('subscriptions.company', 'samadhi') }}"
+                               class="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-all font-hk">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 mr-2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z" />
+                                </svg>
+                                Vous préférez un abonnement?
+                            </a>
+                        </div>
+                    </div>
+                    <x-dashboard.payment-form :mode="0" :booklet_active="$booklet_active"/>
+                </div>
             </div>
         </div>
 @endsection

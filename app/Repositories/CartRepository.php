@@ -22,8 +22,8 @@ class CartRepository {
         $this->storeSlot($event_id, $timestamp);
     }
 
-    public function add_to_cart($event_id) {
-        $this->store($event_id);
+    public function add_to_cart($event_id, $family_member, $booklet) {
+        $this->store($event_id, $family_member, $booklet);
     }
 
     public static function getCartBookletNeeded() {
@@ -104,7 +104,7 @@ class CartRepository {
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $activeBooklets->groupBy(function($booklet) {
-            return $booklet->booklet->type . '|' . $booklet->booklet->getRawOriginal('discipline_ids') . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company;
+            return $booklet->booklet->type . '|' . $booklet->booklet->getRawOriginal('discipline_ids') . '|' . $booklet->booklet->object_type . '|' . $booklet->booklet->company . '|' . $booklet->booklet->category;
         });
 
         // Step 3: Sum the sessions_left for each group
@@ -114,11 +114,15 @@ class CartRepository {
 
         // Optional: Convert to a more readable format if needed
         $result = $groupedBooklets->mapWithKeys(function($group, $key) use ($summedSessions) {
-            [$type, $discipline_ids, $object_type, $company] = explode('|', $key);
+            [$type, $discipline_ids, $object_type, $company, $category] = explode('|', $key);
             if($discipline_ids != '[]' && $object_type == 'yoga') {
                 $ids = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
-                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
-            } elseif($object_type == 'yoga' && $company == 'samadhi') {
+                if($object_type == 'yoga' && $company == 'samadhi' && $category = 'general') {
+                    $title = __('Yoga Booklet');
+                } else {
+                    $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
+                }
+            } elseif($object_type == 'yoga' && $company == 'samadhi' && $category = 'general') {
                 $title = __('Yoga Booklet');
             } else {
                 $title = '';
@@ -138,13 +142,17 @@ class CartRepository {
     }
 
 
-    public function getActiveBooklet() {
+    public function getActiveBooklet($company = null) {
         // Step 1: Fetch the active booklets
-        $booklets = Booklet::whereNull('desactivated_at')->where('object_type', 'yoga')->get();
+        if($company) {
+            $booklets = Booklet::whereNull('desactivated_at')->where('object_type', 'yoga')->where('company', $company)->where('is_available_unit', true)->orderBy('order')->get();
+        } else {
+            $booklets = Booklet::whereNull('desactivated_at')->where('object_type', 'yoga')->where('is_available_unit', true)->orderBy('order')->get();
+        }
 
         // Step 2: Group the booklets by unique keys (type, discipline_id, object_type, company)
         $groupedBooklets = $booklets->groupBy(function($booklet) {
-            return $booklet->type . '|' . $booklet->getRawOriginal('discipline_ids') . '|' . $booklet->object_type . '|' . $booklet->company;
+            return $booklet->type . '|' . $booklet->getRawOriginal('discipline_ids') . '|' . $booklet->object_type . '|' . $booklet->company .'|'. $booklet->category;
         });
 
         $groupedBooklets = $groupedBooklets->unique(function ($item, $key) {
@@ -153,25 +161,41 @@ class CartRepository {
 
         // Optional: Convert to a more readable format if needed
         $result = $groupedBooklets->mapWithKeys(function($group, $key) {
-            [$type, $discipline_ids, $object_type, $company] = explode('|', $key);
-            if($discipline_ids != '[]' && $object_type == 'yoga') {
+            [$type, $discipline_ids, $object_type, $company, $category] = explode('|', $key);
+            if(($discipline_ids != '[]' && $object_type == 'yoga') && $category == 'general') {
                 $ids = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
-                $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
-            } elseif($object_type == 'yoga' && $company == 'samadhi') {
+                if($object_type == 'yoga' && $company == 'samadhi' && $category = 'general') {
+                    $title = __('Yoga Booklet');
+                } else {
+                    $title = implode(', ', Yoga::whereIn('id', $ids)->get()->pluck('title')->toArray());
+                }
+            } elseif($object_type == 'yoga' && $company == 'samadhi' && $category == 'general') {
                 $title = __('Yoga Booklet');
+            } elseif($object_type == 'yoga' && $company == 'samadhi' && $category == 'enfant/ado') {
+                $title = __('Ado/Enfants (LUIGI)');
             } else {
                 $title = '';
             }
             if($discipline_ids != '[]') {
                 $discipline_ids_array = explode(',', str_replace(['[', ']', '"'], '', $discipline_ids));
-                $bk = Booklet::where('type', $type)
-                    ->whereIn('discipline_id', $discipline_ids_array)
+                $base = Booklet::where('type', $type)
+                    ->where('discipline_ids', $discipline_ids)
                     ->where('object_type', $object_type)
                     ->where('company', $company)
+                    ->where('category', $category)
                     ->whereNull('desactivated_at')
-                    ->get()
-                    ->map(function($b) {
-                        if($b->using_nb) {
+                    ->where('is_available_unit', true)
+                    ->orderBy('order')
+                    ->orderBy('sessions_nb')
+                    ->get();
+                $bk = $base->map(function($b) {
+                        if($b->using_nb == 1) {
+                            $used = auth()->user() ? auth()->user()->active_user_booklets->whereIn('booklet_id', $b->id)->count() : 0;
+
+                            if($used >= $b->using_nb) {
+                                return;
+                            }
+                        } else if($b->using_nb) {
                             $used = auth()->user() ? auth()->user()->active_user_booklets->where('booklet_id', $b->id)->count() : 0;
 
                             if($used >= $b->using_nb) {
@@ -184,7 +208,10 @@ class CartRepository {
                 $bk = Booklet::where('type', $type)
                     ->where('object_type', $object_type)
                     ->where('company', $company)
+                    ->where('category', $category)
                     ->whereNull('desactivated_at')
+                    ->where('is_available_unit', true)
+                    ->orderBy('order')
                     ->get()
                     ->map(function($b) {
                         if($b->using_nb) {
@@ -198,16 +225,21 @@ class CartRepository {
                     });
             }
 
-            $bk = $bk->whereNotNull();
+            //$bk = $bk->whereNotNull();
 
-            return [$title => [
-                'title' => $title,
-                'type' => $type,
-                'discipline_ids' => $discipline_ids,
-                'object_type' => $object_type,
-                'company' => $company,
-                'booklets' => $bk
-            ]];
+            if($bk->count()) {
+                return [$title => [
+                    'title' => $title,
+                    'type' => $type,
+                    'discipline_ids' => $discipline_ids,
+                    'object_type' => $object_type,
+                    'company' => $company,
+                    'booklets' => $bk,
+                    'category' => $category
+                ]];
+            } else {
+                return [];
+            }
         });
 
         return $result;
@@ -234,7 +266,58 @@ class CartRepository {
         return $output;
     }
 
-    public function store(int $event_id){
+    public function store(int $event_id, int $family_member, int $booklet){
+        $booklets_needed = CartRepository::getCartBookletNeeded();
+        $booklets_needed_details = CartRepository::getCartBookletNeededDetails();
+        $booklets_active = $this->getActiveBooklet();
+
+        if(!Reservation::where('event_id', $event_id)->where('student_id', $family_member)->whereNull('cancelled_at')->first()) {
+            $event = Event::find($event_id);
+            $discipline = $event->discipline;
+
+            if(get_class($discipline) == 'App\Models\Yoga') {
+                $type = 'yoga';
+            } else {
+                \Sentry\captureMessage("Type de discipline inconnu !");
+                return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement : type de discipline inconnu');
+            }
+
+            $user_booklet = auth()->user()->active_user_booklets->where('id', $booklet)->first();
+
+            if($event->participants == $event->participants_max) {
+                return redirect()->back()->with('error', 'Oops ! Quelqu\'un a été plus rapide : le cours de '. $event->discipline->title .' n\'est plus disponible.');
+            }
+            if($user_booklet && $user_booklet->sessions_left >= 1) {
+                $user_booklet->update([
+                    'sessions_left' => $user_booklet->sessions_left - 1,
+                    'sessions_used' => $user_booklet->sessions_used + 1
+                ]);
+
+                $event->update([
+                    'participants' => $event->participants + 1,
+                ]);
+
+                auth()->user()->reservation()->create([
+                    'discipline_id' => $event->discipline_id,
+                    'discipline_type' => $event->discipline_type,
+                    'user_booklet_id' => $user_booklet->id,
+                    'event_id' => $event_id,
+                    'session_id' => $user_booklet->session_id,
+                    'has_participated' => 0,
+                    'student_id' => $family_member,
+                    'debitor_id' => auth()->user()->id,
+                    'source' => 'Réservation côté client',
+                    'reservation_email_to_prof_sent_at' => now()
+                ]);
+            } else {
+                \Sentry\captureMessage("Problème de paiement !");
+                return redirect()->back()->with('error', 'Une erreur est survenue lors du paiement.');
+            }
+        }
+
+        return redirect()->route('dashboard.history')->with('success', 'Réservation effectuée avec succès !');
+
+        dd('ok');
         if($cart = Cart::where('event_id', $event_id)->where('user_id', auth()->user()->id)->first()) {
             if($cart->status == 'cancel') {
                 $cart->update([

@@ -17,7 +17,7 @@
                         <h1
                             class="font-butler text-2xl text-white sm:text-3xl md:text-4.5xl lg:text-5xl"
                         >
-                            {{ __('All Therapies') }}
+                            {{ __('Les thérapies douces') }}
                         </h1>
                         <div class="flex pt-2">
                             <a
@@ -27,7 +27,7 @@
                                 {{ __('Home') }}
                             </a>
                             <span class="px-2 font-hk text-base text-white">•</span>
-                            <span class="font-hk text-base text-white">{{ __('All Therapies') }}</span>
+                            <span class="font-hk text-base text-white">{{ __('Les thérapies douces') }}</span>
                         </div>
                     </div>
                 </div>
@@ -66,10 +66,117 @@
             </div>
             --}}
 
-
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-10 py-10">
-                @foreach($therapies as $object)
-                    <x-frontend.disciplines.collection-list.element :object="$object"></x-frontend.disciplines.collection-list.element>
+            <div class="md:grid md:grid-cols-2 gap-2">
+                <div class="flex flex-col">
+                    @foreach($cats->take(2) as $cat)
+                        <div>
+                        <h1
+                            class="mt-4 text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
+                        >
+                            {{ $cat->title }}
+                        </h1>
+                        <p class="pt-2 pb-4 font-hk text-secondary">
+                            Cliquez pour en savoir plus
+                        </p>
+                            @if($cat->therapies->count())
+                                <ul role="list" class="w-full divide-y divide-gray-100 rounded border border-grey-darker">
+                            @foreach($cat->therapies as $object)
+                                        <a
+                                            class="bg-white hover:bg-grey-light"
+                                            href="
+                                        @if(str_contains(url()->current(), 'yoga'))
+                                            {{ route('yoga_classes.show', ['yoga_class' => $object]) }}
+                                        @elseif(str_contains(url()->current(), 'therapie'))
+                                            {{ route('therapies.show', ['therapie' => $object]) }}
+                                        @elseif(str_contains(url()->current(), 'training'))
+                                            {{ route('trainings.show',  ['training' => $object]) }}
+                                        @elseif(str_contains(url()->current(), 'workshop'))
+                                            {{  route('workshops.show',  ['workshop' => $object]) }}
+                                        @endif
+                                    "
+                                        >
+                                    <li class="flex gap-x-4 py-5 px-4">
+                                        <img class="h-12 w-12 flex-none rounded-full bg-gray-50"
+                                             @if($object->image)
+                                                 src="{{ env('MANAGER_URL') .'/storage/'. $object->image }}"
+                                             @else
+                                                 src="/assets/img/banner-8.webp"
+                                             @endif alt=""
+                                        >
+                                        <div class="flex-auto">
+                                            <div class="flex items-baseline justify-between gap-x-4">
+                                                <p class="text-sm font-semibold leading-6 text-gray-900">{{ $object->title }}</p>
+                                                <p class="flex-none text-xs text-gray-600">
+                                                    {{ __('With:') }} {{ $object->prof->first_name }}
+                                                </p>
+                                            </div>
+                                            <p class="mt-1 line-clamp-2 text-sm leading-6 text-gray-600">
+                                                {{ strip_tags($object->short_description) }}
+                                            </p>
+                                        </div>
+                                    </li>
+                                </a>
+                                    @endforeach
+                        </ul>
+                            @endif
+                    </div>
+                    @endforeach
+                </div>
+                <div class="flex flex-col">
+                @foreach($cats->skip(2)->take(2) as $cat)
+                    @if($cat->therapies->count())
+                        <div>
+                    <h1
+                        class="mt-4 text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
+                    >
+                        {{ $cat->title }}
+                    </h1>
+                    <p class="pt-2 pb-4 font-hk text-secondary">
+                        Cliquez pour en savoir plus
+                    </p>
+                        @if($cat->therapies->count())
+                            <ul role="list" class="w-full divide-y divide-gray-100 rounded border border-grey-darker">
+                        @foreach($cat->therapies as $object)
+                                    <a
+                                        class="bg-white hover:bg-grey-light"
+                                        href="
+                                    @if(str_contains(url()->current(), 'yoga'))
+                                        {{ route('yoga_classes.show', ['yoga_class' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'therapie'))
+                                        {{ route('therapies.show', ['therapie' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'training'))
+                                        {{ route('trainings.show',  ['training' => $object]) }}
+                                    @elseif(str_contains(url()->current(), 'workshop'))
+                                        {{  route('workshops.show',  ['workshop' => $object]) }}
+                                    @endif
+                                "
+                                    >
+                                <li class="flex gap-x-4 py-5 px-4">
+                                    <img class="h-12 w-12 flex-none rounded-full bg-gray-50"
+                                         @if($object->image)
+                                             src="{{ env('MANAGER_URL') .'/storage/'. $object->image }}"
+                                         @else
+                                             src="/assets/img/banner-8.webp"
+                                         @endif alt=""
+                                    >
+                                    <div class="flex-auto">
+                                        <div class="flex items-baseline justify-between gap-x-4">
+                                            <p class="text-sm font-semibold leading-6 text-gray-900">{{ $object->title }}</p>
+                                            <p class="flex-none text-xs text-gray-600">
+                                                {{ __('With:') }} {{ $object->prof->first_name }}
+                                            </p>
+                                        </div>
+                                        <p class="mt-1 line-clamp-2 text-sm leading-6 text-gray-600">
+                                            {{ strip_tags($object->short_description) }}
+                                        </p>
+                                    </div>
+                                </li>
+                            </a>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </div>
+                    @endif
                 @endforeach
             </div>
         </div>

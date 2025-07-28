@@ -21,7 +21,7 @@
         </script>
     @endif
     <script>
-        if (!('hasCodeRunBefore1' in localStorage)) {
+        if (!('hasCodeRunBefore2' in localStorage)) {
             let timerInterval;
             Swal.fire({
                 title: "Bienvenue sur la nouvelle plateforme !",
@@ -44,7 +44,7 @@
                     console.log("I was closed by the timer");
                 }
             });
-            localStorage.hasCodeRunBefore1 = true;
+            localStorage.hasCodeRunBefore2 = true;
         }
     </script>
 @endsection

@@ -33,7 +33,9 @@ class CartController extends Controller
 
     public function add_to_cart() {
         $event_id = request()->input('event_id');
-        $this->repo->add_to_cart($event_id);
+        $family_member = request()->input('family_member');
+        $booklet = request()->input('booklet');
+        $this->repo->add_to_cart($event_id, $family_member, $booklet);
     }
 
     public function update_pending_cart() {
@@ -44,6 +46,7 @@ class CartController extends Controller
 
     public function step_1()
     {
+        session()->put('link', 'cart');
         foreach(auth()->user()->pendingCarts->where('status', 'new') as $cart) {
             if(auth()->user()->reservation->whereNull('cancelled_at')->pluck('event_id')->contains($cart->event_id)) {
                 $cart->delete();
@@ -274,6 +277,10 @@ class CartController extends Controller
             if ($b = request()->input('nb_booklet_' . $booklet->id)) {
                 $i = 0;
                 if ($b != 0) {
+                    $bk = UserBooklet::where('user_id', auth()->user()->id)->where('booklet_id', $booklet->id)->whereNotNull('paid_at')->first();
+                    if((!$booklet->using_number || $booklet->using_number != 0) && ($b > $booklet->using_number || $bk)) {
+                        return redirect()->back()->with('error', 'Vous ne pouvez choisir un carnet découverte qu\'une seule fois.');
+                    }
                     while ($i < $b) {
                         $ub = UserBooklet::create([
                             'user_id' => auth()->user()->id,

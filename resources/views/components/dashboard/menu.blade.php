@@ -14,6 +14,11 @@
             {{ __('My Booklets') }}
         </a>
 
+        <a href="{{ route('subscriptions.index') }}"
+           class="@if(str_contains(request()->route()->getName(), 'subscriptions.')) text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk">
+            Mes Abonnements
+        </a>
+
         <a href="{{ route('dashboard.family') }}"
            class="@if(session()->get('current_route') == 'dashboard.family') text-primary font-bold border-primary @else text-grey-darkest border-primary-lighter @endif transition-all hover:font-bold hover:text-primary px-4 py-3 border-l-2 hover:border-primary font-hk">
             {{ __('My Family') }}

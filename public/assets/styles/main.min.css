@@ -1,6 +1,9 @@
 .hover\:border-secondary:hover {
     border-color:#5D7074;
 }
+.border-secondary {
+    border-color:#5D7074;
+}
 
 .mr-auto {
     margin-right:auto;
@@ -3374,6 +3377,10 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .group:hover .group-hover\:hidden {
+  display: none;
+}
+
+.hidden {
   display: none;
 }
 

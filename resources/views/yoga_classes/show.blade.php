@@ -154,7 +154,9 @@
                     <div class="group flex pb-8">
                         <button class="btn btn-primary mr-4 md:mr-6 anchor_button" @click="activeTab = 'schedule'">{{ __('CALENDAR') }}</button>
                         <button class="btn btn-outline mr-4 md:mr-6 anchor_button" @click="activeTab = 'professionnel-information'">{{ __('TEACHER') }}</button>
-                        <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
+                        @if($yoga_class->reviews->count())
+                            <button class="btn btn-primary anchor_button" @click="activeTab = 'reviews'">{{ __('REVIEWS') }}</button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -174,8 +176,7 @@
                 </div>
                 <x-frontend.disciplines.discipline-carousel :disciplines="$yoga_classes"/>
             </div>
-
-            <div class="pb-20 md:pb-32">
+            {{--<div class="pb-20 md:pb-32">
                 <div class="mb-12 text-center">
                     <h2 class="font-butler text-3xl text-secondary md:text-4xl lg:text-4.5xl">
                         {{ __('Therapies & massages') }}
@@ -187,7 +188,7 @@
                     </p>
                 </div>
                 <x-frontend.disciplines.discipline-carousel :disciplines="$therapies" />
-            </div>
+            </div>--}}
         </div>
     </div>
 

@@ -5,60 +5,62 @@
         @foreach($booklet_active as $cat_title=>$cat_booklet)
             <h1 class="text-primary py-2 text-lg">{{ $cat_title }}</h1>
             @foreach($cat_booklet['booklets'] as $booklet)
-                <div class="flex justify-between border-t border-grey-dark py-2 booklet-item">
-                    <div class="flex items-center">
-                        <div
-                            class="flex justify-center"
-                            x-data="{ productQuantity:0 }"
-                        >
-                            <input
-                                type="number"
-                                id="nb_booklet_{{ $booklet->id }}"
-                                name="nb_booklet_{{ $booklet->id }}"
-                                class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
-                                x-model="productQuantity"
-                            />
-                            <input
-                                type="number"
-                                id="price_booklet_{{ $booklet->id }}"
-                                name="price_booklet_{{ $booklet->id }}"
-                                class="hidden price_booklet_input"
-                                value="{{ $booklet->price_ttc_avec_discount }}"
-                            />
-                            <div class="flex flex-col">
-                        <span
-                            class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1 booklet_nav_buttons"
-                            @if($booklet->using_nb)
-                                @click="productQuantity < {{ $booklet->using_nb }} ? productQuantity++ : productQuanity = {{ $booklet->using_nb }}"
-                            @else
-                                @click="productQuantity++"
-                            @endif
-                        >
-                            <i class="bx bxs-up-arrow pointer-events-none text-xs text-primary"></i>
-                        </span>
-                                <span
-                                    class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1 booklet_nav_buttons"
-                                    @click="productQuantity > 0 ? productQuantity-- : productQuanity = 0"
-                                >
-                            <i class="bx bxs-down-arrow pointer-events-none text-xs text-primary"></i>
-                        </span>
-                            </div>
-                        </div>
-                        <label class="ml-3 font-hk text-secondary" for="{{ $booklet->id }}">
-                            {{ $booklet->title }}
-                            @if($booklet->discount)
-                                <span class="ml-2 inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                                - {{ $booklet->discount->discount_percent }} %
+                @if($booklet)
+                    <div class="flex justify-between border-t border-grey-dark py-2 booklet-item">
+                        <div class="flex items-center">
+                            <div
+                                class="flex justify-center"
+                                x-data="{ productQuantity:0 }"
+                            >
+                                <input
+                                    type="number"
+                                    id="nb_booklet_{{ $booklet->id }}"
+                                    name="nb_booklet_{{ $booklet->id }}"
+                                    class="form-quantity form-input w-16 rounded-r-none py-0 px-2 text-center"
+                                    x-model="productQuantity"
+                                />
+                                <input
+                                    type="number"
+                                    id="price_booklet_{{ $booklet->id }}"
+                                    name="price_booklet_{{ $booklet->id }}"
+                                    class="hidden price_booklet_input"
+                                    value="{{ $booklet->price_ttc_avec_discount }}"
+                                />
+                                <div class="flex flex-col">
+                            <span
+                                class="flex-1 cursor-pointer rounded-tr border border-l-0 border-grey-darker bg-white px-1 booklet_nav_buttons"
+                                @if($booklet->using_nb)
+                                    @click="productQuantity < {{ $booklet->using_nb }} ? productQuantity++ : productQuanity = {{ $booklet->using_nb }}"
+                                @else
+                                    @click="productQuantity++"
+                                @endif
+                            >
+                                <i class="bx bxs-up-arrow pointer-events-none text-xs text-primary"></i>
                             </span>
-                            @endif
-                        </label>
+                                    <span
+                                        class="flex-1 cursor-pointer rounded-br border border-t-0 border-l-0 border-grey-darker bg-white px-1 booklet_nav_buttons"
+                                        @click="productQuantity > 0 ? productQuantity-- : productQuanity = 0"
+                                    >
+                                <i class="bx bxs-down-arrow pointer-events-none text-xs text-primary"></i>
+                            </span>
+                                </div>
+                            </div>
+                            <label class="ml-3 font-hk text-secondary" for="{{ $booklet->id }}">
+                                {{ $booklet->title }}
+                                @if($booklet->discount)
+                                    <span class="ml-2 inline-flex items-center bg-white rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
+                                    - {{ $booklet->discount->discount_percent }} %
+                                </span>
+                                @endif
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <label class="ml-3 font-hk text-primary" for="{{ $booklet->price_ttc_avec_discount }}">
+                                {{ __('Price') }}: {{ $booklet->price_ttc_avec_discount }}€
+                            </label>
+                        </div>
                     </div>
-                    <div class="flex items-center">
-                        <label class="ml-3 font-hk text-primary" for="{{ $booklet->price_ttc_avec_discount }}">
-                            {{ __('Price') }}: {{ $booklet->price_ttc_avec_discount }}€
-                        </label>
-                    </div>
-                </div>
+                @endif
             @endforeach
         @endforeach
         <div class="flex justify-between border-t border-grey-dark py-2">

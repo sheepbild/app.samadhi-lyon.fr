@@ -1,5 +1,5 @@
 <div class="mt-8 bg-grey-light sm:w-2/3 md:w-1/2 lg:mt-0 lg:w-1/3 items-start">
-    <div class="p-8">
+    <div class="p-3">
         <h3 class="font-hkbold pb-3 text-center text-2xl text-secondary sm:text-left">
             {{ __('Votre réservation') }}
         </h3>
@@ -28,6 +28,11 @@
                         ({{ Illuminate\Support\Carbon::parse($item->event->start)->since() }})<br>
                         avec {{ $item->event->discipline->prof->name }}
                     </p>
+                    <button type="submit">
+                        <i
+                            class="bx bx-pencil cursor-pointer text-xl text-grey-darkest"
+                        ></i>
+                    </button>
                     <form method="POST" action="/cart/{{$item->id}}/cancel">
                         @csrf
                         <input
@@ -35,12 +40,12 @@
                             name="cart_id"
                             value="{{$item->id}}"
                         />
-                            <button type="submit">
-                                <i
-                                    class="bx bx-x mr-6 cursor-pointer text-2xl text-grey-darkest sm:text-3xl ml-2"
-                                ></i>
-                            </button>
-                        </form>
+                        <button type="submit">
+                            <i
+                                class="bx bx-x cursor-pointer text-2xl text-grey-darkest sm:text-3xl"
+                            ></i>
+                        </button>
+                    </form>
                 </div>
             @endforeach
         </div>

@@ -28,12 +28,14 @@
             :class="{ 'active': activeTab === 'professionnel-information' }">
             {{ __('Professionnel Information') }}
         </span>
-        <span
-            @click="activeTab = 'reviews'"
-            class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
-            :class="{ 'active': activeTab === 'reviews' }">
-            {{ __('Reviews') }} ({{ $discipline->reviews->count() }})
-        </span>
+        @if($discipline->reviews->count() > 0)
+            <span
+                @click="activeTab = 'reviews'"
+                class="tab-item cursor-pointer border-t-2 border-transparent bg-white px-10 py-5 text-center font-hk font-bold text-secondary transition-colors hover:bg-grey-light sm:text-left"
+                :class="{ 'active': activeTab === 'reviews' }">
+                {{ __('Reviews') }} ({{ $discipline->reviews->count() }})
+            </span>
+        @endif
     </div>
     <div class="tab-content relative">
         @if((get_class($discipline) == 'App\Models\Therapie' && optional($discipline->prof)->has_therapist_subscription) || get_class($discipline) != 'App\Models\Therapie')

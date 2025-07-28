@@ -53,4 +53,9 @@ class Booklet extends Model
             'user_id'
         )->where('sessions_used', '<', $this->sessions_nb);
     }
+
+    public function scopeAvailableForSubscription($query) {
+        return $query->where('is_available_subscription', true)
+                    ->whereNull('desactivated_at');
+    }
 }

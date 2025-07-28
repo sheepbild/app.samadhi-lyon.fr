@@ -7,6 +7,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PilateController;
 use App\Http\Controllers\ProfessionnelController;
 use App\Http\Controllers\TherapiesController;
 use App\Http\Controllers\TrainingController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\WorkshopController;
 use App\Http\Controllers\YogaController;
 use App\Http\Controllers\ReviewsController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\SubscriptionController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Passwords\Confirm;
 use App\Livewire\Auth\Passwords\Email;
@@ -95,9 +97,13 @@ Route::middleware(['XssSanitizer'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
 
     Route::get('about', [HomeController::class, 'about'])->name('about');
+    Route::get('pro', [HomeController::class, 'pro'])->name('pro');
+    Route::get('unsubscribe/{hash}', [HomeController::class, 'unsubscribe'])->name('unsubscribe');
 
     Route::post('events/generate_slots/{event}', [EventController::class, 'generate_slots'])->name('events.generate_slots');
+    Route::post('events/generate_cart/{event}', [EventController::class, 'generate_cart'])->name('events.generate_cart');
     Route::post('events/add_to_cart', [CartController::class, 'add_to_cart'])->name('events.add_to_cart');
+    Route::post('events/add_to_wishlist', [CartController::class, 'add_to_wishlist'])->name('events.add_to_wishlist');
     Route::post('events/add_slot_to_cart', [CartController::class, 'add_slot_to_cart'])->name('events.add_slot_to_cart');
     Route::post('therapies/get_events/{therapie}', [TherapiesController::class, 'get_events'])->name('therapies.get_events');
     Route::post('events/get_events', [EventController::class, 'get_events'])->name('events.get_events');
@@ -110,14 +116,27 @@ Route::middleware(['XssSanitizer'])->group(function () {
     Route::get('yoga_classes', [YogaController::class, 'index'])->name('yoga_classes.index');
     Route::get('yoga_classes/{yoga_class:id}', [YogaController::class, 'show'])->name('yoga_classes.show');
 
-    Route::get('therapies', [TherapiesController::class, 'index'])->name('therapies.index');
+    Route::get('pilates', [PilateController::class, 'index'])->name('pilates.index');
+    Route::get('pilates/{yoga_class:id}', [PilateController::class, 'show'])->name('pilates.show');
+
+    Route::get('therapies/index/{type}', [TherapiesController::class, 'index'])->name('therapies.index');
     Route::get('therapies/{therapie:id}', [TherapiesController::class, 'show'])->name('therapies.show');
+
+    Route::get('free_events', [WorkshopController::class, 'index'])->name('free_events.index');
+    Route::get('trainings/{training:id}', [WorkshopController::class, 'show'])->name('free_events.show');
 
     Route::get('trainings', [TrainingController::class, 'index'])->name('trainings.index');
     Route::get('trainings/{training:id}', [TrainingController::class, 'show'])->name('trainings.show');
 
     Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
     Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name('workshops.show');
+
+    Route::get('subscriptions', [SubscriptionController::class, 'plans'])->name('subscriptions.plans');
+    Route::get('subscriptions/my', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+    Route::get('subscriptions/{company}', [SubscriptionController::class, 'showCompanyPlans'])->name('subscriptions.company');
+    Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.subscribe');
+    Route::get('subscriptions/{subscription}/success', [SubscriptionController::class, 'success'])->name('subscriptions.success');
+    Route::post('subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
 
     Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
     Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);

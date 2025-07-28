@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\PaymentMode;
 use App\Models\Therapie;
+use App\Models\User;
+use App\Repositories\CartRepository;
 use App\Repositories\EventRepository;
 use Illuminate\Http\Request;
 use App\Models\Yoga;
@@ -11,12 +14,25 @@ use Illuminate\Support\Carbon;
 
 class YogaController extends Controller
 {
+    protected $repo;
+
+    public function __construct()
+    {
+        $this->repo = new CartRepository();
+    }
+
     public function index()
     {
         session()->put('link', 'yoga_classes');
 
+        $booklet_active = $this->repo->getActiveBooklet('samadhi');
+        $pay_cart = request()->input('pay_cart');
+
         return view('yoga_classes.index', [
-            'yogas' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
+            'yogas' => Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->get()->shuffle(),
+            'booklet_active' => $booklet_active,
+            'paymentMode' => PaymentMode::all(),
+            'pay_cart' => $pay_cart,
         ]);
     }
 
@@ -32,7 +48,7 @@ class YogaController extends Controller
         $events = EventRepository::generate_calendar($allEvents);
 
         if($nextEvent = Event::where('discipline_type', 'yoga')->where('discipline_id', $yoga_class->id)->where('end', '>=', now())->first()) {
-            $nextDate = '- Prochaine séance : '. Carbon::parse($nextEvent->end)->since() .' (le '. Carbon::parse($nextEvent->end)->format('d/m/Y') .')';
+            $nextDate = 'Prochaine séance : '. Carbon::parse($nextEvent->end)->since() .' (le '. Carbon::parse($nextEvent->end)->format('d/m/Y') .')';
         } else {
             $nextDate = '';
         }

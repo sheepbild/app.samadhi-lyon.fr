@@ -14,7 +14,7 @@ class ReviewsController extends Controller
             'rating' => 'required'
         ]);
 
-        try{
+        try {
             $arr = [
                 'user_id' => auth()->user()->id,
                 'discipline_id' => request('discipline'),

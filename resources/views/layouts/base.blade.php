@@ -36,17 +36,17 @@
 
         <link
             rel="canonical"
-            href="https://elyssi.redpixelthemes.com/"
+            href="https://samadhi-lyon.fr/"
         />
 
         <meta
             property="og:url"
-            content="https://elyssi.redpixelthemes.com/"
+            content="https://samadhi-lyon.fr/"
         />
 
         <meta
             name="description"
-            content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            content="Samadhi est un centre de yoga, pilates et thérapies douces situé à Sainte-Foy-lès-Lyon"
         />
 
         <meta property="og:site_name" content="{{ config('app.name') }}" />
@@ -60,6 +60,10 @@
         <meta name="twitter:site" content="@tailwindmade" />
 
         <style>
+            .hover\:bg-gray-50:hover {
+                background-color:#f9fafb;
+            }
+
             .attachment__caption {
                 display: none;
             }

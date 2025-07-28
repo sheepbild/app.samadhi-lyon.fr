@@ -20,10 +20,7 @@ class Yoga extends Model
     public function prof() {
         return $this->belongsTo(User::class, 'prof_id');
     }
-//    public function avis() {
-//        return $this->hasMany(Avis::class, 'discipline_id')
-//            ->where('discipline', 'yoga');
-//    }
+
     public function reviews()
     {
         return $this->hasMany(Review::class, 'discipline_id')

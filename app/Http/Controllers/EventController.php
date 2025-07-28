@@ -23,7 +23,7 @@ class EventController extends Controller
     public function get_events() {
         $dt = new DateTime();
         if($start = request()->input('start')) {
-            if($start < now()) {
+            if($start < now()->format('Y-m-d')) {
                 $start_dt = Carbon::now()->format('Y-m-d H:i:s');
             } else {
                 $start_dt = Carbon::parse($start)->format('Y-m-d H:i:s');
@@ -32,15 +32,19 @@ class EventController extends Controller
             $start_dt = $dt->modify('-2 weeks')->format('Y-m-d H:i:s');
         }
         if($end = request()->input('end')) {
-            if($end < now()) {
-                $end = Carbon::now()->format('Y-m-d H:i:s');
+            if($end < now()->format('Y-m-d')) {
+                $end_dt = Carbon::now()->format('Y-m-d H:i:s');
             } else {
                 $end_dt = Carbon::parse($end)->format('Y-m-d H:i:s');
             }
         } else {
             $end_dt = $dt->modify('+3 months')->format('Y-m-d H:i:s');
         }
-        $yoga_samadhi = Yoga::where('company', 'samadhi')->get()->pluck('id')->toArray();
+        if($company = request()->input('company')) {
+            $yoga_samadhi = Yoga::where('company', $company)->get()->pluck('id')->toArray();
+        } else {
+            $yoga_samadhi = Yoga::where('company', 'samadhi')->get()->pluck('id')->toArray();
+        }
         if(request()->discipline_type) {
             $allEvents = Event::where('start', '>=', $start_dt)
                 ->where('start', '<=', $end_dt)
@@ -55,7 +59,7 @@ class EventController extends Controller
         if($discipline_id = request()->input('discipline_id')) {
             $allEvents = $allEvents->where('discipline_id', $discipline_id)->where('discipline_type', 'yoga');
         } else {
-            $allEvents = $allEvents->whereIn('discipline_id', $yoga_samadhi);
+            $allEvents = $allEvents->whereIn('discipline_id', $yoga_samadhi)->where('discipline_type', 'yoga');
         }
         $allEvents = $allEvents->get();
 
@@ -66,6 +70,12 @@ class EventController extends Controller
 
     public function generate_slots(Event $event) {
         $slots = $this->repo->generateSlots($event);
+
+        return $slots;
+    }
+
+    public function generate_cart(Event $event) {
+        $slots = $this->repo->generateCart($event);
 
         return $slots;
     }

@@ -5,18 +5,27 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Therapie;
+use App\Models\TherapieCategorie;
 use App\Repositories\EventRepository;
 use Exception;
 use Illuminate\Support\Carbon;
 
 class TherapiesController extends Controller
 {
-    public function index(Therapie $therapie)
+    public function index($type)
     {
         session()->put('link', 'therapies');
 
+        if($type == 'therapy') {
+            $cats = TherapieCategorie::where('id', '<>', 5)->get();
+        } elseif($type == 'massage') {
+            $cats = TherapieCategorie::where('id', 5)->get();
+        } else {
+            abort(403);
+        }
+
         return view('therapies.index', [
-            'therapies' => Therapie::whereNull('desactivated_at')->get()->shuffle(),
+            'cats' => $cats,
         ]);
     }
 

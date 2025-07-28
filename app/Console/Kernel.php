@@ -12,7 +12,11 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Process subscription renewals daily at 3 AM
+        $schedule->command('subscriptions:process')
+                 ->dailyAt('03:00')
+                 ->withoutOverlapping()
+                 ->emailOutputOnFailure('admin@samadhi-lyon.fr');
     }
 
     /**

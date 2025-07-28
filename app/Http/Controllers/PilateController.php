@@ -5,13 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\PaymentMode;
 use App\Models\Therapie;
+use App\Models\SubscriptionPlan;
 use App\Repositories\CartRepository;
 use App\Repositories\EventRepository;
-use Illuminate\Http\Request;
 use App\Models\Yoga;
 use Illuminate\Support\Carbon;
 
-class YogaController extends Controller
+class PilateController extends Controller
 {
     protected $repo;
 
@@ -22,22 +22,29 @@ class YogaController extends Controller
 
     public function index()
     {
-        session()->put('link', 'yoga_classes');
+        session()->put('link', 'pilates');
 
-        $booklet_active = $this->repo->getActiveBooklet('samadhi');
+        $booklet_active = $this->repo->getActiveBooklet('cp pilates');
         $pay_cart = request()->input('pay_cart');
+        
+        $subscriptionPlans = SubscriptionPlan::active()
+            ->with('booklet')
+            ->where('company', 'cp pilates')
+            ->orderBy('display_order')
+            ->get();
 
-        return view('yoga_classes.index', [
-            'yogas' => Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->get()->shuffle(),
+        return view('pilates.index', [
+            'yogas' => Yoga::whereNull('desactivated_at')->where('company', 'cp pilates')->get()->shuffle(),
             'booklet_active' => $booklet_active,
             'paymentMode' => PaymentMode::all(),
             'pay_cart' => $pay_cart,
+            'subscriptionPlans' => $subscriptionPlans,
         ]);
     }
 
     public function show(Yoga $yoga_class)
     {
-        session()->put('link', 'yoga_classes');
+        session()->put('link', 'pilates');
 
         $event = $yoga_class->getNextEventAttribute()->first();
 
@@ -52,9 +59,9 @@ class YogaController extends Controller
             $nextDate = '';
         }
 
-        return view('yoga_classes.show', [
+        return view('pilates.show', [
             'yoga_class' => $yoga_class,
-            'yoga_classes' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
+            'pilates' => Yoga::whereNull('desactivated_at')->get()->shuffle(),
             'therapies' => $therapies,
             'events' => $events,
             'event' => $event,

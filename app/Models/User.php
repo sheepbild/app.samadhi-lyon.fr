@@ -67,6 +67,15 @@ class User extends Authenticatable
         return $this->user_booklets->where('expired_at', '>=', now())->where('sessions_left', '>=', 1)->whereNotNull('paid_at');
     }
 
+    public function family_members(){
+        return $this->belongsToMany(
+            User::class,
+            "family",
+            'owner_id',
+            'user_id'
+        );
+    }
+
     public function reservation(){
         return $this->hasMany(Reservation::class, 'student_id');
     }
@@ -88,6 +97,14 @@ class User extends Authenticatable
             'student_id',
             'event_id'
         )->withPivot(['reservations.id','cancelled_at']);
+    }
+
+    public function subscriptions() {
+        return $this->hasMany(Subscription::class, 'user_id');
+    }
+
+    public function activeSubscriptions() {
+        return $this->subscriptions()->where('status', 'active');
     }
 
     public function slots(){

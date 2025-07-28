@@ -3,7 +3,9 @@
 namespace App\Repositories;
 
 
+use App\Models\Booklet;
 use App\Models\Event;
+use App\Models\Reservation;
 use DateTime;
 use Exception;
 use Illuminate\Support\Carbon;
@@ -78,7 +80,11 @@ class EventRepository {
                     );
             }
 
-            $status = optional($cart)->status;
+            if(Reservation::where('event_id', $event->id)->where('student_id', optional(auth()->user())->id)->whereNull('cancelled_at')->first()) {
+                $status = 'delivered';
+            } else {
+                $status = optional($cart)->status;
+            }
             $is_grey = ($event->start < now()->format('Y-m-d H:i:s') || $places < 1);
             if($event->discipline_type == 'slot') {
                 $color = '#D3D3D3';
@@ -151,6 +157,41 @@ class EventRepository {
         }
 
         return $timeSlots;
+    }
+
+    function generateCart(Event $event) {
+        if($user = auth()->user()) {
+            $family = $user->family_members->pluck('name', 'id')->toArray();
+            $family[$user->id] = $user->name;
+        } else {
+            $family = [];
+        }
+
+        $family_select = '<p style="padding:10px 0 10px 0"><label for="family_member_swal">Pour qui souhaitez-vous réserver ?</label></p><select id="family_member_swal" name="family_member_swal" class="swal2-select" style="width:100%; margin:0 !important;">';
+
+        foreach($family as $id=>$member) {
+            $family_select .= '<option value="'. $id .'">'. $member .'</option>';
+        }
+        $family_select .= '</select>';
+
+        $booklet_ids = Booklet::whereJsonContains('discipline_ids', strval($event->discipline_id))->get()->pluck('id')->toArray();
+
+        if($user) {
+            $booklets_active = auth()->user()->active_user_booklets->whereIn('booklet_id', $booklet_ids)
+                ->mapWithKeys(function($booklet) {
+                    return [$booklet->id => $booklet->booklet->title];
+                })->toArray();
+        } else {
+            $booklets_active = [];
+        }
+
+        $booklet_select = '<p style="padding:10px 0 10px 0"><label for="booklet_swal">Quel carnet d\'offre souhaitez-vous utiliser ?</label></p><select name="booklet_swal" class="swal2-select" id="booklet_swal" style="width:100%; margin:0 !important;">';
+        foreach($booklets_active as $id=>$booklet) {
+            $booklet_select .= '<option value="'. $id .'">'. $booklet .'</option>';
+        }
+        $booklet_select .= '</select>';
+
+        return [$family_select, $booklet_select, count($booklets_active)];
     }
 
     public static function time_difference(string $eventStart){

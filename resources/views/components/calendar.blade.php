@@ -1,12 +1,13 @@
-@props(['discipline' => null, 'discipline_type' => null])
+@props(['discipline' => null, 'discipline_type' => null, 'company' => null])
 <div>
-    <div id="loading-calendar" style="display:flex;">
-        <img src="/assets/img/loading.gif" alt="" style="width:100px;">
-        <span class="mt-8 ml-3">Chargement du calendrier</span>
+    <div id="loading-calendar" class="flex mb-2">
+        <img src="/assets/img/loading.gif" alt="" style="width:50px;">
+        <span class="mt-4 ml-3">Chargement du calendrier</span>
     </div>
     <div id="calendar"></div>
     @push('scripts')
         <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+        <script src='{{ asset('assets/js/libs/fullcalendar/locales-all.global.min.js') }}'></script>
         <script type="module">
         document.addEventListener('DOMContentLoaded', function () {
             function fetchEvents() {
@@ -17,7 +18,8 @@
                             start: calendar.view.activeStart.toISOString().split('T')[0],
                             end: calendar.view.activeEnd.toISOString().split('T')[0],
                             @if($discipline) discipline_id: {{ $discipline->id }}, @endif
-                            @if($discipline) discipline_type: '{{ $discipline_type }}' @endif
+                            @if($discipline_type) discipline_type: '{{ $discipline_type }}', @endif
+                            @if($company) company: '{{ $company }}' @endif
                         },
                         type: "POST",
                         success: function (data) {
@@ -31,12 +33,31 @@
                 });
             }
 
-            function add_to_cart(event_id) {
+            function generateCart(slot_id) {
+                return new Promise(function(resolve, reject) {
+                    $.ajax({
+                        url: '/events/generate_cart/' + slot_id,
+                        type: "POST",
+                        success: function(data) {
+                            // Resolve the promise with the data
+                            resolve(data);
+                        },
+                        error: function(error) {
+                            // Reject the promise if there is an error
+                            reject(error);
+                        }
+                    });
+                });
+            }
+
+            function add_to_cart(event_id, family_member, booklet) {
                 return new Promise(function (resolve, reject) {
                     $.ajax({
                         url: '/events/add_to_cart',
                         data: {
                             'event_id': event_id,
+                            'family_member':family_member,
+                            'booklet':booklet
                         },
                         type: "POST",
                         success: function (data) {
@@ -176,59 +197,206 @@
                 },
                 eventClick: function (info) {
                     let places = info.event.extendedProps.places;
-                    if (info.event.extendedProps.is_active) {
-                        Swal.fire({
-                            title: "{{ __('Do you want to make a reservation?') }}",
-                            html: `${info.event.title}
-                                <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}
-                                <br> {{ __('Free Places') }}:
-                                ${places}`,
-                            confirmButtonColor: "#5D7074",
-                            icon:"question",
-                            denyButtonColor: "#5D7074",
-                            cancelButtonColor: "#B57467",
-                            @if(!str_contains(request()->route()->getName(), 'show'))
-                            confirmButtonText: "{{ __('See class details') }}",
-                            showConfirmButton:true,
-                            @else
-                            showConfirmButton:false,
-                            @endif
-                            showDenyButton: true,
-                            @if(auth()->check())
-                            denyButtonText: "{{ __('Yes, add to cart') }}",
-                            @else
-                            denyButtonText: "{{ __('Oui, se connecter') }}",
-                            @endif
-                            showCancelButton: true,
-                            cancelButtonText: "{{ __('Cancel') }}"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.open(info.event.extendedProps.class_url + "_blank")
-                            }
-                            if (result.isDenied) { //Add to cart
-                                @if(auth()->check())
-                                add_to_cart(info.event._def.publicId)
-                                    .then(function () {
-                                        toastr.success("Réservation ajoutée au panier. Confirmez votre choix dès maintenant !", "Succès !", {
-                                            timeOut: "3000", closeButton: !0
-                                        });
-                                        refreshEvents(calendar);
-                                        updateCart();
-                                    })
-                                    .catch(function (error) {
-                                        console.error('Error fetching slots:', error);
-                                    });
+                    let timerInterval;
+                    Swal.fire({
+                        title: "Chargement...",
+                        html: "Merci d'attendre quelques secondes",
+                        timer: 7000,
+                        timerProgressBar: true,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        },
+                        willClose: () => {
+                            clearInterval(timerInterval);
+                        }
+                    }).then((result) => {
+                        /* Read more about handling dismissals below */
+                        if (result.dismiss === Swal.DismissReason.timer) {
+                            console.log("I was closed by the timer");
+                        }
+                    });
 
+                    let family_member = null;
+                    let booklet = null;
+
+                    generateCart(info.event.id)
+                        .then(function (data) {
+                            if(data[2] < 1) {
                                 Swal.fire({
-                                    title: "{{ __('Séance ajoutée au panier !') }}",
+                                    @if(!auth()->check())
+                                    title: "{{ __('Vous n\'êtes pas connecté') }}",
+                                    @else
+                                    title: "{{ __('Vous n\'avez pas de carnet disponible !') }}",
+                                    @endif
+                                    html: `${info.event.title}
+                                    <br>{{ __('Duration:') }}
+                                    ${info.event.extendedProps.duration_class}
+                                    | {{ __('Free Places') }}:
+                                    ${places}`,
+                                    confirmButtonColor: "#5D7074",
+                                    @if(!auth()->check())
+                                    icon:"warning",
+                                    @else
+                                    icon:"question",
+                                    @endif
+                                    denyButtonColor: "#5D7074",
+                                    cancelButtonColor: "#B57467",
+                                    @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                    @else
+                                    showConfirmButton:false,
+                                    @endif
+                                    showDenyButton: true,
+                                    @if(!auth()->check())
+                                        denyButtonText: "{{ __('Se connecter') }}",
+                                    @else
+                                        denyButtonText: "{{ __('Acheter un carnet') }}",
+                                    @endif //
+                                    showCancelButton: true,
+                                    cancelButtonText: "{{ __('Cancel') }}"
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.open(info.event.extendedProps.class_url + "_blank")
+                                    }
+                                    if (result.isDenied) { //Add to cart
+                                        @if(auth()->check())
+                                            document.location.href = '#booklet_anchor';
+                                        @else
+                                            document.location.href = '{{ route('login') }}?add_to_cart='+ info.event._def.publicId;
+                                        @endif
+                                    }
+                                });
+                            } else if (info.event.extendedProps.is_active) {
+                                Swal.fire({
+                                    title: "{{ __('Souhaitez-vous réserver ?') }}",
+                                    html: `${info.event.title}
+                                    <br>{{ __('Duration:') }}
+                                    ${info.event.extendedProps.duration_class}
+                                    | {{ __('Free Places') }}:
+                                    ${places} <br>
+                                    ${data[0]}
+                                    ${data[1]}`,
+                                    preDeny: () => {
+                                        family_member = $('#family_member_swal').val();
+                                        booklet = $('#booklet_swal').val();
+                                    },
+                                    confirmButtonColor: "#5D7074",
+                                    icon:"question",
+                                    denyButtonColor: "#5D7074",
+                                    cancelButtonColor: "#B57467",
+                                    @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                    @else
+                                    showConfirmButton:false,
+                                    @endif
+                                    showDenyButton: true,
+                                    @if(auth()->check())
+                                    denyButtonText: "Réserver maintenant",
+                                    @else
+                                    denyButtonText: "{{ __('Oui, se connecter') }}",
+                                    @endif
+                                    showCancelButton: true,
+                                    cancelButtonText: "{{ __('Cancel') }}"
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.open(info.event.extendedProps.class_url + "_blank")
+                                    }
+                                    if (result.isDenied) { //Add to cart
+                                        @if(auth()->check())
+                                        add_to_cart(info.event._def.publicId, family_member, booklet)
+                                        .then(function () {
+                                            toastr.success("Réservation confirmée avec succès !", "Succès !", {
+                                                timeOut: "3000", closeButton: !0
+                                            });
+                                            refreshEvents(calendar);
+                                            updateCart();
+                                        })
+                                        .catch(function (error) {
+                                            console.error('Error fetching slots:', error);
+                                        });
+
+                                        Swal.fire({
+                                            title: "{{ __('Réservation effectuée avec succès !') }}",
+                                            icon: "success",
+                                            html: `${info.event.title}
+                                            <br>{{ __('Duration:') }}
+                                                        ${info.event.extendedProps.duration_class}
+                                            <br> {{ __('Free Places') }}:
+                                            ${places}`,
+                                            confirmButtonColor: "#5D7074",
+                                            denyButtonColor: "#5D7074",
+                                            cancelButtonColor: "#B57467",
+                                            confirmButtonText: "{{ __('Voir mes réservations') }}",
+                                            showConfirmButton:true,
+                                            showCancelButton: true,
+                                            cancelButtonText: "{{ __('Cancel') }}"
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                window.open("/dashboard/history")
+                                            }
+                                        });
+                                        @else
+                                            document.location.href = '{{ route('login') }}?add_to_cart='+ info.event._def.publicId;
+                                        @endif
+                                    }
+                                });
+                            } else if(info.event.extendedProps.places == 0) {
+                                Swal.fire({
+                                    title: "{{ __('Ce cours est plein :(') }}",
+                                    html: `${info.event.title}
+                                    <br>{{ __('Duration:') }}
+                                    ${info.event.extendedProps.duration_class}`,
+                                    confirmButtonColor: "#5D7074",
+                                    icon: "error",
+                                    denyButtonColor: "#5D7074",
+                                    cancelButtonColor: "#B57467",
+                                    @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                    @else
+                                    showConfirmButton:false,
+                                    @endif
+                                    showCancelButton: true,
+                                    cancelButtonText: "{{ __('Cancel') }}"
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.open(info.event.extendedProps.class_url + "_blank")
+                                    }
+                                });
+                            } else if(info.event.extendedProps.status == 'delivered') {
+                                Swal.fire({
+                                    title: "{{ __('Vous êtes déjà inscrit.') }}",
                                     html: `${info.event.title}
                                 <br>{{ __('Duration:') }}
-                                    ${info.event.extendedProps.duration_class}
-                                <br> {{ __('Free Places') }}:
-                                ${places}`,
+                                    ${info.event.extendedProps.duration_class}`,
+                                    confirmButtonColor: "#5D7074",
+                                    icon: "success",
+                                    denyButtonColor: "#5D7074",
+                                    cancelButtonColor: "#B57467",
+                                    @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                    @else
+                                    showConfirmButton:false,
+                                    @endif
+                                    showCancelButton: true,
+                                    cancelButtonText: "{{ __('Cancel') }}"
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.open(info.event.extendedProps.class_url + "_blank")
+                                    }
+                                });
+                            } else if(info.event.extendedProps.status == 'new') {
+                                Swal.fire({
+                                    title: "{{ __('Cours ajouté au panier.') }}",
+                                    html: `${info.event.title}
+                                <br>{{ __('Duration:') }}
+                                    ${info.event.extendedProps.duration_class}`,
                                     confirmButtonColor: "#5D7074",
                                     denyButtonColor: "#5D7074",
+                                    icon: "success",
                                     cancelButtonColor: "#B57467",
                                     confirmButtonText: "{{ __('Voir mon panier') }}",
                                     showConfirmButton:true,
@@ -239,100 +407,33 @@
                                         window.open("/cart/step_1")
                                     }
                                 });
-                                @else
-                                    document.location.href = '{{ route('login') }}?add_to_cart='+ info.event._def.publicId;
-                                @endif
-                            }
-                        });
-                    } else if(info.event.extendedProps.places == 0) {
-                        Swal.fire({
-                            title: "{{ __('Ce cours est plein :(') }}",
-                            html: `${info.event.title}
-                                    <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}`,
-                            confirmButtonColor: "#5D7074",
-                            icon: "error",
-                            denyButtonColor: "#5D7074",
-                            cancelButtonColor: "#B57467",
-                            @if(!str_contains(request()->route()->getName(), 'show'))
-                            confirmButtonText: "{{ __('See class details') }}",
-                            showConfirmButton:true,
-                            @else
-                            showConfirmButton:false,
-                            @endif
-                            showCancelButton: true,
-                            cancelButtonText: "{{ __('Cancel') }}"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.open(info.event.extendedProps.class_url + "_blank")
-                            }
-                        });
-                    } else if(info.event.extendedProps.status == 'delivered') {
-                        Swal.fire({
-                            title: "{{ __('Vous êtes déjà inscrit.') }}",
-                            html: `${info.event.title}
+                            } else {
+                                Swal.fire({
+                                    title: "{{ __('Ce cours est terminé.') }}",
+                                    html: `${info.event.title}
                                 <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}`,
-                            confirmButtonColor: "#5D7074",
-                            icon: "success",
-                            denyButtonColor: "#5D7074",
-                            cancelButtonColor: "#B57467",
-                            @if(!str_contains(request()->route()->getName(), 'show'))
-                            confirmButtonText: "{{ __('See class details') }}",
-                            showConfirmButton:true,
-                            @else
-                            showConfirmButton:false,
-                            @endif
-                            showCancelButton: true,
-                            cancelButtonText: "{{ __('Cancel') }}"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.open(info.event.extendedProps.class_url + "_blank")
+                                    ${info.event.extendedProps.duration_class}`,
+                                    confirmButtonColor: "#5D7074",
+                                    denyButtonColor: "#5D7074",
+                                    cancelButtonColor: "#B57467",
+                                    icon: "error",
+                                    @if(!str_contains(request()->route()->getName(), 'show'))
+                                    confirmButtonText: "{{ __('See class details') }}",
+                                    showConfirmButton:true,
+                                    @else
+                                    showConfirmButton:false,
+                                    @endif
+                                    showCancelButton: true,
+                                    cancelButtonText: "{{ __('Cancel') }}"
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.open(info.event.extendedProps.class_url + "_blank")
+                                    }
+                                });
                             }
-                        });
-                    } else if(info.event.extendedProps.status == 'new') {
-                        Swal.fire({
-                            title: "{{ __('Cours ajouté au panier.') }}",
-                            html: `${info.event.title}
-                                <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}`,
-                            confirmButtonColor: "#5D7074",
-                            denyButtonColor: "#5D7074",
-                            icon: "success",
-                            cancelButtonColor: "#B57467",
-                            confirmButtonText: "{{ __('Voir mon panier') }}",
-                            showConfirmButton:true,
-                            showCancelButton: true,
-                            cancelButtonText: "{{ __('Cancel') }}"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.open("/cart/step_1")
-                            }
-                        });
-                    } else {
-                        Swal.fire({
-                            title: "{{ __('Ce cours est terminé.') }}",
-                            html: `${info.event.title}
-                                <br>{{ __('Duration:') }}
-                            ${info.event.extendedProps.duration_class}`,
-                            confirmButtonColor: "#5D7074",
-                            denyButtonColor: "#5D7074",
-                            cancelButtonColor: "#B57467",
-                            icon: "error",
-                            @if(!str_contains(request()->route()->getName(), 'show'))
-                            confirmButtonText: "{{ __('See class details') }}",
-                            showConfirmButton:true,
-                            @else
-                            showConfirmButton:false,
-                            @endif
-                            showCancelButton: true,
-                            cancelButtonText: "{{ __('Cancel') }}"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.open(info.event.extendedProps.class_url + "_blank")
-                            }
-                        });
-                    }
+
+
+                    })
                 },
                 eventRender: function(event, element, view) {
                     refreshEvents(calendar);

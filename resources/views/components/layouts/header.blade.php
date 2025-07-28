@@ -75,7 +75,7 @@
             </a>
             <div class="flex items-center">
                 <a
-                    href="{{ route('dashboard.account') }}"
+                    href="{{ route('dashboard.history') }}"
                     class="group rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:p-4"
                 >
                     <img
@@ -90,7 +90,7 @@
                     />
                 </a>
 
-                <a
+                {{--<a
                     href="{{ route('cart.step_1') }}"
                     class="relative group ml-2 hidden rounded-full border-2 border-transparent p-2 transition-all hover:border-secondary sm:ml-3 sm:p-4 md:ml-5 lg:ml-8 lg:block"
                 >
@@ -104,7 +104,7 @@
                         class="hidden h-5 w-5 group-hover:block sm:h-6 sm:w-6 md:h-8 md:w-8"
                         alt="icon cart hover"
                     />
-                    <span style="z-index:300;" id="pendingCartsCount" class="bg-white top-0 right-0 absolute inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">
+                    <span style="z-index:300;" id="pendingCartsCount" class="bg-white top-0 right-0 absolute inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-contessa-700 ring-1 ring-inset ring-contessa-600/20">
                         {{ number_format(optional(optional(auth()->user())->pendingCarts)->count(), 0) }}
                     </span>
                 </a>
@@ -145,7 +145,7 @@
               class="hidden h-5 w-5 group-hover:block sm:h-6 sm:w-6 md:h-8 md:w-8"
               alt="icon cart hover"
           />
-        </a>
+        </a>--}}
             </div>
         </div>
         <x-layouts.menu></x-layouts.menu>
