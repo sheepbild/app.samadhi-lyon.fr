@@ -53,6 +53,10 @@ class StripeWebhookController extends Controller
                 $this->handleInvoicePaymentFailed($event['data']['object']);
                 break;
                 
+            case 'checkout.session.expired':
+                $this->handleCheckoutSessionExpired($event['data']['object']);
+                break;
+                
             default:
                 \Log::info('Unhandled webhook event type', ['type' => $event['type']]);
         }
@@ -100,10 +104,58 @@ class StripeWebhookController extends Controller
         if ($invoice['subscription']) {
             $subscription = Subscription::where('stripe_subscription_id', $invoice['subscription'])->first();
             
-            if ($subscription && $subscription->status !== 'active') {
-                $subscription->update(['status' => 'active']);
+            if ($subscription) {
+                // Update subscription status if needed
+                if ($subscription->status !== 'active') {
+                    $subscription->update(['status' => 'active']);
+                }
+                
+                // Create new booklet for recurring payment (skip first invoice as it's handled in success callback)
+                if ($invoice['billing_reason'] === 'subscription_cycle') {
+                    $this->createSubscriptionBooklet($subscription);
+                    \Log::info('Created booklet for recurring payment', [
+                        'subscription_id' => $subscription->id,
+                        'invoice_id' => $invoice['id']
+                    ]);
+                }
             }
         }
+    }
+    
+    private function createSubscriptionBooklet(Subscription $subscription)
+    {
+        $booklet = $subscription->booklet;
+        $user = $subscription->user;
+        $now = now();
+
+        // Check if a booklet was already created for this month
+        $existingBooklet = \App\Models\UserBooklet::where('user_id', $user->id)
+            ->where('session_id', 'like', 'subscription_' . $subscription->id . '_' . $now->format('Y-m') . '%')
+            ->first();
+            
+        if ($existingBooklet) {
+            \Log::info('Booklet already exists for this month', ['subscription_id' => $subscription->id]);
+            return $existingBooklet;
+        }
+
+        $userBooklet = \App\Models\UserBooklet::create([
+            'user_id' => $user->id,
+            'booklet_id' => $booklet->id,
+            'sessions_used' => 0,
+            'sessions_left' => $booklet->sessions_nb,
+            'sessions_total' => $booklet->sessions_nb,
+            'payment_mode_id' => 7, // Subscription/card payments
+            'tva_percent' => $subscription->subscriptionPlan->booklet->tva_percent,
+            'price_ttc' => $subscription->subscriptionPlan->booklet->price_ttc,
+            'validity_numero' => $subscription->subscriptionPlan->booklet->validity_numero,
+            'validity_period' => $subscription->subscriptionPlan->booklet->validity_period,
+            'session_id' => 'subscription_' . $subscription->id . '_' . $now->format('Y-m-d_H-i-s'),
+            'paid_at' => $now,
+            'expired_at' => $subscription->calculateBookletExpiryDate($now),
+            'source' => 'stripe_webhook',
+        ]);
+
+        return $userBooklet;
     }
 
     private function handleInvoicePaymentFailed($invoice)
@@ -130,5 +182,24 @@ class StripeWebhookController extends Controller
         ];
 
         return $statusMap[$stripeStatus] ?? 'incomplete';
+    }
+
+    private function handleCheckoutSessionExpired($session)
+    {
+        // Find and delete incomplete subscription when checkout session expires
+        if (isset($session['metadata']['subscription_id'])) {
+            $subscription = Subscription::where('id', $session['metadata']['subscription_id'])
+                ->where('status', 'incomplete')
+                ->first();
+                
+            if ($subscription) {
+                \Log::info('Deleting expired incomplete subscription', [
+                    'subscription_id' => $subscription->id,
+                    'session_id' => $session['id']
+                ]);
+                
+                $subscription->delete();
+            }
+        }
     }
 }

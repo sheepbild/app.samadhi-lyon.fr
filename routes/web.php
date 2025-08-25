@@ -131,12 +131,16 @@ Route::middleware(['XssSanitizer'])->group(function () {
     Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
     Route::get('workshops/{workshop:id}', [WorkshopController::class, 'show'])->name('workshops.show');
 
-    Route::get('subscriptions', [SubscriptionController::class, 'plans'])->name('subscriptions.plans');
-    Route::get('subscriptions/my', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+    // Authentication required for subscription actions
+    Route::middleware('auth')->group(function () {
+        Route::get('subscriptions/my', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.subscribe');
+        Route::get('subscriptions/{subscription}/success', [SubscriptionController::class, 'success'])->name('subscriptions.success');
+        Route::get('subscriptions/{subscription}/cancel-payment', [SubscriptionController::class, 'cancelPayment'])->name('subscriptions.cancel_payment');
+        Route::post('subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
+    });
+
     Route::get('subscriptions/{company}', [SubscriptionController::class, 'showCompanyPlans'])->name('subscriptions.company');
-    Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.subscribe');
-    Route::get('subscriptions/{subscription}/success', [SubscriptionController::class, 'success'])->name('subscriptions.success');
-    Route::post('subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('subscriptions.cancel');
 
     Route::post('therapies/{therapie:id}/reviews', [ReviewsController::class, 'store']);
     Route::post('yoga_classes/{yoga_class:id}/reviews', [ReviewsController::class, 'store']);

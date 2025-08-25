@@ -40,7 +40,11 @@ class ProcessSubscriptions extends Command
         
         foreach ($subscriptionsToRenew as $subscription) {
             try {
-                $this->createSubscriptionBooklet($subscription);
+                // Only create booklets for subscriptions without Stripe integration (fallback)
+                if (!$subscription->stripe_subscription_id) {
+                    $this->createSubscriptionBooklet($subscription);
+                    $this->info("✓ Created fallback booklet for subscription {$subscription->id}");
+                }
                 
                 // Update next billing date
                 $subscription->update([

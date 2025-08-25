@@ -20,22 +20,22 @@ class SubscriptionController extends Controller
     public function index()
     {
         $subscriptions = auth()->user()->subscriptions()->with(['booklet', 'subscriptionPlan'])->get();
-        return view('dashboard.subscriptions.index', compact('subscriptions'));
+        
+        // Group subscriptions by booklet_id and keep only the active one per booklet
+        $filteredSubscriptions = $subscriptions->groupBy('booklet_id')->map(function ($groupedSubscriptions) {
+            // If there's only one subscription for this booklet, return it
+            if ($groupedSubscriptions->count() === 1) {
+                return $groupedSubscriptions->first();
+            }
+            
+            // If multiple subscriptions exist for the same booklet, prefer the active one
+            $activeSubscription = $groupedSubscriptions->firstWhere('status', 'active');
+            return $activeSubscription ?: $groupedSubscriptions->first();
+        })->values();
+        
+        return view('dashboard.subscriptions.index', compact('filteredSubscriptions'));
     }
 
-    public function plans()
-    {
-        $companies = ['samadhi', 'cp pilates'];
-        $subscriptionPlans = SubscriptionPlan::active()
-            ->with('booklet')
-            ->whereIn('company', $companies)
-            ->orderBy('company')
-            ->orderBy('display_order')
-            ->get()
-            ->groupBy('company');
-            
-        return view('dashboard.subscriptions.plans', compact('subscriptionPlans'));
-    }
 
 
     public function showCompanyPlans($company)
@@ -53,8 +53,17 @@ class SubscriptionController extends Controller
             ->where('company', $companyDb)
             ->orderBy('display_order')
             ->get();
+
+        // Get user's active subscriptions if authenticated
+        $userSubscriptions = collect();
+        if (auth()->check()) {
+            $userSubscriptions = auth()->user()->subscriptions()
+                ->where('status', 'active')
+                ->get()
+                ->keyBy('subscription_plan_id');
+        }
             
-        return view('dashboard.subscriptions.company', compact('subscriptionPlans', 'company'));
+        return view('dashboard.subscriptions.company', compact('subscriptionPlans', 'company', 'userSubscriptions'));
     }
 
     public function store(Request $request)
@@ -112,7 +121,7 @@ class SubscriptionController extends Controller
                 ]],
                 'mode' => 'subscription',
                 'success_url' => route('subscriptions.success', $subscription->id) . '?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => route('subscriptions.index'),
+                'cancel_url' => route('subscriptions.cancel_payment', $subscription->id),
                 'metadata' => [
                     'subscription_id' => $subscription->id,
                 ],
@@ -220,5 +229,18 @@ class SubscriptionController extends Controller
         ]);
 
         return $userBooklet;
+    }
+
+    public function cancelPayment(Subscription $subscription)
+    {
+        // Ensure the user owns this subscription and it's incomplete
+        if ($subscription->user_id !== auth()->id() || $subscription->status !== 'incomplete') {
+            abort(403);
+        }
+
+        // Delete the incomplete subscription
+        $subscription->delete();
+
+        return redirect()->route('subscriptions.index')->with('info', 'Paiement annulé. Vous pouvez reprendre votre abonnement à tout moment.');
     }
 }

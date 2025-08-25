@@ -45,10 +45,10 @@
             <div class="pb-5 w-full mx-auto" id="cal_div">
                 <x-calendar discipline_type="yoga" company="cp pilates"/>
             </div>
-            <div class="flex ">
-                <div class="w-1/2 px-4">
+            <div class="md:flex space-x-4">
+                <div class="text-left w-full md:w-1/2 pt-5">
                     <h1
-                        class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
+                        class="font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
                     >
                     Nos différents cours
                     </h1>
@@ -95,30 +95,139 @@
                         @endforeach
                     </ul>
                 </div>
-                <div class="w-1/2 px-4" id="booklet_anchor">
-                    <div class="flex">
-                        <div class="mr-auto">
-                            <h1
-                                class="text-center font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl"
-                            >
-                                Nos carnets d'offre
-                            </h1>
-                            <p class="pt-2 font-hk text-secondary">
-                                Sélectionnez un ou plusieurs carnet d'offre
-                            </p>
+                <div class="text-left w-full md:w-1/2 pt-5" id="booklet_anchor">
+                    <h1 class="font-hk text-xl font-medium text-secondary sm:text-left md:text-2xl">
+                        Nos offres
+                    </h1>
+                    <p class="pt-2 font-hk text-secondary">
+                        Choisissez entre abonnement mensuel ou carnets à l'unité
+                    </p>
+                    
+                    <!-- Tabs -->
+                    <div class="mt-6" x-data="{ activeTab: 'abonnements' }">
+                        <div class="border-b border-gray-200">
+                            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                                <button 
+                                    @click="activeTab = 'abonnements'"
+                                    :class="activeTab === 'abonnements' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'"
+                                    class="whitespace-nowrap border-b-2 py-2 px-1 text-base font-bold font-hk transition-all">
+                                    Abonnements
+                                </button>
+                                <button 
+                                    @click="activeTab = 'carnets'"
+                                    :class="activeTab === 'carnets' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'"
+                                    class="whitespace-nowrap border-b-2 py-2 px-1 text-base font-bold font-hk transition-all">
+                                    Carnets à l'unité
+                                </button>
+                            </nav>
                         </div>
-                        <div class="my-4">
-                            <a href="{{ route('subscriptions.company', 'cp-pilates') }}"
-                               class="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-all font-hk">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 mr-2">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z" />
-                                </svg>
-
-                                Vous préférez un abonnement?
-                            </a>
+                        
+                        <!-- Abonnements Tab -->
+                        <div x-show="activeTab === 'abonnements'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                            <div class="mt-6">
+                                <h3 class="text-lg font-medium text-secondary font-hk mb-2">Abonnements CP Pilates</h3>
+                                <p class="text-sm text-secondary-light font-hk mb-4">Pilates spécialisé et rééducation. Un abonnement adapté à vos besoins spécifiques.</p>
+                                
+                                @if($subscriptionPlans->isEmpty())
+                                    <div class="text-center py-8">
+                                        <div class="inline-flex items-center rounded-lg bg-grey-light px-4 py-2 text-sm font-medium text-secondary-light font-hk">
+                                            Aucun plan d'abonnement CP Pilates disponible pour le moment
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="grid grid-cols-1 gap-6">
+                                        @foreach($subscriptionPlans as $plan)
+                                            <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                                                <h4 class="text-sm font-semibold text-primary font-hk">{{ $plan->title }}</h4>
+                                                @if($userSubscriptions->has($plan->id))
+                                                    <div class="mt-2 inline-flex items-center rounded-full bg-v-green-light px-2.5 py-0.5 text-xs font-medium text-v-green font-hk">
+                                                        <svg class="mr-1 h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                                        </svg>
+                                                        Souscrit
+                                                    </div>
+                                                @endif
+                                                <p class="mt-2 text-sm text-secondary-light font-hk">
+                                                    {{ $plan->description ?: 'Abonnement mensuel automatique' }}
+                                                </p>
+                                                <div class="mt-4 flex items-center gap-4">
+                                                    <div class="text-2xl font-semibold text-secondary font-butler">
+                                                        {{ number_format($plan->booklet->price_ttc, 0, ',', ' ') }}€
+                                                    </div>
+                                                    <div class="text-sm text-secondary-light font-hk">
+                                                        <p>TTC par mois</p>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-4">
+                                                    @if($userSubscriptions->has($plan->id))
+                                                        <div class="w-full rounded-md bg-grey-light px-3.5 py-2 text-sm font-semibold text-secondary-light text-center font-hk">
+                                                            Déjà souscrit
+                                                        </div>
+                                                    @elseif(!auth()->check())
+                                                        <a href="{{ route('login') }}" class="block w-full rounded-md bg-primary px-3.5 py-2 text-sm font-semibold text-white text-center shadow-sm hover:bg-primary-light transition-all font-hk">
+                                                            Se connecter pour s'abonner
+                                                        </a>
+                                                    @else
+                                                        <form method="POST" action="{{ route('subscriptions.subscribe') }}">
+                                                            @csrf
+                                                            <input type="hidden" name="subscription_plan_id" value="{{ $plan->id }}">
+                                                            <button type="submit" class="w-full rounded-md bg-primary px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-all font-hk">
+                                                                S'abonner maintenant
+                                                            </button>
+                                                        </form>
+                                                    @endif
+                                                </div>
+                                                <div class="mt-4">
+                                                    <h5 class="text-sm font-medium text-secondary font-hk">Inclus :</h5>
+                                                    <ul class="mt-2 space-y-2 text-sm text-secondary-light font-hk">
+                                                        <li class="flex items-center gap-2">
+                                                            <svg class="size-4 fill-primary" viewBox="0 0 16 16" fill="currentColor">
+                                                                <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                            Facturation mensuelle automatique
+                                                        </li>
+                                                        <li class="flex items-center gap-2">
+                                                            <svg class="size-4 fill-primary" viewBox="0 0 16 16" fill="currentColor">
+                                                                <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                            Renouvellement du carnet à date d'achat
+                                                        </li>
+                                                        <li class="flex items-center gap-2">
+                                                            <svg class="size-4 fill-primary" viewBox="0 0 16 16" fill="currentColor">
+                                                                <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                            Annulation possible à tout moment
+                                                        </li>
+                                                        <li class="flex items-center gap-2">
+                                                            <svg class="size-4 fill-primary" viewBox="0 0 16 16" fill="currentColor">
+                                                                <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                            Un mois entamé est un mois payé
+                                                        </li>
+                                                        <li class="flex items-center gap-2">
+                                                            <svg class="size-4 fill-primary" viewBox="0 0 16 16" fill="currentColor">
+                                                                <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                            Les séances sont valables 60 jours à compter de la date d'achat
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        
+                        <!-- Carnets à l'unité Tab -->
+                        <div x-show="activeTab === 'carnets'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                            <div class="mt-6">
+                                <h3 class="text-lg font-medium text-secondary font-hk mb-2">Carnets à l'unité</h3>
+                                <p class="text-sm text-secondary-light font-hk mb-4">Sélectionnez un ou plusieurs carnets d'offre</p>
+                                <x-dashboard.payment-form :mode="0" :booklet_active="$booklet_active"/>
+                            </div>
                         </div>
                     </div>
-                    <x-dashboard.payment-form :mode="0" :booklet_active="$booklet_active"/>
                 </div>
             </div>
         </div>

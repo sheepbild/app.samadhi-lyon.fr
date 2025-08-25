@@ -27,8 +27,8 @@
             Aucun plan d'abonnement {{ $company === 'samadhi' ? 'Samadhi' : 'CP Pilates' }} disponible pour le moment
           </div>
           <div class="mt-8">
-            <a href="{{ route('subscriptions.plans') }}" class="inline-block rounded-md bg-primary px-3.5 py-2 text-center text-sm/6 font-semibold text-white shadow-xs hover:bg-primary-light">
-              Voir tous les abonnements
+            <a href="{{ route('home') }}" class="inline-block rounded-md bg-primary px-3.5 py-2 text-center text-sm/6 font-semibold text-white shadow-xs hover:bg-primary-light">
+              Retour à l'accueil
             </a>
           </div>
         </div>
@@ -48,6 +48,14 @@
                     {{ $plan->title }}
                     <span class="sr-only">plan</span>
                   </h3>
+                  @if($userSubscriptions->has($plan->id))
+                    <div class="mt-2 inline-flex items-center rounded-full bg-v-green-light px-2.5 py-0.5 text-xs font-medium text-v-green font-hk">
+                      <svg class="mr-1 h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                      </svg>
+                      Souscrit
+                    </div>
+                  @endif
                   <p class="mt-2 text-sm/6 text-pretty text-secondary-light font-hk">
                     {{ $plan->description ?: 'Abonnement mensuel automatique' }}
                   </p>
@@ -61,14 +69,25 @@
                     </div>
                   </div>
                   <div class="mt-8">
-                    <form method="POST" action="{{ route('subscriptions.subscribe') }}">
-                      @csrf
-                      <input type="hidden" name="subscription_plan_id" value="{{ $plan->id }}">
-                      <button type="submit"
-                              class="inline-block w-full rounded-md bg-primary px-3.5 py-2 text-center text-sm/6 font-semibold text-white shadow-xs hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-hk transition-all">
-                        S'abonner maintenant
-                      </button>
-                    </form>
+                    @if($userSubscriptions->has($plan->id))
+                      <div class="inline-block w-full rounded-md bg-grey-light px-3.5 py-2 text-center text-sm/6 font-semibold text-secondary-light font-hk">
+                        Déjà souscrit
+                      </div>
+                    @elseif(!auth()->check())
+                      <a href="{{ route('login') }}"
+                         class="inline-block w-full rounded-md bg-primary px-3.5 py-2 text-center text-sm/6 font-semibold text-white shadow-xs hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-hk transition-all">
+                        Se connecter pour s'abonner
+                      </a>
+                    @else
+                      <form method="POST" action="{{ route('subscriptions.subscribe') }}">
+                        @csrf
+                        <input type="hidden" name="subscription_plan_id" value="{{ $plan->id }}">
+                        <button type="submit"
+                                class="inline-block w-full rounded-md bg-primary px-3.5 py-2 text-center text-sm/6 font-semibold text-white shadow-xs hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-hk transition-all">
+                          S'abonner maintenant
+                        </button>
+                      </form>
+                    @endif
                   </div>
                   <div class="mt-8">
                     <h4 class="text-sm/6 font-medium text-secondary font-hk">Votre abonnement inclut :</h4>
@@ -156,9 +175,9 @@
         </div>
 
         <div class="mt-16 text-center">
-          <a href="{{ route('subscriptions.plans') }}"
+          <a href="{{ route('home') }}"
              class="inline-block rounded-md bg-white px-4 py-2 text-sm font-semibold text-secondary shadow-xs ring-1 ring-grey-dark ring-inset hover:bg-grey-light transition-all font-hk mr-4">
-            ← Tous les abonnements
+            ← Retour à l'accueil
           </a>
           <a href="{{ route('subscriptions.index') }}"
              class="inline-block rounded-md bg-white px-4 py-2 text-sm font-semibold text-secondary shadow-xs ring-1 ring-grey-dark ring-inset hover:bg-grey-light transition-all font-hk">

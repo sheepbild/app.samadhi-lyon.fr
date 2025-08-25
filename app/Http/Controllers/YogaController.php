@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\PaymentMode;
 use App\Models\Therapie;
 use App\Models\User;
+use App\Models\SubscriptionPlan;
 use App\Repositories\CartRepository;
 use App\Repositories\EventRepository;
 use Illuminate\Http\Request;
@@ -27,12 +28,29 @@ class YogaController extends Controller
 
         $booklet_active = $this->repo->getActiveBooklet('samadhi');
         $pay_cart = request()->input('pay_cart');
+        
+        $subscriptionPlans = SubscriptionPlan::active()
+            ->with('booklet')
+            ->where('company', 'samadhi')
+            ->orderBy('display_order')
+            ->get();
+
+        // Get user's active subscriptions if authenticated
+        $userSubscriptions = collect();
+        if (auth()->check()) {
+            $userSubscriptions = auth()->user()->subscriptions()
+                ->where('status', 'active')
+                ->get()
+                ->keyBy('subscription_plan_id');
+        }
 
         return view('yoga_classes.index', [
             'yogas' => Yoga::whereNull('desactivated_at')->where('company', 'samadhi')->get()->shuffle(),
             'booklet_active' => $booklet_active,
             'paymentMode' => PaymentMode::all(),
             'pay_cart' => $pay_cart,
+            'subscriptionPlans' => $subscriptionPlans,
+            'userSubscriptions' => $userSubscriptions,
         ]);
     }
 

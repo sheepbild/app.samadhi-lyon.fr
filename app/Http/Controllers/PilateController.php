@@ -33,12 +33,22 @@ class PilateController extends Controller
             ->orderBy('display_order')
             ->get();
 
+        // Get user's active subscriptions if authenticated
+        $userSubscriptions = collect();
+        if (auth()->check()) {
+            $userSubscriptions = auth()->user()->subscriptions()
+                ->where('status', 'active')
+                ->get()
+                ->keyBy('subscription_plan_id');
+        }
+
         return view('pilates.index', [
             'yogas' => Yoga::whereNull('desactivated_at')->where('company', 'cp pilates')->get()->shuffle(),
             'booklet_active' => $booklet_active,
             'paymentMode' => PaymentMode::all(),
             'pay_cart' => $pay_cart,
             'subscriptionPlans' => $subscriptionPlans,
+            'userSubscriptions' => $userSubscriptions,
         ]);
     }
 
